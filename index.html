@@ -6,11 +6,10 @@
 #settingsBtn{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:44px;height:44px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--sub);cursor:pointer}
 #settingsBtn:hover,#settingsBtn.active{color:var(--ink);background:var(--line)}
 #settingsBtn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-#nav{gap:2px;padding:4px 12px 0;justify-content:flex-start}
-#nav button{flex:0 0 auto;padding:8px 12px 9px;min-height:44px;font-size:13px;letter-spacing:0}
+
 </style>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>LEDGER — Household Finance</title>
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=20261126-dark">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=20261126-dark">
@@ -94,12 +93,7 @@ header .ver{font-size:11px;color:var(--sub);letter-spacing:.02em;white-space:now
 #tab-dash .dash-todo-list li{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
 #tab-dash .dash-todo-list .dash-todo-text{min-width:0;overflow-wrap:anywhere}
 #tab-dash .dash-todo-list time{flex-shrink:0;font-size:12px;color:var(--sub)}
-#tab-dash .dash-disclosure{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);margin-bottom:16px;overflow:hidden}
-#tab-dash .dash-disclosure>summary{min-height:48px;cursor:pointer;padding:14px 16px;font-size:14px;font-weight:700;line-height:1.6}
-#tab-dash .dash-disclosure>summary:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
-#tab-dash .dash-disclosure>summary .muted{font-size:11.5px;font-weight:400;margin-left:8px}
-#tab-dash .dash-details-body{padding:0 12px 12px}
-#tab-dash .dash-details-body>.card:last-child{margin-bottom:0}
+
 #tab-dash .card h2 .hint{display:block;margin:4px 0 0;line-height:1.6}
 #tab-dash .legend{flex-wrap:wrap;gap:8px 14px}
 #tab-dash .drill:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
@@ -109,7 +103,7 @@ header .ver{font-size:11px;color:var(--sub);letter-spacing:.02em;white-space:now
   #tab-dash .dash-period{padding:12px}
   #tab-dash .dash-month-title{font-size:16px}
   #tab-dash .dash-summary-grid .bignum small{display:block}
-  #tab-dash .dash-details-body{padding:0 8px 8px}
+
   #tab-dash .dash-todo-list li{flex-wrap:wrap;gap:4px 10px}
 }
 .record-editor{width:min(92vw,480px);max-height:88dvh;margin:auto;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);box-shadow:var(--shadow);overflow:auto}
@@ -134,10 +128,7 @@ header .ver{font-size:11px;color:var(--sub);letter-spacing:.02em;white-space:now
  .todo-table input[type=checkbox]{width:22px;height:22px;margin-top:3px}
 }
 
-nav{display:flex; gap:4px; background:var(--card); border-bottom:1px solid var(--line); padding:6px 12px 0; overflow-x:auto;}
-nav button{border:none; background:none; padding:9px 15px 11px; font-size:13.5px; font-family:inherit; color:var(--sub); cursor:pointer; border-bottom:2px solid transparent; white-space:nowrap; letter-spacing:.04em; transition:color .15s;}
-nav button:hover{color:var(--ink);}
-nav button.active{color:var(--ink); font-weight:700; border-bottom-color:var(--gold);}
+
 
 main{max-width:960px; margin:0 auto; padding:22px 16px 80px;}
 .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin-bottom:16px; box-shadow:var(--shadow);}
@@ -313,6 +304,129 @@ footer{text-align:center; font-size:10.5px; color:var(--faint); padding:24px; le
   }
 }
 
+/* Routine OS と同じ二段ナビゲーション。下端はホームインジケータを避ける。 */
+:root{--dock:calc(66px + env(safe-area-inset-bottom));--muted:var(--sub)}
+html{scroll-padding:60px 0 calc(var(--dock) + 12px)}
+body{padding-bottom:var(--dock)}
+header{padding:calc(7px + env(safe-area-inset-top)) max(12px,calc((100% - 928px)/2),env(safe-area-inset-right)) 7px max(12px,calc((100% - 928px)/2),env(safe-area-inset-left));gap:8px}
+#nav,#subnav{display:flex;align-items:stretch;justify-content:center;background:var(--card);z-index:80}
+#nav{position:fixed;bottom:0;left:0;right:0;gap:4px;padding:6px max(6px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));border-top:1px solid var(--line);box-shadow:0 -4px 20px #0000000a}
+#nav button,#subnav button{min-width:0;flex:1 1 0;max-width:150px;border:0;cursor:pointer;background:none;color:var(--sub);font-weight:500;line-height:1.25;font-family:inherit}
+#nav button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;height:52px;font-size:12px;border-radius:11px;padding:2px}
+#nav svg{height:22px;width:22px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}
+#nav button.active{color:var(--ai);background:var(--ai-bg);font-weight:700}
+#subnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:70;border-bottom:1px solid var(--line);padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left))}
+#subnav::before{content:"";position:absolute;inset:auto 0 100%;height:env(safe-area-inset-top);background:var(--card)}
+#subnav button{min-height:46px;font-size:13px;position:relative;white-space:nowrap}
+#subnav button[aria-current]{color:var(--ai);font-weight:700}
+#subnav button[aria-current]::after{content:"";position:absolute;bottom:0;inset-inline:10%;height:3px;border-radius:3px 3px 0 0;background:currentColor}
+nav button:focus-visible,summary:focus-visible,#syncStatus:focus-visible{outline:2px solid var(--ai);outline-offset:-3px}
+#syncStatus{min-height:44px;cursor:pointer;border:none;background:none;font-family:inherit;color:var(--sub);white-space:nowrap}
+#syncStatus:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;background:currentColor;vertical-align:middle}
+#syncStatus[data-state="同期済み"]{color:var(--ok)}
+#syncStatus[data-state*="確認"],#syncStatus[data-state="同期待ち"]{color:var(--warn)}
+#syncStatus:after{content:"";display:inline-block;width:5px;height:5px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin:0 3px 3px 7px}
+#syncStatus[aria-expanded=true]:after{transform:rotate(225deg);margin-bottom:0}
+#syncPanel[hidden],[data-pane][hidden],#tab-settings:not([data-view="device"])>:is(#suite-device-settings,#app-tab-preferences){display:none!important}
+#syncPanel{max-width:928px;margin:10px auto}
+#tab-settings:is([data-view="device"])>#app-tab-preferences{padding:18px!important;border:1px solid var(--line)!important;background:var(--card);border-radius:var(--radius)}
+main{padding:16px max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))}
+.undo-notice{bottom:calc(var(--dock) + 10px)}
+.card h2 .hint,th,.brand-sub{color:var(--sub)}
+.card h2 .hint{line-height:1.6}
+.card,.grid2>*{min-width:0}
+#tab-dash .dash-period{padding:10px 14px}
+#tab-dash .dash-period-range{margin-top:0}
+#tab-dash .dash-period summary{font-size:12px;cursor:pointer;color:var(--sub);padding:10px 0}
+#tab-dash .dash-period-meta{margin:4px 0 0}
+#tab-dash .dash-period .btn{border:0;color:var(--ai);background:var(--ai-bg)}
+#tab-dash .dash-summary-grid>.card:first-child{background:linear-gradient(130deg,var(--ai-bg),var(--card) 85%);border-color:color-mix(in srgb,var(--ai) 22%,var(--line))}
+.budget-head{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:5px}
+#tab-dash .budget-head h2{margin:0}
+.budget-head .pill{padding:4px 10px;font-size:12px;font-weight:700}
+#tab-dash .dash-summary-grid .bignum small{display:inline-block;font-family:inherit;font-size:12px}
+.budget-split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-top:14px;margin-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+.budget-split strong{display:block;margin-top:3px;color:var(--ink);font-size:clamp(13px,3.6vw,16px);font-weight:500;overflow-wrap:anywhere}
+.budget-split span:nth-child(2){text-align:center}
+.budget-split span:last-child{text-align:right}
+.matrix-scroll :is(th,td){white-space:nowrap;min-width:64px;height:44px}
+.matrix-scroll :is(th,td):first-child{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:2px 0 var(--line);white-space:normal;min-width:92px}
+#tab-dash .dash-period summary{min-height:44px}
+#tab-dash .dash-period .btn.small{min-height:44px}
+#tab-dash .dash-period details[open]{flex:1 1 100%}
+.num{font-family:'IBM Plex Mono',Consolas,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+
+#tab-dash .dash-summary-grid .bar{height:10px;border-radius:6px;overflow:hidden}
+#tab-dash .dash-summary-grid .bignum{color:var(--ai);font-weight:500}
+#tab-dash .dash-summary-grid .bignum.warntext{color:var(--warn)}
+#tab-dash .dash-summary-grid .bignum small,#detailCard td.r,.barnote span.num{white-space:nowrap}
+#detailCard td:nth-child(2){overflow-wrap:anywhere}
+#detailCard td{padding-inline:4px}
+.tx-actions summary{cursor:pointer;color:var(--ai);padding:8px}
+.tx-actions .row{flex-wrap:nowrap;gap:4px}
+@media(max-width:700px){
+  .tx-table .tx-actions{display:block;grid-column:1/-1;grid-row:3;position:relative;pointer-events:none}
+  .tx-table .tx-actions summary{display:flex;justify-content:center;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0;margin-left:auto;width:74px;cursor:pointer;pointer-events:auto}
+  .tx-actions details[open] summary{background:var(--ai-bg);color:var(--ai)}
+  .tx-actions summary::after{content:"⌄";margin-left:6px}
+  .tx-actions details[open] summary::after{content:"⌃"}
+  .tx-table .tx-category{padding-right:84px}
+  .tx-table .tx-actions .row{margin-top:8px;pointer-events:auto}
+}
+
+.legend{flex-wrap:wrap;gap:9px}
+#tab-tx .tx-manual{padding-top:16px;margin-top:0;border-top:1px solid var(--line)}
+#tab-tx .tx-disclosure>summary{font-size:15px}
+#tab-tx .tx-disclosure input{max-width:100%}
+.fx-amounts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.fx-amounts .card{margin:0;padding:14px}
+.fx-amounts strong{display:block;font-size:clamp(16px,4.5vw,24px);font-weight:500;color:var(--ai);overflow-wrap:anywhere}
+.fx-item{border-top:1px solid var(--line);overflow-wrap:anywhere}
+.fx-item summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 12px;gap:10px;align-items:center;padding:15px 0}
+.fx-item summary::-webkit-details-marker{display:none}
+.fx-item summary:after{content:"";border:solid var(--sub);border-width:0 1.5px 1.5px 0;width:7px;height:7px;transform:rotate(45deg)}
+.fx-item[open] summary:after{transform:rotate(225deg)}
+.fx-item summary small{display:block;font-size:12px;color:var(--sub);margin-top:3px;font-weight:400}
+.fx-item summary .num{font-weight:500;text-align:right;white-space:nowrap}
+.fx-controls{padding:12px;background:var(--bg);border-radius:10px;margin-bottom:12px}
+.fx-controls label,.fx-entry label{display:flex;gap:6px;align-items:center;min-height:44px;font-size:13px;flex-wrap:wrap}
+.fx-controls input[type=checkbox]{width:18px;height:18px;accent-color:var(--ai)}
+.fx-entry{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fx-entry :is(input,select){width:100%}
+.fx-entry label:first-child,.fx-entry button{grid-column:1/-1}
+#tab-fixed :is(button,input:not([type=checkbox]),select){min-height:44px}
+.fx-list-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-bottom:10px}
+.fx-list-head h2{margin:0}
+.fx-list-head select{max-width:100%}
+.fx-item button{min-width:44px}
+@media(max-width:700px){
+  .card{padding:16px 14px;margin-bottom:12px}
+  .card h2 .hint{display:block;margin:4px 0 0}
+  header{gap:5px;padding-inline:9px}
+  .brand{gap:6px}
+  .brand-name{font-size:14px}
+  .brand-sub{display:none}
+  .brand-mark{width:25px;height:25px}
+  #themeBtn{width:38px;height:42px;border:0}
+  #settingsBtn{width:38px}
+  main{padding:12px max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
+  main :is(.row,.fx-entry) :is(input:not([type=checkbox]),select),main .row .btn{min-height:44px;font-size:16px}
+  main .row .btn{font-size:14px}
+  #tab-settings .card{overflow-x:auto}
+  #tab-settings [data-pane="budget"]>table:first-of-type tr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+  #tab-settings [data-pane="budget"]>table:first-of-type td{padding:6px 0;border:none}
+  .fx-entry{grid-template-columns:minmax(0,1fr)}
+  #tab-fixed .fx-controls select{max-width:100%}
+  #tab-dash .dash-summary-grid .bignum{font-size:26px}
+  #tab-dash .dash-balance td{padding-inline:3px}
+}
+@media(max-width:370px){
+  .brand-mark{display:none}
+  #subnav button{font-size:12px}
+  .fx-amounts .card{padding:10px 8px}
+  .fx-item summary{font-size:14px;gap:6px}
+  .fx-item summary .num{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -324,20 +438,21 @@ footer{text-align:center; font-size:10.5px; color:var(--faint); padding:24px; le
       <span class="brand-sub">Household Finance</span>
     </span>
   </div>
-  <span class="ver">Ver.3.10.1</span>
+  <span class="ver">Ver.3.11.0</span>
   <button id="themeBtn" title="テーマ切替" aria-label="テーマ切替"></button>
-  <span id="syncStatus" style="margin-left:0"></span>
+  <button type="button" id="syncStatus" aria-expanded="false" aria-controls="syncPanel" title="同期の詳細"></button>
 <button id="settingsBtn" data-tab="settings" title="設定" aria-label="設定" aria-pressed="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
-<nav id="nav">
-  <button data-tab="dash" class="active">Home</button>
-  <button data-tab="tx">Log</button>
-  <button data-tab="fixed">Fixed</button>
-  <button data-tab="income">Income</button>
-  <button data-tab="todo">To do</button>
+<nav id="nav" aria-label="メイン">
+  <button data-tab="dash" class="active"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H15v-7H9v7H3Z"/></svg>Home</button>
+  <button data-tab="tx"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6m-6 4h6"/></svg>Log</button>
+  <button data-tab="fixed"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg>Fixed</button>
+  <button data-tab="income"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M4 13v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/></svg>Income</button>
+  <button data-tab="todo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 6 1.5 1.5L8 4m3 2h9M4 12l1.5 1.5L8 10m3 2h9M4 18l1.5 1.5L8 16m3 2h9"/></svg>To do</button>
 </nav>
+<nav id="subnav" aria-label="表示の切り替え"></nav>
 <main>
-  <aside class="data-status" aria-label="データの保存状況">
+  <aside id="syncPanel" hidden class="data-status" aria-label="データの保存状況">
     <div class="data-status-copy">
       <div>データ更新 <time id="dataUpdatedAt">日時の記録なし</time></div>
       <div>最終同期 <time id="cloudSavedAt">確認中</time></div>
@@ -358,7 +473,7 @@ footer{text-align:center; font-size:10.5px; color:var(--faint); padding:24px; le
   <section id="tab-settings" class="hidden"></section>
 </main>
 <div class="undo-notice" id="recordUndoNotice" hidden><span id="recordUndoMessage" role="status" aria-live="polite"></span><button type="button" class="btn" id="recordUndoButton">元に戻す</button></div>
-<footer>LEDGER · PRIVATE HOUSEHOLD FINANCE<span class="app-release">Ver.3.10.1 · アプリ更新 <time datetime="2026-11-27T03:13:49.000Z">2026/11/27 12:13（日本時間）</time></span></footer>
+<footer>LEDGER · PRIVATE HOUSEHOLD FINANCE<span class="app-release">Ver.3.11.0 · アプリ更新 <time datetime="2026-12-29T07:13:18.286Z">2026/12/29 16:13（日本時間）</time></span></footer>
 
 <script type="text/plain" id="suite-original-app">
 // 表示設定だけを端末に保存。業務データと同期設定は変更しない。
@@ -481,6 +596,10 @@ function persist(options={}){
   renderDataStatus();
   return true;
 }
+function toggleSyncPanel(open){
+  document.getElementById('syncPanel').hidden=!open;
+  document.getElementById('syncStatus').setAttribute('aria-expanded',String(open));
+}
 function setSync(msg){
   syncStatusEpoch++;
   const compact = /別の内容|競合|上書きを停止|確認が必要/.test(msg) ? '同期を確認'
@@ -489,8 +608,11 @@ function setSync(msg){
     : /確認中|保存中|読み込み中|同期中/.test(msg) ? '同期中…'
     : /同期済み|同期しました|同期は完了/.test(msg) ? '同期済み'
     : '自動同期';
-  document.getElementById('syncStatus').textContent = compact;
-  document.getElementById('syncStatus').title = msg;
+  const badge=document.getElementById('syncStatus');
+  badge.textContent=compact;
+  badge.title=msg;
+  badge.dataset.state=compact;
+  if(compact.includes('確認') || /失敗|停止|オフライン|再試行/.test(msg)) toggleSyncPanel(true);
   const note = document.getElementById('syncNotice');
   if(note) note.textContent = msg;
 }
@@ -779,22 +901,79 @@ function leisureYearTotal(year){
 }
 
 /* ========== 描画 ========== */
-function switchTab(name){
+const views = {
+  dash: {overview:'月次',annual:'年間予算',analysis:'支出分析',fixed:'固定費',advice:'節約'},
+  tx: {list:'明細一覧',manual:'手入力',import:'取り込み',plans:'予定支出'},
+  fixed: {list:'一覧',auto:'自動明細',review:'見直し',paused:'停止中',add:'追加'},
+  income: {records:'収入の記録',monthly:'月別',yearly:'年別'},
+  todo: {pending:'未完了',done:'完了済み'},
+  settings: {budget:'予算',categories:'カテゴリ',sync:'同期',data:'データ',device:'表示・端末'}
+};
+// 画面の選択はこのセッション内だけ。クラウドの家計データには含めない。
+const selectedViews = Object.fromEntries(Object.entries(views).map(([tab,items])=>[tab,Object.keys(items)[0]]));
+function showPanels(tab){
+  const section=document.getElementById('tab-'+tab);
+  const view=selectedViews[tab];
+  section.dataset.view=view;
+  section.querySelectorAll('[data-pane]').forEach(panel=>{
+    panel.hidden=!panel.dataset.pane.split(' ').includes(view);
+    if(!panel.hidden && panel.tagName==='DETAILS') panel.open=true;
+  });
+}
+function updateSubnav(tab){
+  const bar=document.getElementById('subnav');
+  if(bar.dataset.tab!==tab){
+    bar.dataset.tab=tab;
+    bar.replaceChildren();
+    for(const [id,label] of Object.entries(views[tab])){
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=label;
+      button.dataset.view=id;
+      button.setAttribute('aria-controls','tab-'+tab);
+      button.onclick=()=>{
+        if(selectedViews[tab]!==id){
+          selectedViews[tab]=id;
+          if(tab==='dash'){dashDetail=null;renderDash();}
+          else if(tab==='fixed') renderFixed();
+          else showPanels(tab);
+          updateSubnav(tab);
+        }
+        window.scrollTo(0,0);
+      };
+      bar.append(button);
+    }
+  }
+  for(const button of bar.children){
+    if(button.dataset.view===selectedViews[tab])button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  }
+}
+document.getElementById('syncStatus').onclick=()=>toggleSyncPanel(document.getElementById('syncPanel').hidden);
+function switchTab(name,view){
   if(name!=='settings'&&!appTabPrefs.visible().includes(name))name=appTabPrefs.initial();
+  if(view && Object.hasOwn(views[name],view))selectedViews[name]=view;
   document.getElementById('settingsBtn').classList.toggle('active',name==='settings');
   document.getElementById('settingsBtn').setAttribute('aria-pressed',String(name==='settings'));
-  document.querySelectorAll('nav button').forEach(b=>{
-    b.classList.toggle('active', b.dataset.tab===name);
-    if(b.dataset.tab===name) b.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'});
+  document.querySelectorAll('#nav button').forEach(b=>{
+    const current=b.dataset.tab===name;
+    b.classList.toggle('active',current);
+    if(current)b.setAttribute('aria-current','page');
+    else b.removeAttribute('aria-current');
   });
-  ['dash','tx','fixed','income','todo','settings'].forEach(t=>{
-    document.getElementById('tab-'+t).classList.toggle('hidden', t!==name);
-  });
-  render(name);
+  const section=document.getElementById('tab-'+name);
+  const changed=section.classList.contains('hidden');
+  Object.keys(views).forEach(t=>document.getElementById('tab-'+t).classList.toggle('hidden',t!==name));
+  // 収入・To do は自身の更新時と全体同期時に描画済み。移動で入力を消さない。
+  if(changed && name!=='income' && name!=='todo')render(name);
+  showPanels(name);
+  updateSubnav(name);
+  window.scrollTo(0,0);
 }
 document.getElementById('settingsBtn').addEventListener('click',()=>switchTab('settings'));
-document.getElementById('nav').addEventListener('click', e=>{
-  if(e.target.dataset.tab) switchTab(e.target.dataset.tab);
+document.getElementById('nav').addEventListener('click',e=>{
+  const button=e.target.closest('button[data-tab]');
+  if(button)switchTab(button.dataset.tab);
 });
 
 function render(tab){
@@ -809,7 +988,7 @@ function render(tab){
 let dashCycle = null;
 let dashDetail = null;
 let trendYear = null; // 月次推移で表示する年 // {cat, cycle} カテゴリ明細のドリルダウン表示
-const dashSectionsOpen = {annual:false,analysis:false,fixed:false};
+
 function defaultDashCycle(){
   // 請求サイクルが締まる(21日)までは、直近の締め済み月をデフォルト表示にする
   const closed = shiftCycle(currentCycle(), -1);
@@ -845,7 +1024,7 @@ function dashPeriodRange(cyc, billingCycle){
 }
 function renderDash(){
   const el = document.getElementById('tab-dash');
-  el.querySelectorAll('details[data-dash-section]').forEach(section=>{dashSectionsOpen[section.dataset.dashSection]=section.open;});
+
   const cyc = dashCycle || defaultDashCycle();
   const isCurrent = cyc === currentCycle();
   const dlCycle = state.settings.cycleMode ? daysLeftInCycle(cyc) : null;
@@ -854,7 +1033,7 @@ function renderDash(){
   const period = dashPeriodRange(cyc,state.settings.cycleMode);
   const monthLabel = value=>value.replace('-','年')+'月'+(state.settings.cycleMode?'請求':'');
   const latestDate = state.transactions.map(t=>t.date).filter(d=>typeof d==='string' && /^\d{4}-\d{2}-\d{2}$/.test(d)).sort().pop();
-  const oldMonthNote = cyc<currentCycle() ? '過去の'+(state.settings.cycleMode?'請求月':'月')+'を表示しています。「今月へ」で切り替えられます。' : '';
+
   const st = cycleStats(cyc);
   const budget = budgetFor(cyc);
   const budgetOverridden = ovr().monthly[cyc] !== undefined;
@@ -964,12 +1143,10 @@ function renderDash(){
   }
 
   // 月次推移：表示年の1月から横スワイプで確認
-  const nowYear = new Date().getFullYear();
+  const nowYear = Number(currentCycle().slice(0,4));
   const chartYear = String(trendYear || Number(year));
   const currentCycleMonth = parseInt(currentCycle().slice(5,7));
-  const chartEndMonth = Number(chartYear) < nowYear ? 12
-    : Number(chartYear) === nowYear ? currentCycleMonth
-    : 12;
+  const chartEndMonth = Number(chartYear)===nowYear ? currentCycleMonth : 12;
   const histMap = {};
   mergedHistory().forEach(h=>{ histMap[h.cycle] = h; });
   const hist = Array.from({length:chartEndMonth}, (_,i)=>{
@@ -1048,37 +1225,42 @@ function renderDash(){
   }).join('');
 
   el.innerHTML = `
-  <div class="card dash-period">
+  <div data-pane="overview annual analysis" class="card dash-period">
     <div class="dash-month-nav" aria-label="表示する月">
       <button class="btn" id="dashPrev" aria-label="前の月を表示">◀</button>
       <div class="dash-month-title"><strong class="num">${monthLabel(cyc)}</strong>${isCurrent?' <span class="pill ai">今月</span>':''}${cyc>currentCycle()?' <span class="pill seiiki">未来の月</span>':''}</div>
       <button class="btn" id="dashNext" aria-label="次の月を表示">▶</button>
     </div>
     <p class="dash-period-range">対象期間 <time datetime="${period.start}">${period.start.replace(/-/g,'/')}</time> 〜 <time datetime="${period.end}">${period.end.replace(/-/g,'/')}</time></p>
-    <div class="dash-period-meta"><span class="muted">この期間の明細 <strong class="num">${st.count}件</strong></span>${!isCurrent?'<button class="btn small" id="dashToday">今月へ</button>':''}</div>
-    ${oldMonthNote?`<p class="dash-period-note">${oldMonthNote}</p>`:''}
+    <div class="dash-period-meta"><details><summary>集計の詳細 ・ ${st.count}件</summary><p class="dash-period-note">${latestDate?`登録済み明細の最新利用日 <time datetime="${latestDate}">${latestDate.replace(/-/g,'/')}</time>（${monthLabel(cycleOf(latestDate))}）`:'登録済みの明細はありません。'}<br>手動・自動の明細も含みます。未記録の支出は集計に含まれません。</p></details>${!isCurrent?'<button class="btn small" id="dashToday">今月へ</button>':''}</div>
+
     ${st.count===0?'<p class="dash-period-note warntext">この期間の明細は未登録です。支出がないことを示すものではありません。</p>':''}
-    <p class="dash-period-note">${latestDate?`登録済み明細の最新利用日 <time datetime="${latestDate}">${latestDate.replace(/-/g,'/')}</time>（${monthLabel(cycleOf(latestDate))}）`:'登録済みの明細はありません。'}<br>手動・自動の明細も含みます。未記録の支出は集計に含まれません。</p>
+
   </div>
+  <div data-pane="overview">
   <div class="grid2 dash-summary-grid">
     <div class="card">
-      <h2>${esc(labelRec())} <span class="hint">${state.settings.cycleMode?'請求サイクル(前月22日〜21日)':'暦月(1日〜月末)'}・聖域除く${budgetOverridden?'・個別予算':''}</span></h2>
-      <div class="bignum num ${over?'warntext':''}">${yen(st.base)} <small>/ ${yen(budget)}</small></div>
+      <div class="budget-head"><h2>${esc(labelRec())}</h2><span class="pill ${over?'warn':'ai'}">${budget>0?Math.round(st.base/budget*100)+'% 使用':'月予算 '+yen(budget)}</span></div>
+      <div class="bignum num ${over?'warntext':''}">${yen(st.base)} <small>${budgetOverridden?'個別予算':'月予算'} ${yen(budget)}</small></div>
       <div class="bar" style="display:flex">
         <div style="width:${basePct}%; background:${over?'var(--warn)':'var(--ai)'}"></div>
         ${planRec>0?`<div style="width:${Math.min(100-basePct, budget>0?planRec/budget*100:0)}%; background:var(--ai); opacity:.35" title="予定支出"></div>`:''}
       </div>
-      <div class="barnote"><span>${st.count}件の明細${dlCycle!==null?`・締め日(21日)まで<span class="num">${dlCycle}</span>日`:``}</span><span class="num">${over?'超過 '+yen(st.base-budget):'残り '+yen(budget-st.base)}</span></div>
+      <div class="barnote"><span>${dlCycle!==null?`締め日まで ${dlCycle}日`:"聖域・経常除外を除く"}</span><span class="num">${over?"超過 "+yen(st.base-budget):"残り "+yen(budget-st.base)}</span></div>
       ${planRec>0?`<div class="barnote"><span class="muted">予定支出(未確定) <span class="num">${yen(planRec)}</span></span><span class="num ${budget-st.base-planRec<0?'warntext':''}">実質残り ${yen(budget-st.base-planRec)}</span></div>`:''}
+      <div class="budget-split">
+        <span>聖域<strong class="num">${yen(st.leisure)}</strong></span>
+        <span>経常除外<strong class="num">${yen(st.excl)}</strong></span>
+        <span>明細合計<strong class="num">${yen(st.total)}</strong></span>
+      </div>
       ${st.count===0?'<p class="muted mt">「Log」タブで明細を登録できます。</p>':''}
     </div>
     ${monthlyBalanceCard}
   </div>
   ${todoCard}
-  <div id="savingsAdviceHome"></div>
-  <details class="dash-disclosure" data-dash-section="annual" ${dashSectionsOpen.annual?'open':''}>
-    <summary>年間の予算とカテゴリ枠 <span class="muted">${year}年</span></summary>
-    <div class="dash-details-body">
+  </div>
+  <div data-pane="advice" id="savingsAdviceHome"></div>
+  <div data-pane="annual">
     <div class="grid2">
     <div class="card">
     <h2>${esc(labelRec())}(年間) <span class="hint">${year}年・月予算×12(個別予算を反映)</span></h2>
@@ -1113,11 +1295,8 @@ function renderDash(){
     <h2>${esc(labelEnv())} <span class="hint">カテゴリ別の予算枠(予算設定で作成・編集)</span></h2>
     ${envBars}
   </div>`:''}
-    </div>
-  </details>
-  <details class="dash-disclosure" data-dash-section="analysis" ${dashSectionsOpen.analysis?'open':''}>
-    <summary>支出の推移と内訳 <span class="muted">月次・カテゴリ</span></summary>
-    <div class="dash-details-body">
+  </div>
+  <div data-pane="analysis">
   <div class="card">
     <h2>月次推移 <span class="hint">${chartYear}年・1月から横にスワイプして確認できます</span></h2>
     <div class="row mb" style="justify-content:space-between; align-items:center">
@@ -1142,20 +1321,17 @@ function renderDash(){
     <h2>カテゴリ推移 <span class="hint">${year}年1月〜${matEndMonth}月・${state.settings.cycleMode?'請求月':'暦月'}ベース・右端=年初来合計・青列=表示中の月</span></h2>
     <div class="row mb" style="justify-content:flex-end">
       <button class="btn small" id="matPrevYear">◀ ${Number(year)-1}年</button>
-      ${Number(year)<new Date().getFullYear()?`<button class="btn small" id="matNextYear">${Number(year)+1}年 ▶</button>`:''}
+      ${Number(year)<nowYear?`<button class="btn small" id="matNextYear">${Number(year)+1}年 ▶</button>`:''}
     </div>
-    <div style="overflow-x:auto"><table style="font-size:12.5px">
+    <div class="matrix-scroll" style="overflow-x:auto"><table style="font-size:12.5px">
       <tr><th>カテゴリ</th>${matHead}</tr>
       ${matRows}
       ${matTotalRow}
     </table></div>
   </div>`:''}
-    </div>
-  </details>
+  </div>
   ${detailCard}
-  <details class="dash-disclosure" data-dash-section="fixed" ${dashSectionsOpen.fixed?'open':''}>
-    <summary>固定費と見直し候補 <span class="muted">登録 ${activeFixed.length}件</span></summary>
-    <div class="dash-details-body">
+  <div data-pane="fixed">
     <div class="card">
       <h2>解約候補による削減見込み</h2>
       <div class="bignum num oktext">${yen(cancelSave)}<small> /月</small></div>
@@ -1176,15 +1352,15 @@ function renderDash(){
       </div>
     </div>
   </div>`:''}
-    </div>
-  </details>`;
-  el.querySelector('#dashPrev').onclick = ()=>{ dashCycle = shiftCycle(cyc, -1); trendYear = null; renderDash(); };
+  </div>`;
+  showPanels("dash");
+  el.querySelector('#dashPrev').onclick = ()=>{ dashCycle = shiftCycle(cyc, -1); dashDetail = null; trendYear = null; renderDash(); };
   const nx = el.querySelector('#dashNext');
-  if(nx) nx.onclick = ()=>{ dashCycle = shiftCycle(cyc, 1); trendYear = null; renderDash(); };
+  if(nx) nx.onclick = ()=>{ dashCycle = shiftCycle(cyc, 1); dashDetail = null; trendYear = null; renderDash(); };
   const td = el.querySelector('#dashToday');
-  if(td) td.onclick = ()=>{ dashCycle = currentCycle(); trendYear = null; renderDash(); };
+  if(td) td.onclick = ()=>{ dashCycle = currentCycle(); dashDetail = null; trendYear = null; renderDash(); };
   const todoButton = el.querySelector('#dashTodoOpen');
-  if(todoButton) todoButton.onclick = ()=>switchTab(todoTabVisible?'todo':'settings');
+  if(todoButton) todoButton.onclick = ()=>todoTabVisible?switchTab('todo','pending'):switchTab('settings','device');
   el.querySelectorAll('.drill').forEach(d=>{
     d.tabIndex=0;
     d.setAttribute('role','button');
@@ -1194,33 +1370,26 @@ function renderDash(){
       dashDetail = { cat: d.dataset.cat, cycle: d.dataset.cyc };
       renderDash();
       const card = document.getElementById('detailCard');
-      if(card) card.scrollIntoView({behavior:'smooth', block:'nearest'});
+      if(card) card.scrollIntoView({behavior:'smooth', block:'start'});
     };
   });
   const tpy = el.querySelector('#trendPrevYear');
   if(tpy) tpy.onclick = ()=>{ trendYear = Number(chartYear)-1; renderDash(); };
   const tny = el.querySelector('#trendNextYear');
   if(tny) tny.onclick = ()=>{ trendYear = Number(chartYear)+1; renderDash(); };
-  // 現在年では最初に右端（最新月）が見えるようにする。前年は1月から。
+  // 表示月の年と現在の請求年は、右端の月から見せる。
   const mscroll = el.querySelector('#monthlyChartScroll');
-  if(mscroll && Number(chartYear)===nowYear){
+  if(mscroll && (Number(chartYear)===nowYear || chartYear===year)){
     requestAnimationFrame(()=>{ mscroll.scrollLeft = mscroll.scrollWidth; });
   }
-  el.querySelectorAll('details[data-dash-section]').forEach(section=>{
-    section.addEventListener('toggle',()=>{
-      dashSectionsOpen[section.dataset.dashSection]=section.open;
-      if(section.open && section.dataset.dashSection==='analysis' && mscroll && Number(chartYear)===nowYear){
-        requestAnimationFrame(()=>{mscroll.scrollLeft=mscroll.scrollWidth;});
-      }
-    });
-  });
+
 
   const py = el.querySelector('#matPrevYear');
   if(py) py.onclick = ()=>{ dashCycle = (Number(year)-1) + '-12'; trendYear = Number(year)-1; dashDetail = null; renderDash(); };
   const ny = el.querySelector('#matNextYear');
   if(ny) ny.onclick = ()=>{
     const targetYear = Number(year)+1;
-    const nowYear = new Date().getFullYear();
+
     dashCycle = targetYear===nowYear ? currentCycle() : targetYear + '-12';
     trendYear = targetYear;
     dashDetail = null; renderDash();
@@ -1273,7 +1442,7 @@ function renderTxRow(t){
     '<td class="tx-merchant"><span class="pill tx-source '+(source==='csv'?'ai':'ok')+'">'+sourceLabel+'</span>'+esc(t.merchant)+(t.amount>=20000 && !isSacred(t.category)?' <span class="pill warn">特別</span>':'')+(isSacred(t.category)?' <span class="pill seiiki">聖域</span>':'')+'</td>'+
     '<td class="r num tx-amount">'+yen(t.amount)+'</td>'+
     '<td class="tx-category"><select class="txcat" aria-label="'+esc(t.merchant)+'のカテゴリ">'+categories.map(c=>'<option value="'+esc(c)+'" '+(c===t.category?'selected':'')+'>'+esc(c)+'</option>').join('')+'</select></td>'+
-    '<td class="tx-actions"><button class="btn small txedit">編集</button><button class="btn small txlearn" title="この店名とカテゴリを辞書に登録">分類を記憶</button><button class="btn small danger txdel" aria-label="'+esc(t.merchant)+'を削除">削除</button></td></tr>';
+    '<td class="tx-actions"><details><summary aria-label="'+esc(t.merchant)+'の操作">操作</summary><div class="row"><button class="btn small txedit">編集</button><button class="btn small txlearn" title="この店名とカテゴリを辞書に登録">分類を記憶</button><button class="btn small danger txdel" aria-label="'+esc(t.merchant)+'を削除">削除</button></div></details></td></tr>';
 }
 function commitLogMutation(change){
   const before=JSON.parse(JSON.stringify(state));
@@ -1352,7 +1521,7 @@ function renderTx(){
   }).join('');
   const bulkHtml=txMonth!=='*'?'<details class="tx-bulk"><summary>'+txMonth+'の一括削除</summary><p>検索・絞り込みにかかわらず、この月の明細全体が対象です。</p><div class="row mt"><label><input type="checkbox" id="monthDelManual"> 手動で追加した明細も含める</label><button class="btn danger" id="monthDel">'+txMonth+'の明細を削除</button></div></details>':'';
   el.innerHTML=
-  '<div class="card">'+
+  '<div class="card" data-pane="list">'+
     '<div class="row" style="justify-content:space-between"><h2 style="margin-bottom:0">明細一覧</h2><label class="muted">期間 <select id="txMonthSel" aria-label="明細の期間" style="min-height:44px">'+monthOptions+'</select></label></div>'+
     '<div class="tx-tools">'+
       '<label class="tx-search-label" for="txSearch">店名・内容を検索<input type="search" id="txSearch" value="'+esc(txFilters.query)+'" placeholder="店名・内容" autocomplete="off"></label>'+
@@ -1360,11 +1529,12 @@ function renderTx(){
       '<label for="txSourceFilter">登録方法<select id="txSourceFilter">'+sourceOptions+'</select></label>'+
     '</div>'+
     '<div class="tx-summary" aria-live="polite"><strong class="num" id="txResultSummary"></strong><span class="muted" id="txScopeSummary"></span></div><div id="txResults"></div>'+
-    '<details id="txManualDetails" class="tx-disclosure tx-manual" '+(txDetailsOpen.manual?'open':'')+'><summary>手動で追加</summary>'+
+    bulkHtml+'</div>'+
+    '<details data-pane="manual" id="txManualDetails" class="card tx-disclosure tx-manual" '+(txDetailsOpen.manual?'open':'')+'><summary>手動で追加</summary>'+
       '<div class="row"><label>日付<input type="date" id="manDate"></label><label>店名・内容<input type="text" id="manMerchant" placeholder="店名・内容"></label><label>金額（円）<input type="number" id="manAmount" step="1" placeholder="金額"></label><button class="btn" id="manAdd" style="min-height:44px;align-self:flex-end">手動追加</button></div>'+
-    '</details>'+bulkHtml+
-  '</div>'+
-  '<details class="card tx-disclosure" id="txImportDetails" '+(txDetailsOpen.import||importPreview?'open':'')+'>'+
+    '<p class="muted mt" id="manualStatus" role="status"></p>'+
+  '</details>'+
+  '<details data-pane="import" class="card tx-disclosure" id="txImportDetails" '+(txDetailsOpen.import||importPreview?'open':'')+'>'+
     '<summary>CSV・Codexから明細を取り込む</summary>'+
     '<p class="muted mb">Amexの明細PDFをLedgersのCodexチャットに添付すると、取り込みとクラウド保存まで進めます。CSVやCodexが用意した明細は、ここで内容を確認してから追加できます。</p>'+
     '<div class="row mb"><input type="file" id="csvFile" accept=".csv,.txt,.json" aria-label="明細ファイルを選択"></div>'+
@@ -1372,7 +1542,7 @@ function renderTx(){
     '<textarea id="csvPaste" placeholder="例:&#10;2026/06/16,お店,1200&#10;Codexが用意した明細も貼り付けられます。"></textarea>'+
     '<button class="btn primary mt" id="importBtn">内容を確認する</button><p class="muted mt" id="importMsg" role="status" aria-live="polite"></p><div id="importPreview"></div>'+
   '</details>'+
-  '<details class="card tx-disclosure" id="txPlansDetails" '+(txDetailsOpen.plans?'open':'')+'>'+
+  '<details data-pane="plans" class="card tx-disclosure" id="txPlansDetails" '+(txDetailsOpen.plans?'open':'')+'>'+
     '<summary>予定支出'+(planCount?'（'+planCount+'件）':'')+'</summary>'+
     '<p class="muted mb">これからの支出を登録すると、Homeの「実質残り」に反映されます。</p>'+
     '<div class="row mb"><input type="date" id="plDate" aria-label="予定日"><input type="text" id="plText" placeholder="例: 同期との飲み会" aria-label="予定の内容" style="flex:1;min-width:140px"><input type="number" id="plAmount" placeholder="金額（概算）" aria-label="予定金額" min="1" step="1" style="width:120px"><select id="plCat" aria-label="予定のカテゴリ">'+planOptions+'</select><button class="btn primary" id="plAdd">予定を追加</button></div>'+
@@ -1401,6 +1571,7 @@ function renderTx(){
     const {date,merchant,amount}=values;
     if(!commitLogMutation(()=>state.transactions.push({id:uid(),date,merchant,amount,category:categorize(merchant),src:'manual'}))) return;
     txMonth=cycleOf(date); el.querySelector('#manMerchant').value=''; el.querySelector('#manAmount').value=''; renderTx();
+    el.querySelector('#manualStatus').textContent=merchant+' ・ '+yen(amount)+' を追加しました。';
   };
   const monthDelete=el.querySelector('#monthDel');
   if(monthDelete) monthDelete.onclick=()=>{
@@ -1424,6 +1595,7 @@ function renderTx(){
   });
   renderTxResults();
   renderImportPreview();
+  showPanels('tx');
 }
 
 // 入力の解析・重複判定と保存を分離し、確認前には明細を変更しない。
@@ -1764,78 +1936,104 @@ function renderFixed(){
       return (va - vb) * fxSort.dir;
     });
   }
-  const arrow = k => fxSort.key===k ? (fxSort.dir===1?' ▲':' ▼') : '';
-  const rowHtml = f=>`
-    <tr data-id="${f.id}" style="${f.active?'':'opacity:.45'}">
-      <td>${esc(f.label)}${f.note?`<br><span class="muted" style="font-size:11px">${esc(f.note)}</span>`:''}</td>
-      <td><select class="fxcat">${catNames().map(x=>`<option ${x===f.category?'selected':''}>${x}</option>`).join('')}${catNames().includes(f.category)?'':`<option selected>${esc(f.category)}</option>`}</select></td>
-      <td><span class="pill ${f.method==='amex'?'ai':(f.method==='chisa'?'seiiki':'ok')}">${f.method==='amex'?'AMEX':(f.method==='chisa'?'パートナー':'その他')}</span></td>
-      <td class="r num">${yen(f.amount)}</td>
-      <td class="r num muted">${yen(f.amount*12)}</td>
-      <td style="text-align:center">${f.method==='other'?`<input type="checkbox" class="fxauto" ${f.autoPost?'checked':''} title="毎月、明細へ自動計上">`:'<span class="muted">—</span>'}</td>
-      <td style="white-space:nowrap">${f.method==='other'?`<input type="number" class="fxday" min="1" max="28" value="${f.postDay||1}" style="width:62px" ${f.autoPost?'':'disabled'}>日`:'<span class="muted">—</span>'}</td>
-      <td style="white-space:nowrap">${f.method==='other'?`<input type="month" class="fxstart" value="${f.autoStart||monthKey()}" style="width:132px" ${f.autoPost?'':'disabled'}> <button class="btn small fxbackfill" ${f.autoPost?'':'disabled'}>過去分生成</button>`:'<span class="muted">—</span>'}</td>
-      <td style="text-align:center"><input type="checkbox" class="fxcancel" ${f.cancel?'checked':''} title="解約候補"></td>
-      <td style="white-space:nowrap"><button class="btn small fxup" ${fxSort.key?'disabled':''} title="${fxSort.key?'見出しソート解除後に使えます':''}">↑</button> <button class="btn small fxdown" ${fxSort.key?'disabled':''}>↓</button> <button class="btn small fxedit">編集</button> <button class="btn small fxtoggle">${f.active?'停止':'再開'}</button> <button class="btn small fxdel">×</button></td>
-    </tr>`;
-  const rows = list.filter(f=>f.method!=='chisa').map(rowHtml).join('');
-  const partnerRows = list.filter(f=>f.method==='chisa').map(rowHtml).join('');
+  const view=selectedViews.fixed;
+  const expanded=new Set([...el.querySelectorAll('.fx-item[open]')].map(row=>row.dataset.id));
+  const draft=Object.fromEntries([...el.querySelectorAll('.fx-entry [id]:not(button)')].map(input=>[input.id,input.value]));
+  const matches={
+    list:()=>true,
+    auto:f=>f.active&&f.method==='other'&&f.autoPost,
+    review:f=>f.active&&f.cancel,
+    paused:f=>!f.active,
+    add:()=>false
+  };
+  list=list.filter(matches[view]);
+  const orderLocked=fxSort.key||view!=='list';
+  const rowHtml=f=>`
+    <details class="fx-item" data-id="${esc(f.id)}" ${expanded.has(f.id)?'open':''}>
+      <summary>
+        <strong>${esc(f.label)}
+          <small>${!f.active?'<span class="pill warn">停止中</span> ':''}${f.cancel?'<span class="pill seiiki">見直し</span> ':''}${f.method==='amex'?'AMEX':f.method==='chisa'?'パートナー':'その他'} ・ ${esc(f.category)}</small>
+          ${f.method==='other'&&f.autoPost?'<small>毎月'+(Number(f.postDay)||1)+'日'+(f.autoStart?' ・ '+esc(f.autoStart)+'から':'')+'</small>':''}
+        </strong>
+        <span class="num">${yen(f.amount)}<small>月額</small></span>
+      </summary>
+      <div class="fx-controls">
+        <p class="muted mb">年換算 ${yen(f.amount*12)}${f.note?' ・ '+esc(f.note):''}</p>
+        <div class="row">
+          <label>分類<select class="fxcat">${catNames().map(x=>`<option ${x===f.category?'selected':''}>${esc(x)}</option>`).join('')}${catNames().includes(f.category)?'':`<option selected>${esc(f.category)}</option>`}</select></label>
+          <label><input type="checkbox" class="fxcancel" ${f.cancel?'checked':''}>解約候補</label>
+        </div>
+        ${f.method==='other'?`<div class="row mt">
+          <label><input type="checkbox" class="fxauto" ${f.autoPost?'checked':''}>毎月自動計上</label>
+          <label>計上日<input type="number" class="fxday" min="1" max="28" value="${Number(f.postDay)||1}" style="width:80px" ${f.autoPost?'':'disabled'}>日</label>
+          <label>開始月<input type="month" class="fxstart" value="${esc(f.autoStart||monthKey())}" ${f.autoPost?'':'disabled'}></label>
+          <button class="btn small fxbackfill" ${f.autoPost?'':'disabled'}>過去分生成</button>
+        </div>`:''}
+        <div class="row mt">
+          <button class="btn small fxup" ${orderLocked?'disabled':''} aria-label="上に移動">↑</button>
+          <button class="btn small fxdown" ${orderLocked?'disabled':''} aria-label="下に移動">↓</button>
+          <button class="btn small fxedit">編集</button>
+          <button class="btn small fxtoggle">${f.active?'停止':'再開'}</button>
+          <button class="btn small danger fxdel">削除</button>
+        </div>
+      </div>
+    </details>`;
+  const sortedBy=fxSort.key?fxSort.key+':'+fxSort.dir:'';
+  const options=Object.entries({label:'項目',category:'分類',method:'支払',amount:'月額',cancel:'解約候補'})
+    .map(([key,label])=>`<option value="${key}:-1">${label} ↓</option><option value="${key}:1">${label} ↑</option>`).join('');
+  const captions={list:'固定費・サブスク',auto:'自動計上する固定費',review:'解約候補',paused:'停止中の固定費'};
+  const rows=list.filter(f=>f.method!=='chisa').map(rowHtml).join('');
+  const partnerRows=list.filter(f=>f.method==='chisa').map(rowHtml).join('');
   el.innerHTML = `
-  <div class="grid2">
-    <div class="card"><div class="label">アメックス払いの固定費(月)</div><div class="bignum num">${yen(totAmex)}</div></div>
-    <div class="card"><div class="label">アメックス外の固定費(月)</div><div class="bignum num">${yen(totOther)}</div><p class="muted">家賃・塾代など明細に出ないもの${totChisa>0?` / パートナー払い <span class="num">${yen(totChisa)}</span>(収支差額には含めません)`:''}</p></div>
+  <div data-pane="list" class="fx-amounts">
+    <div class="card"><span class="label">AMEX ／ 月</span><strong class="num">${yen(totAmex)}</strong></div>
+    <div class="card"><span class="label">その他 ／ 月</span><strong class="num">${yen(totOther)}</strong></div>
   </div>
-  <div class="card">
-    <h2>固定費・サブスク一覧 <span class="hint">AMEX外は「自動明細」をON。開始月を過去にして「過去分生成」で一括作成できます</span></h2>
-    <div style="overflow-x:auto"><table>
-      <tr>
-        <th class="fxsort" data-key="label" style="cursor:pointer">項目${arrow('label')}</th>
-        <th class="fxsort" data-key="category" style="cursor:pointer">分類${arrow('category')}</th>
-        <th class="fxsort" data-key="method" style="cursor:pointer">支払${arrow('method')}</th>
-        <th class="r fxsort" data-key="amount" style="cursor:pointer">月額${arrow('amount')}</th>
-        <th class="r">年換算</th>
-        <th>自動明細</th>
-        <th>計上日</th>
-        <th>開始月 / 過去分</th>
-        <th class="fxsort" data-key="cancel" style="cursor:pointer">解約候補${arrow('cancel')}</th>
-        <th></th>
-      </tr>
-      ${rows}
-    </table></div>
-    ${partnerRows?`
-    <h2 class="mt">パートナー払い <span class="hint">世帯の固定費として表示。収支差額には含めません</span> <span class="num muted" style="font-size:12px">小計 ${yen(totChisa)}/月</span></h2>
-    <div style="overflow-x:auto"><table>
-      <tr><th>項目</th><th>分類</th><th>支払</th><th class="r">月額</th><th class="r">年換算</th><th>自動明細</th><th>計上日</th><th>開始月 / 過去分</th><th>解約候補</th><th></th></tr>
-      ${partnerRows}
-    </table></div>`:''}
-    <div class="row mt">
-      <input type="text" id="fxLabel" placeholder="項目名" style="flex:1; min-width:150px">
-      <input type="number" id="fxAmount" placeholder="月額" style="width:100px">
-      <select id="fxMethod"><option value="amex">AMEX</option><option value="other">その他</option><option value="chisa">パートナー</option></select>
-      <select id="fxCat">${catNames().map(c=>`<option>${c}</option>`).join('')}</select>
+  <div class="card" data-pane="list auto review paused">
+    <div class="fx-list-head">
+      <h2>${captions[view]||''} <span class="pill ai">${list.length}件</span></h2>
+      <select id="fxOrder" aria-label="固定費の並べ替え"><option value="">登録順</option>${options}</select>
+    </div>
+    ${view==='review'?'<p class="muted mb">削減見込み　月額 '+yen(list.reduce((sum,f)=>sum+f.amount,0))+'</p>':''}
+    ${!list.length?'<p class="muted">該当する固定費はありません。</p>':''}
+    ${rows}
+    ${partnerRows?`<h2 class="mt">パートナー払い <span class="hint">収支差額には含めません。登録中の合計 ${yen(totChisa)}/月</span></h2>${partnerRows}`:''}
+  </div>
+  <div class="card" data-pane="add">
+    <h2>固定費を追加</h2>
+    <div class="fx-entry">
+      <label>項目名<input type="text" id="fxLabel" placeholder="例　家賃"></label>
+      <label>月額（円）<input type="number" id="fxAmount" placeholder="月額"></label>
+      <label>支払方法<select id="fxMethod"><option value="amex">AMEX</option><option value="other">その他</option><option value="chisa">パートナー</option></select></label>
+      <label>カテゴリ<select id="fxCat">${catNames().map(c=>`<option>${esc(c)}</option>`).join('')}</select></label>
       <button class="btn primary" id="fxAdd">追加</button>
     </div>
+    <p class="muted mt">口座振替などは「その他」を選び、追加後に一覧で項目を開くと自動計上を設定できます。</p>
   </div>`;
-  el.querySelectorAll('.fxsort').forEach(th=>{
-    th.onclick = ()=>{
-      const k = th.dataset.key;
-      if(fxSort.key === k){
-        if(!fxSort.flipped){ fxSort.dir *= -1; fxSort.flipped = true; }
-        else { fxSort = {key:null, dir:1}; }
-      } else {
-        fxSort = {key:k, dir: k==='amount'||k==='cancel' ? -1 : 1, flipped:false};
-      }
-      renderFixed();
-    };
-  });
+  showPanels('fixed');
+  for(const [id,value] of Object.entries(draft)){
+    const field=el.querySelector('#'+id);
+    if(field.tagName!=='SELECT'||[...field.options].some(o=>o.value===value))field.value=value;
+  }
+  el.querySelector('#fxOrder').value=sortedBy;
+  el.querySelector('#fxOrder').onchange=e=>{
+    const [key,direction]=e.target.value.split(':');
+    fxSort={key:key||null,dir:Number(direction)||1};
+    renderFixed();
+  };
+
   el.querySelector('#fxAdd').onclick = ()=>{
     const label = el.querySelector('#fxLabel').value.trim();
     const amount = parseInt(el.querySelector('#fxAmount').value)||0;
     if(!label){ alert('項目名を入力してください'); return; }
     state.fixed.push({id:uid(), label, amount, method:el.querySelector('#fxMethod').value, category:el.querySelector('#fxCat').value, cancel:false, active:true, note:'', autoPost:false, postDay:1, autoStart:null});
+    el.querySelector('#fxLabel').value=''; el.querySelector('#fxAmount').value='';
+    selectedViews.fixed='list'; updateSubnav('fixed');
     persist(); renderFixed();
+    const added=[...el.querySelectorAll('.fx-item')].find(row=>row.dataset.id===state.fixed.at(-1).id);
+    if(added){ added.open=true; added.scrollIntoView({block:'start'}); }
   };
-  el.querySelectorAll('tr[data-id]').forEach(tr=>{
+  el.querySelectorAll('.fx-item[data-id]').forEach(tr=>{
     const f = state.fixed.find(x=>x.id===tr.dataset.id);
     const up = tr.querySelector('.fxup');
     if(up) up.onclick = ()=>{
@@ -1936,7 +2134,7 @@ function renderIncome(){
     return `<tr><td class="num">${y}年</td><td class="r num">${yen(tot)}</td><td class="r num muted">${yen(Math.round(tot/Math.max(1,monthCnt)))}</td></tr>`;
   }).join('');
   el.innerHTML = `
-  <div class="card">
+  <div class="card" data-pane="records">
     <h2>収入の記録</h2>
     <div class="row mb">
       <input type="month" id="incMonth" value="${nowMonth}" aria-label="収入の月">
@@ -1946,8 +2144,9 @@ function renderIncome(){
     </div>
     ${state.incomes.length?`<table class="income-table"><thead><tr><th>月</th><th>内容</th><th class="r">金額</th><th>操作</th></tr></thead><tbody>${rows}</tbody></table>`:'<p class="muted">まだ収入の記録がありません。給与や副収入を月ごとに登録すると、ダッシュボードの収支メモに反映されます。</p>'}
   </div>
-  ${months.length?`<div class="card"><h2>月別合計</h2><table><tr><th>月</th><th class="r">収入合計</th></tr>${monthTotals}</table></div>`:''}
-  ${years.length?`<div class="card"><h2>年間合計</h2><table><tr><th>年</th><th class="r">収入合計</th><th class="r">月平均</th></tr>${yearTotals}</table></div>`:''}`;
+  ${months.length?`<div class="card" data-pane="monthly"><h2>月別合計</h2><table><tr><th>月</th><th class="r">収入合計</th></tr>${monthTotals}</table></div>`:'<p class="card muted" data-pane="monthly">収入の記録がありません。</p>'}
+  ${years.length?`<div class="card" data-pane="yearly"><h2>年間合計</h2><table><tr><th>年</th><th class="r">収入合計</th><th class="r">月平均</th></tr>${yearTotals}</table></div>`:'<p class="card muted" data-pane="yearly">収入の記録がありません。</p>'}`;
+  showPanels('income');
   el.querySelector('#incAdd').onclick = ()=>{
     let values;
     try{ values=incomeRecordValues({month:el.querySelector('#incMonth').value,label:el.querySelector('#incLabel').value,amount:el.querySelector('#incAmount').value}); }
@@ -2016,7 +2215,7 @@ function renderTodo(){
     <td class="record-actions"><button class="btn small tdEdit" aria-label="${esc(t.text)}を編集">編集</button> <button class="btn small tdDel" aria-label="${esc(t.text)}を削除">削除</button></td>
   </tr>`;
   el.innerHTML = `
-  <div class="card">
+  <div class="card" data-pane="pending">
     <h2>やることリスト <span class="hint">「いつまでに買う」「手続きする」などお金まわりのタスク管理</span></h2>
     <div class="row mb">
       <input type="text" id="tdText" placeholder="例: 利用していないサービスを見直す" aria-label="やることの内容" style="flex:1; min-width:180px">
@@ -2025,10 +2224,11 @@ function renderTodo(){
     </div>
     ${undone.length?`<table class="todo-table" aria-label="未完了のやること"><tbody>${undone.map(row).join('')}</tbody></table>`:'<p class="muted">未完了のタスクはありません。</p>'}
   </div>
-  ${done.length?`<div class="card">
+  ${done.length?`<div class="card" data-pane="done">
     <h2>完了済み <span class="hint">${done.length}件</span></h2>
     <table class="todo-table" aria-label="完了したやること"><tbody>${done.map(row).join('')}</tbody></table>
-  </div>`:''}`;
+  </div>`:'<p class="card muted" data-pane="done">完了したタスクはありません。</p>'}`;
+  showPanels('todo');
   el.querySelector('#tdAdd').onclick = ()=>{
     let values;
     try{ values=todoRecordValues({text:el.querySelector('#tdText').value,due:el.querySelector('#tdDue').value}); }
@@ -2062,7 +2262,7 @@ function renderSettings(){
   const el = document.getElementById('tab-settings');
   const s = state.settings;
   el.innerHTML = `
-  <div class="card">
+  <div class="card" data-pane="budget">
     <h2>予算設定</h2>
     <table>
       <tr><td>「${esc(labelRec())}」の月間予算(聖域除くアメックス)</td><td class="r"><input type="number" id="setBudget" value="${s.budgetRecurring}" style="width:130px"> 円</td></tr>
@@ -2117,7 +2317,7 @@ function renderSettings(){
     </div>
     <p class="muted mt">新カテゴリ名を入力した場合はカテゴリも同時に作成されます。明細をそのカテゴリに分類すると枠にカウントされます。</p>
   </div>
-  <div class="card">
+  <div class="card" data-pane="sync">
     <h2>自動同期 <span class="hint">変更をほかの端末にも反映します</span></h2>
     <p class="muted mb" id="settingsAppRelease"></p>
     <div class="row mb">
@@ -2130,7 +2330,7 @@ function renderSettings(){
     <p class="muted mt">変更はすぐにこの端末へ保存し、少し待つとクラウドにも自動で同期します。起動時・画面に戻ったとき・通信が戻ったときに、ほかの端末の変更も確認します。通信できない間の変更は残り、再接続後に送信します。両方の端末で変更が重なった場合だけ、残す内容の確認を表示します。入力途中のフォームは、追加・保存または取り消してから反映します。</p>
     <details class="mt"><summary class="muted">入れ替え前に退避したデータ</summary><p class="muted mt">直前の読み込み・上書きで退避した内容を、バックアップとして書き出せます。この端末にだけ保存されています。</p><div class="row mt"><button class="btn" id="syncRecoveryLocal">退避した端末データを出力</button><button class="btn" id="syncRecoveryCloud">退避したクラウドデータを出力</button></div></details>
   </div>
-  <div class="card">
+  <div class="card" data-pane="categories">
     <h2>カテゴリ管理 <span class="hint">「聖域」にチェックしたカテゴリは年間枠にカウントされ、経常支出から除外されます</span></h2>
     <div style="overflow-x:auto"><table>
       <tr><th>カテゴリ名</th><th style="text-align:center">聖域</th><th style="text-align:center">経常除外</th><th>枠(予算)</th><th></th></tr>
@@ -2154,7 +2354,7 @@ function renderSettings(){
       <button class="btn primary" id="catAdd">追加</button>
     </div>
   </div>
-  <div class="card">
+  <div class="card" data-pane="data">
     <h2>データ管理</h2>
     <div class="row mb">
       <select id="repRange">
@@ -2176,6 +2376,7 @@ function renderSettings(){
     </div>
     <p class="muted mt">明細 ${state.transactions.length}件 / 固定費 ${state.fixed.length}件 / 収入 ${state.incomes.length}件 / 辞書 ${Object.keys(state.merchantMap).length}語</p>
   </div>`;
+  showPanels('settings');
   el.querySelector('#setBudget').onchange = e=>{ s.budgetRecurring = parseInt(e.target.value)||0; persist(); };
   el.querySelector('#setLeisure').onchange = e=>{ s.leisureAnnual = parseInt(e.target.value)||0; persist(); };
   el.querySelector('#setCycle').onchange = e=>{ s.cycleMode = e.target.checked; persist(); };
@@ -2671,14 +2872,14 @@ if(window.matchMedia){
 /* ---------- スワイプでタブ切替 ---------- */
 const TAB_ORDER = ['dash','tx','fixed','income','todo','settings'];
 function activeTabName(){
-  const b = document.querySelector('nav button.active, #settingsBtn.active');
+  const b = document.querySelector('#nav button.active, #settingsBtn.active');
   return b ? b.dataset.tab : 'dash';
 }
 (function(){
   const area = document.querySelector('main');
   let sx = null, sy = null, ok = false;
   area.addEventListener('touchstart', e=>{
-    sx = e.touches[0].clientX; sy = e.touches[0].clientY; ok = true;
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; ok = !e.target.closest('input,textarea,select,[contenteditable]');
     // 横スクロールできる表の中から始まったスワイプは無視(表のスクロールを優先)
     let el = e.target;
     while(el && el !== area){
