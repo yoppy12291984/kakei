@@ -464,6 +464,15 @@ main{padding:16px max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-
 .budget-split strong{display:block;margin-top:3px;color:var(--ink);font-size:clamp(13px,3.6vw,16px);font-weight:500;overflow-wrap:anywhere}
 .budget-split span:nth-child(2){text-align:center}
 .budget-split span:last-child{text-align:right}
+.budget-split button.drill{overflow-wrap:anywhere;font:inherit;text-align:left;cursor:pointer;background:none;color:var(--seiiki);border:0;min-height:44px;padding:0}
+.sacred .leisure-open{color:var(--seiiki);border:1px solid var(--line);background:none;min-height:44px;width:100%;margin-top:10px;border-radius:10px;cursor:pointer;font-size:14px}
+.leisure-open:hover,.leisure-open:focus-visible{background:var(--line)}
+.rate-form{margin:10px 0;display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.rate-form input,.rate-form select{width:100%;min-width:0;box-sizing:border-box}
+.rate-form label{min-width:0;color:var(--sub);font-size:13px}
+.rate-form label:nth-child(n+3),.rate-form button{grid-column:1/-1}
+.rate-editor summary{grid-template-columns:1fr 12px;color:var(--ai)}
+.fx-rate{font-size:12px;display:block;white-space:normal;font-weight:400;color:var(--ai);overflow-wrap:anywhere}
 .matrix-scroll :is(th,td){white-space:nowrap;min-width:64px;height:44px}
 .matrix-scroll :is(th,td):first-child{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:2px 0 var(--line);white-space:normal;min-width:92px;max-width:clamp(96px,30vw,180px);overflow-wrap:anywhere}
 .matrix-scroll th[aria-current]{color:var(--ai);background:var(--ai-bg);font-weight:700;box-shadow:inset 0 -2px var(--ai)}
@@ -503,7 +512,7 @@ td.drill:first-child{color:var(--ai)}
 .fx-item summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto 12px;gap:10px;align-items:center;min-height:44px}
 .fx-item summary::-webkit-details-marker{display:none}
 .fx-item summary:after{content:"";border:solid var(--sub);border-width:0 1.5px 1.5px 0;width:7px;height:7px;transform:rotate(45deg)}
-.fx-item[open] summary:after{transform:rotate(225deg)}
+.fx-item[open]>summary:after,.rate-editor[open]>summary:after{transform:rotate(225deg)}
 .fx-item summary strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
 .fx-item summary .num{font-weight:500;text-align:right;white-space:nowrap}
 .fx-controls{padding:12px;background:var(--bg);border-radius:10px;margin-bottom:12px}
@@ -549,8 +558,6 @@ td.drill:first-child{color:var(--ai)}
 #headerImport:hover,#headerImport[aria-current]{color:var(--ink);background:var(--line)}
 #headerImport:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(max-width:480px){
-  #headerImport{font-size:12px;padding-inline:5px}
-  #headerImport svg{display:none}
   header{gap:3px}
 }
 @media(max-width:370px){
@@ -633,12 +640,12 @@ td.drill:first-child{color:var(--ai)}
     </svg>
     <span class="brand-copy">
       <span class="brand-name">Ledgers <small>OS</small></span>
-      <span class="ver">Ver.3.14.1</span>
+      <span class="ver">Ver.3.15.0</span>
     </span>
   </div>
   <span id="syncStatus" role="status" aria-live="polite"></span>
   <button id="themeBtn" title="テーマ切替" aria-label="テーマ切替"></button>
-  <button type="button" id="headerImport" title="明細を取り込む" aria-controls="txImportDetails"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M4 19h16"/></svg>Import</button>
+  <button type="button" id="headerImport" aria-label="Import" title="明細を取り込む" aria-controls="txImportDetails"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></button>
 <button id="settingsBtn" data-tab="settings" title="設定" aria-label="設定" aria-pressed="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 <nav id="nav" aria-label="メイン">
@@ -682,7 +689,7 @@ td.drill:first-child{color:var(--ai)}
   </section>
 </main>
 <div class="undo-notice" id="recordUndoNotice" hidden><span id="recordUndoMessage" role="status" aria-live="polite"></span><button type="button" class="btn" id="recordUndoButton">元に戻す</button></div>
-<footer>Ledgers OS · Household Finance<span class="app-release">Ver.3.14.1 · アプリ更新 <time datetime="2026-12-29T16:24:15.820Z">2026/12/30 01:24（日本時間）</time></span></footer>
+<footer>Ledgers OS · Household Finance<span class="app-release">Ver.3.15.0 · アプリ更新 <time datetime="2026-12-29T17:05:08.983Z">2026/12/30 02:05（日本時間）</time></span></footer>
 
 <script type="text/plain" id="suite-original-app">
 // 表示設定だけを端末に保存。業務データと同期設定は変更しない。
@@ -1059,7 +1066,7 @@ function mountSpendPanel(el,cycle,rows){
     if(jump)jump.onclick=()=>startAssignment(cycle,spendScope);
     el.querySelectorAll('.spend-link').forEach(b=>b.onclick=()=>{
       if(b.dataset.who==='unknown'){startAssignment(cycle,b.dataset.base);return;}
-      txMonth=cycle;
+      txMonth=cycle;txPeriodChosen=true;
       txFilters={query:'',category:'',source:'',audience:b.dataset.who,costType:b.dataset.cost,scope:b.dataset.base};
       switchTab('tx','list');
     });
@@ -1499,7 +1506,7 @@ function budgetRing(spent,limit,accent='var(--ai)',planned=0){
     <strong>${percent}</strong><small>使用率</small>
   </div>`;
 }
-function annualCard(label,spent,limit,footnote,sacred=false,planned=0){
+function annualCard(label,spent,limit,footnote,sacred=false,planned=0,cycle=null){
   const left=limit-spent;
   return `<div class="card${sacred?' sacred':''}">
     <div class="budget-top">
@@ -1515,17 +1522,18 @@ function annualCard(label,spent,limit,footnote,sacred=false,planned=0){
     </div>
     ${planned>0?`<div class="barnote"><span>予定支出（未確定） ${yen(planned)}</span><span class="num ${left<planned?'warntext':''}">予定込みで${left<planned?'超過':'残り'} ${yen(Math.abs(left-planned))}</span></div>`:''}
     <div class="annual-foot">${footnote}</div>
+    ${sacred&&cycle?`<button type="button" class="drill leisure-open" data-sacred data-cat="${esc(label)}" data-cyc="${cycle}" data-annual>${esc(label)}の内訳を見る　›</button>`:''}
   </div>`;
 }
 // 年間は選択月までの累計とは別に、選択年の全12か月を同じ請求月ルールで集計する。
-function categoryDetail({cat,month,annual,sort}){
+function categoryDetail({cat,month,annual,sort,sacred=false}){
   const year=month.slice(0,4),billing=state.settings.cycleMode;
   const start=dashPeriodRange(annual?year+'-01':month,billing).start;
   const end=dashPeriodRange(annual?year+'-12':month,billing).end;
   const groups=new Map();
   let count=0,total=0;
   for(const t of state.transactions){
-    if(t.category!==cat)continue;
+    if(sacred?!isSacred(t.category):t.category!==cat)continue;
     const key=cycleOf(t.date);
     if(annual?key.slice(0,4)!==year:key!==month)continue;
     if(!groups.has(key))groups.set(key,{rows:[],sum:0});
@@ -1540,6 +1548,7 @@ function categoryDetail({cat,month,annual,sort}){
     <div class="line-controls">${spendInfo(t)}${esc(t.date)} ・ ${esc(transactionTitle(t))}
       ${recovered(t)?`<small class="return-note">支払額 ${yen(t.amount)} ・ 回収 ${yen(recovered(t))}</small>`:''}
     </div></details>`;
+  const seed=sacred&&annual?leisureYearTotal(year)-total:0;
   const byAmount=annual&&sort==='amount';
   const newest=(a,b)=>b.date.localeCompare(a.date);
   const rows=byAmount?[...groups.values()].flatMap(group=>group.rows)
@@ -1557,6 +1566,7 @@ function categoryDetail({cat,month,annual,sort}){
       <button type="button" data-scope="month" aria-pressed="${!annual}">${Number(month.slice(5))}月${billing?'請求':''}</button>
     </div>
     <div class="detail-total"><span>${count}件 ・ 実質合計</span><strong class="num">${yen(total)}</strong></div>
+    ${seed?`<p class="muted">明細のない月の集計分 ${yen(seed)} を含む年間合計 ${yen(total+seed)}</p>`:''}
     <p class="detail-period">${start.replaceAll('-','/')} 〜 ${end.replaceAll('-','/')} ・ ${billing?'請求月':'暦月'}ベース</p>
     ${annual&&count>1?`<div class="detail-sort" role="group" aria-label="年間明細の並び順">
       <button type="button" data-sort="date" aria-pressed="${!byAmount}">日付順</button>
@@ -1899,7 +1909,7 @@ function renderDash(keepMatrixPosition=false){
       </div>
       ${planRec>0?`<div class="barnote"><span class="muted">予定支出(未確定) <span class="num">${yen(planRec)}</span></span><span class="num ${budget-st.base-planRec<0?'warntext':''}">実質残り ${yen(budget-st.base-planRec)}</span></div>`:''}
       <div class="budget-split">
-        <span>聖域<strong class="num">${yen(st.leisure)}</strong></span>
+        <button type="button" class="drill" data-sacred data-cat="${esc(labelSac())}" data-cyc="${cyc}">${esc(labelSac())} ›<strong class="num">${yen(st.leisure)}</strong></button>
         <span>経常除外<strong class="num">${yen(st.excl)}</strong></span>
         <span>実質支出<strong class="num">${yen(st.total)}</strong></span>
       </div>
@@ -1919,7 +1929,7 @@ function renderDash(keepMatrixPosition=false){
       ${annualCard(labelRec(),annualBase,annualBudget,
         `<span>${year}年 ・ 月別予算の合計</span>${dlYear!==null?`<span>年末まで ${dlYear}日</span>`:''}`)}
       ${annualCard(labelSac(),ly,lb,
-        `<span>${year}年${lbOverridden?' ・ 個別枠':''}</span><span>回数・費用を維持し、削減対象外</span>`,true,planSac)}
+        `<span>${year}年${lbOverridden?' ・ 個別枠':''}</span><span>回数・費用を維持し、削減対象外</span>`,true,planSac,cyc)}
     </div>
   ${exclCatList.length?`<div class="card">
     <h2>経常除外カテゴリ(年間実績) <span class="hint">${year}年・経常にも聖域にも入らない独立の財布。タップで明細</span></h2>
@@ -1994,7 +2004,7 @@ function renderDash(keepMatrixPosition=false){
     d.setAttribute('aria-label',d.dataset.cat+'・'+(annual?d.dataset.cyc.slice(0,4)+'年の年間':d.dataset.cyc+'の')+'明細を表示');
     d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();d.click();}};
     d.onclick=()=>{
-      dashDetail={cat:d.dataset.cat,month:d.dataset.cyc,annual,returnY:window.scrollY};
+      dashDetail={cat:d.dataset.cat,sacred:d.hasAttribute("data-sacred"),month:d.dataset.cyc,annual,returnY:window.scrollY};
       renderDash(true);
       document.getElementById('detailCard')?.scrollIntoView({behavior:'smooth',block:'start'});
     };
@@ -2057,6 +2067,7 @@ function renderDash(keepMatrixPosition=false){
 
 /* ---------- 明細 ---------- */
 let txMonth = '';
+let txPeriodChosen=false;
 // 表示条件と取り消し履歴は端末の画面内だけで保持。明細の audience だけを保存する。
 let assignMonth='', assignScope='', assignCategory='', assignView='unknown', assignOrder='amount';
 let assignLimit=80, assignDirty=false;
@@ -2349,7 +2360,7 @@ function renderTx(){
     const details=el.querySelector('#'+id); if(details) txDetailsOpen[name]=details.open;
   }
   const cycles=[...new Set(state.transactions.map(t=>cycleOf(t.date)))].sort().reverse();
-  if(!txMonth) txMonth=cycles[0]||currentCycle();
+  if(!txMonth) txMonth=monthKey();
   if(txMonth!=='*' && !cycles.includes(txMonth)) cycles.push(txMonth);
   cycles.sort().reverse();
   const categories=Array.from(new Set([...catNamesSel(),...state.transactions.map(t=>t.category)])).filter(Boolean);
@@ -2394,7 +2405,7 @@ function renderTx(){
   '</details>';
   draftIds.forEach(id=>{ const input=el.querySelector('#'+id); if(input && Object.hasOwn(txFormDraft,id)) input.value=txFormDraft[id]; });
 
-  el.querySelector('#txMonthSel').onchange=e=>{ txMonth=e.target.value; renderTx(); };
+  el.querySelector('#txMonthSel').onchange=e=>{ txPeriodChosen=true; txMonth=e.target.value; renderTx(); };
   el.querySelector('#txSearch').oninput=e=>{ txFilters.query=e.target.value; renderTxResults(); };
   el.querySelector('#txCategoryFilter').onchange=e=>{ txFilters.category=e.target.value; renderTxResults(); };
   for(const [id,key] of [['whoFilter','audience'],['costFilter','costType'],['scopeFilter','scope']]){
@@ -2507,6 +2518,86 @@ function renderSavingsAdvice(host){
 }
 function importMerchantKey(merchant){ return cleanMerchant(merchant).replace(/\s*\(\d+件目\)$/, '').trim(); }
 function importRowKey(row){ return JSON.stringify([row.date, importMerchantKey(row.merchant), row.amount]); }
+// 確定した登録料金と、実際の決済金額を分ける。日付は端末の暦日。
+function rateToday(d=new Date()){
+  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+}
+function rateAt(f,today){
+  if(!f.nextRate||f.nextRate.date>today)return f;
+  const {nextRate,...rest}=f;
+  return {...rest,amount:nextRate.amount,annualFee:nextRate.annualFee,rateSince:nextRate.date};
+}
+function setRate(f,price,annual,date,today){
+  if(!Number.isSafeInteger(price)||price<=0||!validImportDate(date))throw Error('料金と適用日を確認してください。');
+  const amount=annual?Math.round(price/12):price;
+  if(!amount)throw Error('月換算額が1円未満です。');
+  const base={...rateAt(f,today),rateChecked:today};
+  delete base.nextRate;
+  base.nextRate={date,amount,annualFee:annual?price:0};
+  return rateAt(base,today);
+}
+// 決済代行の店名だけで別サービスや商品を紐付けない。
+function subscriptionKey(value){
+  const name=String(value||'').normalize('NFKC').toLowerCase().replace(/\s+/g,'').replace(/【(?:本人|家族)】$/,'');
+  const rules=[
+    ['netflix',/^(?:netflix|ネットフリックス)(?:\(同\)|合同会社)?(?:[−-]?東京都渋谷区)?$/],
+    ['disney',/^(?:disney|ディズニー)(?:\+|plus|プラス)$/],
+    ['audible',/^(?:amazon|アマゾン)?(?:audible|オーディブル)(?:\.co\.jp|会費|月会費)?$/],
+    ['kindle',/^(?:amazon)?kindleunlimited$/],['prime-adfree',/^primevideo広告フリー$/],
+    ['spotify',/^spotify(?:premium)?$/],['fod',/^fodプレミアム$/],
+    ['youtube',/^(?:google\*?)?youtubepremium$/],['member',/^(?:google\*?)?youtubemember$/],
+    ['googleone',/^(?:google\*?)?googleone(?:googlepayment)?$/],
+    ['ms-store',/^microsoftjapanco\.?[,]?ltd\.?$/],
+    ['m365',/^microsoft365(?:personal|family)?$/],
+    ['unext',/^u-?next$/],['dazn',/^dazn$/],['hulu',/^hulu$/]
+  ];
+  return rules.find(([,rx])=>rx.test(name))?.[0]||'';
+}
+function rateChecks(fixed,tx,today){
+  const accounts=fixed.map(f=>subscriptionKey(f.label));
+  const charges=new Map();
+  for(const t of tx){
+    if((t.src&&t.src!=='csv')||t.recurringFixedId||!validImportDate(t.date)||t.date>today)continue;
+    let key=subscriptionKey(t.itemLabel||t.merchant);
+    if(key==='ms-store'&&fixed[accounts.indexOf('m365')]?.annualFee)key='m365';
+    if(!key||!accounts.includes(key))continue;
+    if(!charges.has(key))charges.set(key,[]);
+    charges.get(key).push(t);
+  }
+  const days=(a,b)=>(Date.parse(a)-Date.parse(b))/86400000;
+  return fixed.flatMap((original,i)=>{
+    const f=rateAt(original,today),key=accounts[i],list=charges.get(key);
+    if(!list||accounts.indexOf(key)!==accounts.lastIndexOf(key)||f.method!=='amex'||f.cancel||f.autoPost||f.nextRate||!(f.amount>0))return [];
+    const [a,b,c]=list.sort((x,y)=>y.date.localeCompare(x.date));
+    const price=f.annualFee||f.amount;
+    if(a.date<=(f.rateChecked||'')||days(today,a.date)>45||!(a.amount>0)||a.reimbursement||(f.active&&a.amount===price))return [];
+    const annual=!!f.annualFee;
+    const interval=b?days(a.date,b.date):0;
+    const owner=t=>String(t.merchant||"").match(/【(本人|家族)】$/)?.[1]||'';
+    // 年払いは前回の年額と間隔を照合。月払いは新料金が2か月続いたときだけ。
+    const clear=b&&!b.reimbursement&&a.date.slice(0,7)!==b.date.slice(0,7)&&
+      (!c||c.date.slice(0,7)!==b.date.slice(0,7))&&owner(a)===owner(b)&&a.amount>=price*0.7&&a.amount<=price*1.5&&
+      (annual?interval>=350&&interval<=380&&b.amount===price&&f.active&&subscriptionKey(a.itemLabel||a.merchant)===subscriptionKey(b.itemLabel||b.merchant):
+        interval>=25&&interval<=35&&b.amount===a.amount&&
+        b.date>(f.rateChecked||'')&&(!f.active||b.date>=(f.rateSince||''))&&(!c||days(b.date,c.date)>=24));
+    return [{i,f,a,b,annual,clear:!!clear}];
+  });
+}
+function applyImportedRates(fixed,transactions,additions,today=rateToday()){
+  const changes=[];
+  if(!fixed?.length||!additions.length)return {fixed,changes};
+  const result=fixed.slice();
+  for(const {i,f,a,b,annual,clear} of rateChecks(fixed,transactions,today)){
+    if(!clear||!additions.includes(a)||(!annual&&additions.includes(b)&&!f.active&&!f.rateChecked))continue;
+    const updated=setRate(f,a.amount,annual,annual?a.date:b.date,today);
+    updated.active=true;
+    updated.rateLog=(f.active?'料金変更':'再開')+'　'+a.date+' 明細照合　'+yen(f.amount)+' → '+yen(updated.amount);
+    result[i]=updated;
+    changes.push(f.label+' '+updated.rateLog);
+  }
+  return {fixed:changes.length?result:fixed,changes};
+}
+
 function validImportDate(value){
   if(typeof value!=='string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const [y,m,d] = value.split('-').map(Number);
@@ -2712,6 +2803,11 @@ function renderImportPreview(){
   const changed=rows.filter(r=>r.status==='changed').length;
   const selectedRows=parsed.analysisOnly?[]:rows.filter(r=>selected.has(r.index));
   const adviceReady=adviceReadyForImport(parsed,rows,selected);
+  const ratePreview=chosen=>{
+    if(!state.fixed?.length||!chosen.length)return '';
+    const changes=applyImportedRates(state.fixed,state.transactions.concat(chosen),chosen).changes;
+    return changes.length?'固定費も更新　'+changes.join('、'):'';
+  };
   host.innerHTML=`<div class="mt" style="border-top:1px solid var(--line);padding-top:14px">
     <h2>${parsed.analysisOnly?'統合アドバイスの保存前確認':'取り込み前の確認'} <span class="hint">${esc(parsed.sourceName)}</span></h2>
     <p class="muted">有効な明細 ${rows.length}件・${parsed.analysisOnly?'購入総額（返金等差引前）':'合計 '}${yen(rows.reduce((sum,r)=>sum+r.amount,0))}<br>同じPDFから取込済み ${imported}件 / 既存明細との一致候補 ${overlaps}件${parsed.analysisOnly?` / 既存にない明細 ${rows.length-imported-overlaps-changed}件 / 内容が変わった明細 ${changed}件<br>元PDF ${parsed.advice.sourceNames.length}通・利用日 ${esc(parsed.advice.periodStart)}〜${esc(parsed.advice.periodEnd)}`:` / 支払・返金・0円を除外 ${parsed.ignored}件 / 入力エラー ${parsed.errors.length}件`}</p>
@@ -2722,6 +2818,7 @@ function renderImportPreview(){
       <span style="flex:1;min-width:0;overflow-wrap:anywhere"><strong>${esc(r.merchant)}</strong> <span class="num">${yen(r.amount)}</span><br><span class="muted">${r.date}・${r.status==='imported'?'取込済み':r.status==='changed'?'保存済みの内容が変更されています':r.status==='overlap'?(parsed.analysisOnly?'既存と一致':'既存と一致・要確認'):(parsed.analysisOnly?'既存にない明細':'追加候補')}</span></span>
     </label>`).join('')}</div>`:''}
     ${parsed.advice?`<details class="mt" open><summary>AIの節約アドバイス（${parsed.advice.suggestions.length}件）</summary><p class="muted mt">${esc(parsed.advice.summary)}</p><ul style="padding-left:22px">${parsed.advice.suggestions.map(s=>`<li><strong>${esc(s.title)}</strong>：${esc(s.action)}<br><span class="hint">根拠 ${s.observedCount}件・${yen(s.observedAmount)}</span></li>`).join('')}</ul><p id="importAdviceStatus" class="hint">${parsed.analysisOnly?(adviceReady?'統合アドバイスだけをHomeに保存します。':'既存にない、または内容が変わった明細があるため保存できません。先に各PDFと保存済み明細を確認してください。'):adviceReady?'アドバイスもHomeに保存します。':'未選択の新規明細があるため、今回はアドバイスを保存しません。'}</p></details>`:''}
+    <p class="muted" id="ratePreview">${esc(ratePreview(selectedRows))}</p>
     <p class="mt" id="importSelectedSummary">${parsed.analysisOnly?'追加・変更する明細 0件':`追加する明細 ${selectedRows.length}件・${yen(selectedRows.reduce((sum,r)=>sum+r.amount,0))}`}</p>
     <div class="row mt"><button class="btn primary" id="importConfirm" ${parsed.fatal||(!selectedRows.length&&!adviceReady)?'disabled':''}>${parsed.analysisOnly?'統合アドバイスを保存':adviceReady?(selectedRows.length?'明細とアドバイスを保存':'アドバイスを保存'):'選択した明細を取り込む'}</button><button class="btn" id="importCancel">キャンセル</button></div>
   </div>`;
@@ -2731,6 +2828,7 @@ function renderImportPreview(){
       const index=Number(input.dataset.importIndex);
       if(input.checked) selected.add(index); else selected.delete(index);
       const chosen=rows.filter(r=>selected.has(r.index));
+      document.getElementById('ratePreview').textContent=ratePreview(chosen);
       document.getElementById('importSelectedSummary').textContent=`追加する明細 ${chosen.length}件・${yen(chosen.reduce((sum,r)=>sum+r.amount,0))}`;
       const ready=adviceReadyForImport(parsed,rows,selected);
       const confirmButton=document.getElementById('importConfirm');
@@ -2770,19 +2868,23 @@ function confirmImportPreview(){
   const reportsBefore=state.savingsReports;
   const reportsNext=adviceReady?savingsReportsWith(parsed.advice):reportsBefore;
   const adviceSaved=adviceReady && reportsNext!==reportsBefore;
+  const oldFixed=state.fixed;
+  const rates=applyImportedRates(oldFixed,state.transactions.concat(additions),additions);
   if(additions.length || adviceSaved){
+    if(rates.changes.length)state.fixed=rates.fixed;
     const before=state.transactions, beforeUpdatedAt=state.updatedAt;
     if(additions.length) state.transactions=before.concat(additions);
     if(adviceSaved) state.savingsReports=reportsNext;
     if(persist()===false){
       state.transactions=before;
+      if(rates.changes.length)state.fixed=oldFixed;
       if(reportsBefore===undefined) delete state.savingsReports; else state.savingsReports=reportsBefore;
       if(beforeUpdatedAt===undefined) delete state.updatedAt; else state.updatedAt=beforeUpdatedAt;
       if(typeof renderDataStatus==='function') renderDataStatus();
       document.getElementById('importMsg').textContent='端末に保存できなかったため、取り込みを完了していません。保存領域を確認して、もう一度お試しください。';
       return;
     }
-    if(additions.length) txMonth=cycleOf(additions[additions.length-1].date);
+
   }
   importPreview=null; ++importRequest;
   document.getElementById('csvPaste').value='';
@@ -2790,6 +2892,7 @@ function confirmImportPreview(){
   document.getElementById('importMsg').textContent=additions.length
     ? `${additions.length}件・${yen(additions.reduce((sum,r)=>sum+r.amount,0))}を追加しました。未選択・取込済み ${fresh.length-additions.length}件、支払・返金等 ${ignored}件、入力エラー ${errors}件は追加していません。`
     : parsed.analysisOnly?'明細の追加・変更はありません。':'追加する明細はありません。取込済みの明細は追加していません。';
+  if(rates.changes.length)document.getElementById('importMsg').textContent+=' 固定費を更新　'+rates.changes.join('、');
   if(parsed.advice) document.getElementById('importMsg').textContent+=adviceSaved?(parsed.analysisOnly?' 統合アドバイスをHomeに保存しました。':' AIの節約アドバイスをHomeに保存しました。'):adviceReady?(parsed.analysisOnly?' このPDFの組み合わせの同じ、または新しいアドバイスは保存済みです。':' このPDFの同じ、または新しいアドバイスは保存済みです。'):' 未選択の新規明細があるため、アドバイスは保存していません。';
 }
 function splitCsvLine(line){
@@ -2817,6 +2920,15 @@ function normDate(s){
 /* ---------- 固定費 ---------- */
 let fxSort = {key:null, dir:1};
 // 自動明細は登録IDを優先。カード明細は同じ店名で両月各1件のときだけ参考差額を表示する。
+// 日をまたいで復帰したときだけ、予約料金と未選択の期間を再評価する。
+let lastRateDay='';
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden||!lastRateDay||lastRateDay===rateToday()||hasSyncDraft())return;
+  if(txMonth===lastRateDay.slice(0,7)&&!txPeriodChosen){
+    txMonth=monthKey();renderTx();
+  }
+  renderFixed();
+});
 function fixedChanges(active,months){
   const key=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/\s/g,'').replace(/【(本人|家族)】$/,'');
   const owner=t=>String(t.merchant).trim().match(/【(本人|家族)】$/)?.[1];
@@ -2876,7 +2988,10 @@ function fixedSummary(count,hasFuture,amex,other,partner){
 }
 function renderFixed(){
   const el = document.getElementById('tab-fixed');
-  const act = state.fixed.filter(f=>f.active);
+  const today=rateToday();
+  lastRateDay=today;
+  const current=state.fixed.map(f=>rateAt(f,today));
+  const act = current.filter(f=>f.active);
   const totAmex = act.filter(f=>f.method==='amex').reduce((s,f)=>s+f.amount,0);
   const totOther = act.filter(f=>f.method==='other').reduce((s,f)=>s+f.amount,0);
   const totChisa = act.filter(f=>f.method==='chisa').reduce((s,f)=>s+f.amount,0);
@@ -2884,7 +2999,7 @@ function renderFixed(){
   const prior=shiftCycle(cycle,-1);
   const changes=selectedViews.fixed==='review'?fixedChanges(act,compareMonths(cycle,prior).months):[];
   const savings=act.filter(f=>f.cancel).reduce((sum,f)=>sum+f.amount,0);
-  let list = [...state.fixed];
+  let list = [...current];
   if(fxSort.key){
     list.sort((a,b)=>{
       if(a.active !== b.active) return a.active ? -1 : 1;
@@ -2895,6 +3010,7 @@ function renderFixed(){
     });
   }
   const view=selectedViews.fixed;
+  const checks=view==='review'?rateChecks(current,state.transactions,today):[];
   const expanded=new Set([...el.querySelectorAll('.fx-item[open]')].map(row=>row.dataset.id));
   const draft=Object.fromEntries([...el.querySelectorAll('.fx-entry [id]:not(button)')].map(input=>[input.id,input.value]));
   const matches={
@@ -2909,12 +3025,25 @@ function renderFixed(){
   const rowHtml=f=>`
     <details class="fx-item" data-id="${esc(f.id)}" ${expanded.has(f.id)?'open':''}>
       <summary>
-        <strong>${!f.active?'<span class="pill warn">停止中</span> ':f.cancel?'<span class="pill seiiki">見直し</span> ':''}${esc(f.label)}</strong>
+        <strong>${!f.active?'<span class="pill warn">停止中</span> ':f.cancel?'<span class="pill seiiki">見直し</span> ':''}${esc(f.label)}
+        ${f.nextRate?`<small class="fx-rate">${esc(f.nextRate.date)} から ${yen(f.nextRate.amount)} / 月</small>`:f.annualFee?`<small class="fx-rate">年払い ${yen(f.annualFee)}</small>`:''}</strong>
         <span class="num">${yen(f.amount)}</span>
       </summary>
       <div class="fx-controls">
         <strong>${esc(f.label)}</strong>
-        <p class="muted mb">${f.method==='amex'?'AMEX':f.method==='chisa'?'パートナー':'その他'} ・ 年換算 ${yen(f.amount*12)}${f.note?' ・ '+esc(f.note):''}</p>
+        <p class="muted mb">${f.method==='amex'?'AMEX':f.method==='chisa'?'パートナー':'その他'} ・ ${f.annualFee?'年払い '+yen(f.annualFee):'年換算 '+yen(f.amount*12)}${f.note?' ・ '+esc(f.note):''}</p>
+        ${f.method==='amex'?`<details class="rate-editor">
+          <summary>料金を更新・予約</summary>
+          <form class="rate-form">
+            <label>支払周期<select name="period"><option value="month">月払い</option><option value="year" ${f.annualFee?'selected':''}>年払い</option></select></label>
+            <label>支払額（円）<input type="number" inputmode="numeric" name="price" min="1" required value="${Number(f.annualFee||f.amount)}"></label>
+            <label>適用日<input type="date" name="since" required value="${today}"></label>
+            <label>メモ<input name="memo" value="${esc(f.note||'')}"></label>
+            <button class="btn primary" type="submit">料金を保存</button>
+            ${f.nextRate?'<button class="btn small rate-cancel" type="button">変更予約を取り消す</button>':''}
+          </form>
+          <p class="muted">年払いは月換算して表示します。将来の日付で予約でき、保存すると前の予約を置き換えます。停止・再開は別に操作できます。</p>
+        </details>`:''}
         <div class="row">
           <label>分類<select class="fxcat">${catNames().map(x=>`<option ${x===f.category?'selected':''}>${esc(x)}</option>`).join('')}${catNames().includes(f.category)?'':`<option selected>${esc(f.category)}</option>`}</select></label>
           <label><input type="checkbox" class="fxcancel" ${f.cancel?'checked':''}>解約候補</label>
@@ -2943,10 +3072,16 @@ function renderFixed(){
   el.innerHTML = `
   ${fixedSummary(act.length,act.some(f=>f.autoPost&&f.autoStart>monthKey()),totAmex,totOther,totChisa)}
   <div data-pane="review" class="card review-card">
+    <h2>料金と再開のチェック</h2>
+    <p class="muted">明細の取り込み時に対象サービスを照合します。同額の月払いが2回続いた場合や、登録年額と前回の決済が一致した年払いの更新時に反映します。請求がなくても自動停止しません。</p>
+    ${current.filter(f=>f.nextRate||f.rateLog).map(f=>`<div class="fx-change"><span>${esc(f.label)}<small>${f.nextRate?esc(f.nextRate.date)+' から '+yen(f.nextRate.amount)+' / 月':esc(f.rateLog)}</small></span><strong>${f.nextRate?'予約':'反映済み'}</strong></div>`).join('')}
+    ${checks.map(({i,f,a})=>`<div class="fx-change"><span>${esc(f.label)}${!f.active?' ・ 停止中':''}<small>${esc(a.date)} 支払 ${yen(a.amount)}<br>登録 ${yen(f.annualFee||f.amount)} / ${f.annualFee?'年':'月'}</small></span><button class="btn small rate-review" data-index="${i}">確認</button></div>`).join('')||'<p class="muted">直近の請求に確認待ちの料金差はありません。</p>'}
+  </div>
+  <div data-pane="review" class="card">
     <h2>支払額の増減 <span class="hint">${cycle} と ${prior} の比較${cycle>=currentCycle()?'（集計途中）':''}</span></h2>
     ${changes.length?`<p class="num">比較できた増減の合計　${signedYen(changes.reduce((sum,r)=>sum+r.diff,0))}</p>`:''}
     ${changes.map(r=>`<div class="fx-change"><span>${esc(r.label)}<small class="num">${yen(r.prior)} → ${yen(r.amount)}</small></span><strong class="num ${r.diff>0?'warntext':'oktext'}">${signedYen(r.diff)}</strong></div>`).join('')||'<p>両月で確認できた増減はありません。</p>'}
-    <p class="muted">月次で選択した月と前月に各1件ある自動明細、または店名が一致した候補を比較。登録額はそのままです。</p>
+    <p class="muted">月次で選択した月と前月に各1件ある自動明細、または店名が一致した候補を比較。この比較自体では登録額を変更しません。</p>
   </div>
   <div class="card" data-pane="list auto review paused">
     <div class="fx-list-head">
@@ -2974,6 +3109,13 @@ function renderFixed(){
     const field=el.querySelector('#'+id);
     if(field.tagName!=='SELECT'||[...field.options].some(o=>o.value===value))field.value=value;
   }
+  for(const button of el.querySelectorAll('.rate-review'))button.onclick=()=>{
+    const id=current[Number(button.dataset.index)].id;
+    switchTab('fixed','list');renderFixed();
+    const row=[...el.querySelectorAll('.fx-item')].find(x=>x.dataset.id===id);
+    row.open=true;row.querySelector('.rate-editor').open=true;
+    row.scrollIntoView({block:'center'});
+  };
   el.querySelector('#fxOrder').value=sortedBy;
   el.querySelector('#fxOrder').onchange=e=>{
     const [key,direction]=e.target.value.split(':');
@@ -3039,7 +3181,27 @@ function renderFixed(){
       alert(`「${f.label}」の${start}〜${monthKey()}を確認し、${Math.max(0,after-before)}件の過去明細を追加しました。\n同名・同額の手動明細がある月は重複を避けてスキップします。`);
     };
     tr.querySelector('.fxcancel').onchange = e=>{ f.cancel = e.target.checked; persist(); renderFixed(); };
-    tr.querySelector('.fxtoggle').onclick = ()=>{ f.active = !f.active; persist(); renderFixed(); };
+    const saveRate=change=>{
+      if(!commitLogMutation(change))alert('保存できませんでした。同期状態を確認してください。');
+      renderFixed();
+    };
+    const form=tr.querySelector('.rate-form');
+    if(form)form.onsubmit=e=>{
+      e.preventDefault();
+      const data=new FormData(form);
+      try{
+        const next=setRate(f,Number(data.get('price')),data.get('period')==='year',data.get('since'),rateToday());
+        next.note=data.get('memo').trim();
+        delete next.rateLog;
+        saveRate(()=>{state.fixed[state.fixed.indexOf(f)]=next;});
+      }catch(error){alert(error.message);}
+    };
+    const cancel=tr.querySelector('.rate-cancel');
+    if(cancel)cancel.onclick=()=>saveRate(()=>{delete f.nextRate;});
+    tr.querySelector('.fxtoggle').onclick = ()=>saveRate(()=>{
+      f.active=!f.active;
+      if(f.method==='amex'){f.rateChecked=rateToday();delete f.rateLog;}
+    });
     tr.querySelector('.fxdel').onclick = ()=>{
       if(confirm(`「${f.label}」を削除します。よろしいですか?\n(一時的に集計から外すだけなら「停止」がおすすめです)`)){
         state.fixed = state.fixed.filter(x=>x.id!==f.id);
@@ -3048,11 +3210,17 @@ function renderFixed(){
     };
     tr.querySelector('.fxedit').onclick = ()=>{
       const label = prompt('項目名', f.label); if(label===null) return;
-      const amount = prompt('月額(円)', f.amount); if(amount===null) return;
+      const displayed=rateAt(f,rateToday());
+      const amount = prompt('月額(円)', displayed.amount); if(amount===null) return;
       const curM = f.method==='amex'?'1':(f.method==='other'?'2':'3');
       const m = prompt('支払区分を番号で入力\n1 = AMEX\n2 = その他(自分の口座)\n3 = パートナー', curM);
       if(m===null) return;
       const note = prompt('メモ', f.note||''); if(note===null) return;
+      if(displayed!==f){Object.assign(f,displayed);delete f.nextRate;}
+      if(displayed.amount!==(parseInt(amount)||0)||label.trim()!==f.label||m!==curM){
+        delete f.nextRate;delete f.annualFee;delete f.rateLog;
+        f.rateChecked=rateToday();
+      }
       f.label = label.trim()||f.label; f.amount = parseInt(amount)||0; f.note = note;
       const mv = m.trim();
       if(mv==='1') f.method='amex';
