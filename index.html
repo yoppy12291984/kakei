@@ -280,6 +280,46 @@ footer{text-align:center; font-size:10.5px; color:var(--faint); padding:24px; le
 .tx-tools label,.tx-manual label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--sub);min-width:0;}
 .tx-tools input,.tx-tools select,.tx-manual input,.tx-manual select{width:100%;min-height:44px;}
 .tx-tools input[type=search]{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);}
+#tab-tx .assign-card{max-width:720px;margin:0 auto 12px;padding:12px 15px;overflow-anchor:none}
+.assign-top,.assign-total,.assign-meta,.assign-entry summary{display:flex;align-items:center;gap:8px}
+.assign-top,.assign-entry summary{justify-content:space-between}
+.assign-top h2{margin:0;font-size:16px}
+.assign-card select,.assign-card button{font:inherit;min-width:0;min-height:44px;cursor:pointer;color:inherit}
+.assign-card select{max-width:100%;font-size:13px;padding:5px 8px;background:var(--card)}
+.assign-status{position:sticky;top:calc(51px + env(safe-area-inset-top,0px));z-index:5;background:var(--card);padding:3px 0}
+.assign-total{font-size:12px;color:var(--sub)}
+.assign-total b{font-weight:600;color:var(--ink)}
+.assign-total strong{font-weight:550;color:var(--ink);font-size:18px;margin-left:auto}
+.assign-total button{border:0;color:var(--ai);background:none;padding:0 4px;white-space:nowrap}
+.assign-total button:disabled{color:var(--faint);cursor:default}
+.assign-meter{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.assign-meter i{display:block;background:var(--fixed-cost);height:100%}
+.assign-feedback,.assign-note,.assign-meta,.assign-empty{color:var(--sub);font-size:12px}
+.assign-feedback{margin:6px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.assign-tools,.assign-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#assignCategory{width:100%;margin-top:6px}
+.assign-filters summary{cursor:pointer;min-height:44px;line-height:44px;font-size:12px;color:var(--ai);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.assign-filters[open]{margin-bottom:8px}
+.assign-entry{padding:4px 0 7px;border-top:1px solid var(--line)}
+.assign-entry summary{cursor:pointer;min-height:28px;font-size:14px;list-style:none}
+.assign-entry summary::-webkit-details-marker{display:none}
+.assign-entry summary:after{content:"";border:solid var(--sub);border-width:0 1px 1px 0;width:5px;height:5px;transform:rotate(45deg);margin-right:3px;flex:none}
+.assign-entry details[open] summary:after{transform:rotate(225deg)}
+.assign-name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.assign-entry strong{font-size:15px;font-weight:550;white-space:nowrap}
+.assign-meta{margin:0 0 4px;flex-wrap:wrap;font-size:11px;line-height:1.4}
+.assign-note,.assign-meta{overflow-wrap:anywhere}
+.assign-picks button{font-size:13px;border:1px solid var(--line);border-radius:9px;background:var(--bg);touch-action:manipulation}
+.assign-picks button[data-pick=self]{color:var(--ai)}
+.assign-picks button[data-pick=family]{color:var(--seiiki)}
+.assign-picks button[data-pick=shared]{color:var(--fixed-cost)}
+.assign-picks button[aria-pressed=true],.assign-picks button:active{background:color-mix(in srgb,currentColor 10%,var(--card));border-color:currentColor}
+.assign-picks button[aria-pressed=true]:before{content:"✓ ";font-weight:600}
+.assign-card button.btn{width:100%;font-size:13px}
+.assign-empty{text-align:center;padding:20px 0}
+.assign-jump{width:100%;min-height:44px;border:0;border-radius:9px;background:var(--ai-bg);color:var(--ai);cursor:pointer;font-size:13px;font-weight:500;font-family:inherit}
+@media(max-width:360px){#tab-tx .assign-card{padding:8px 10px}.assign-card select{font-size:12px;padding:4px}.assign-total strong{font-size:16px}.assign-total{font-size:11px;gap:4px}}
+
 .tx-summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin-bottom:12px;}
 .tx-summary strong{font-size:14px;}
 .tx-disclosure>summary{cursor:pointer;font-size:14px;font-weight:700;min-height:44px;display:list-item;align-content:center;line-height:1.7;}
@@ -527,7 +567,7 @@ td.drill:first-child{color:var(--ai)}
     </svg>
     <span class="brand-copy">
       <span class="brand-name">Ledgers <small>OS</small></span>
-      <span class="ver">Ver.3.13.0</span>
+      <span class="ver">Ver.3.13.1</span>
     </span>
   </div>
   <button id="themeBtn" title="テーマ切替" aria-label="テーマ切替"></button>
@@ -565,7 +605,7 @@ td.drill:first-child{color:var(--ai)}
   <section id="tab-settings" class="hidden"></section>
 </main>
 <div class="undo-notice" id="recordUndoNotice" hidden><span id="recordUndoMessage" role="status" aria-live="polite"></span><button type="button" class="btn" id="recordUndoButton">元に戻す</button></div>
-<footer>Ledgers OS · Household Finance<span class="app-release">Ver.3.13.0 · アプリ更新 <time datetime="2026-12-29T13:49:57.482Z">2026/12/29 22:49（日本時間）</time></span></footer>
+<footer>Ledgers OS · Household Finance<span class="app-release">Ver.3.13.1 · アプリ更新 <time datetime="2026-12-29T14:20:59.396Z">2026/12/29 23:20（日本時間）</time></span></footer>
 
 <script type="text/plain" id="suite-original-app">
 // 表示設定だけを端末に保存。業務データと同期設定は変更しない。
@@ -876,6 +916,7 @@ function spendPanel(rows){
     '<div class="spend-cols"><span>対象</span><span>合計</span><span class="spend-mark fixed">固定費</span><span class="spend-mark other">それ以外</span></div>'+
     Object.entries(audiences()).map(([key,label])=>row(key,label,groups[key])).join('')+
     '<div class="spend-total">'+row('','合計',sum)+'</div>'+
+    (groups.unknown.count&&appTabPrefs.visible().includes('tx')?'<button class="assign-jump" type="button">未設定の'+groups.unknown.count+'件を振り分ける ›</button>':'')+
     '<details class="spend-help"><summary>共通は自分＋家族 ・ 集計のしくみ</summary>'+
     '回収後の実質額です。全支出には聖域・経常除外も含みます。家賃・光熱費・家計の食費と日用品は共通、子ども関連は家族、本人のジム・投資情報は自分と推定します。'+
     '固定費は自動計上、登録名との照合、会費や保険などから推定します。判別できない支払いは「それ以外」に含めます。Fixedの登録月額は加算しません。'+
@@ -888,7 +929,10 @@ function mountSpendPanel(el,cycle,rows){
     pane.querySelectorAll('[data-spend-scope]').forEach(b=>b.onclick=()=>{
       spendScope=b.dataset.spendScope;paint();pane.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
     });
+    const jump=pane.querySelector('.assign-jump');
+    if(jump)jump.onclick=()=>startAssignment(cycle,spendScope);
     el.querySelectorAll('.spend-link').forEach(b=>b.onclick=()=>{
+      if(b.dataset.who==='unknown'){startAssignment(cycle,b.dataset.base);return;}
       txMonth=cycle;
       txFilters={query:'',category:'',source:'',audience:b.dataset.who,costType:b.dataset.cost,scope:b.dataset.base};
       switchTab('tx','list');
@@ -1123,7 +1167,7 @@ function leisureYearTotal(year){
 /* ========== 描画 ========== */
 const views = {
   dash: {overview:'月次',annual:'年間予算',analysis:'支出分析',advice:'節約'},
-  tx: {list:'明細一覧',manual:'手入力',import:'取り込み',plans:'予定支出'},
+  tx: {list:'明細一覧',assign:'誰のための支出かを選ぶ',manual:'手入力',import:'取り込み',plans:'予定支出'},
   fixed: {list:'一覧',auto:'自動明細',review:'見直し',paused:'停止中',add:'追加'},
   income: {records:'収入の記録',monthly:'月別',yearly:'年別'},
   todo: {pending:'未完了',done:'完了済み'},
@@ -1131,7 +1175,7 @@ const views = {
 };
 const tabLabels={
   dash:{overview:'Month',annual:'Budget',analysis:'Trends',advice:'Tips'},
-  tx:{list:'History',manual:'Add',import:'Import',plans:'Plans'},
+  tx:{list:'History',assign:'振り分け',manual:'Add',import:'Import',plans:'Plans'},
   fixed:{list:'All',auto:'Auto',review:'Review',paused:'Paused',add:'Add'},
   income:{records:'History',monthly:'Monthly',yearly:'Yearly'},
   todo:{pending:'Open',done:'Done'},
@@ -1143,6 +1187,8 @@ function showPanels(tab){
   const section=document.getElementById('tab-'+tab);
   const view=selectedViews[tab];
   section.dataset.view=view;
+  if(tab==='tx'&&view==='assign')renderAssignments(section.querySelector('#assignPane'));
+  if(tab==='tx'&&view==='list'&&assignDirty){renderTxResults();assignDirty=false;}
   section.querySelectorAll('[data-pane]').forEach(panel=>{
     panel.hidden=!panel.dataset.pane.split(' ').includes(view);
     if(!panel.hidden && panel.tagName==='DETAILS') panel.open=true;
@@ -1766,6 +1812,122 @@ function renderDash(keepMatrixPosition=false){
 
 /* ---------- 明細 ---------- */
 let txMonth = '';
+// 表示条件と取り消し履歴は端末の画面内だけで保持。明細の audience だけを保存する。
+let assignMonth='', assignScope='', assignCategory='', assignView='unknown', assignOrder='amount';
+let assignLimit=80, assignDirty=false;
+const assignHistory=[];
+function assignmentView(rows,month,base,category,view,order){
+  const totals=new Map(),visible=[];
+  let left=0,amount=0,count=0;
+  for(const t of rows){
+    if((month!=='*'&&cycleOf(t.date)!==month)||(base&&isExcluded(t.category)))continue;
+    const unknown=spendAudience(t)==='unknown';
+    if(unknown){left++;amount+=expense(t);}
+    count++;
+    if(view==='unknown'&&!unknown)continue;
+    const key=t.category||'未分類';
+    totals.set(key,(totals.get(key)||0)+expense(t));
+    if(!category||category===key)visible.push(t);
+  }
+  visible.sort((a,b)=>(order==='amount'?expense(b)-expense(a):0)||b.date.localeCompare(a.date));
+  return {visible,totals:[...totals].sort((a,b)=>b[1]-a[1]),left,amount,count};
+}
+function latestAssignment(){
+  const last=assignHistory.at(-1);
+  if(last&&(!state.transactions.includes(last.row)||last.row.audience!==last.after))assignHistory.length=0;
+  return assignHistory.at(-1);
+}
+function applyAssignment(t,who,undo=false){
+  if(!state.transactions.includes(t))return false;
+  const last=latestAssignment();
+  if(undo){
+    if(!last||last.row!==t)return false;
+    who=last.before;
+  }else if(!['self','family','shared'].includes(who)||spendAudience(t)===who)return false;
+  const before=t.audience;
+  if(!commitLogMutation(()=>setSpendTags(t,{audience:who})))return false;
+  if(undo)assignHistory.pop();
+  else assignHistory.push({row:t,before,after:who});
+  assignDirty=true;
+  return true;
+}
+function startAssignment(month,scope){
+  assignMonth=month;assignScope=scope;assignCategory='';assignView='unknown';assignOrder='amount';assignLimit=80;
+  switchTab('tx','assign');
+}
+function assignmentRow(t,i){
+  const who=spendAudience(t),title=esc(transactionTitle(t)),cost=spendCost(t);
+  const date=esc((assignMonth==='*'?t.date:t.date.slice(5)).replaceAll('-','/'));
+  const options=['self','family','shared'].map(v=>`<button type="button" data-pick="${v}" aria-pressed="${who===v}">${audiences()[v]}</button>`).join('');
+  return `<article class="assign-entry" data-slot="${i}">
+    <details><summary><span class="assign-name">${title}</span><strong class="num">${yen(expense(t))}</strong></summary>
+      <div class="assign-note">${esc(t.date)} ・ ${title}${recovered(t)?' ・ 支払 '+yen(t.amount)+' − 回収 '+yen(recovered(t)):''}</div>
+    </details>
+    <div class="assign-meta"><span class="num">${date}</span><span>${esc(t.category||'未分類')}</span><span class="spend-mark ${cost}">${costs()[cost]}</span>${recovered(t)?'<span>回収後</span>':''}</div>
+    <div class="assign-picks" role="group" aria-label="${date} ${title} ${yen(expense(t))} は誰のため？">${options}</div>
+  </article>`;
+}
+function renderAssignments(root){
+  if(!assignMonth)assignMonth=dashCycle||defaultDashCycle();
+  const periods=[...new Set(state.transactions.map(t=>cycleOf(t.date)))];
+  if(assignMonth!=='*'&&!periods.includes(assignMonth))periods.push(assignMonth);
+  const options=periods.sort().reverse().map(m=>`<option value="${esc(m)}" ${m===assignMonth?'selected':''}>${esc(m)}${state.settings.cycleMode?'請求':''}</option>`).join('');
+  root.innerHTML=`<div class="assign-top"><h2>振り分け</h2>
+    <select aria-label="振り分けの期間" id="assignMonth"><option value="*">全期間</option>${options}</select></div>
+    <div class="assign-status" aria-live="polite"></div>
+    <details class="assign-filters"><summary></summary><div class="assign-tools">
+      <select aria-label="対象の明細" id="assignView"><option value="unknown">未設定</option><option value="all" ${assignView==='all'?'selected':''}>すべて</option></select>
+      <select aria-label="支出の範囲" id="assignScope">${spendOptions({base:'経常のみ'},'全支出',assignScope)}</select>
+      <select aria-label="並び順" id="assignOrder"><option value="amount">金額順</option><option value="date" ${assignOrder==='date'?'selected':''}>日付順</option></select>
+    </div>
+    <select id="assignCategory" aria-label="振り分けのカテゴリ"></select>
+    </details>
+    <div class="assign-list"></div>`;
+  const list=root.querySelector('.assign-list'),status=root.querySelector('.assign-status'),categories=root.querySelector('#assignCategory');
+  let batch=[];
+  function paint(message=''){
+    const result=assignmentView(state.transactions,assignMonth,assignScope,assignCategory,assignView,assignOrder);
+    const {visible,left,amount,count,totals}=result;
+    const prev=latestAssignment();
+    const last=prev&&(assignMonth==='*'||cycleOf(prev.row.date)===assignMonth)&&(!assignScope||!isExcluded(prev.row.category))?prev:null;
+    const prior=last?audiences()[last.after]+' に保存 ・ '+esc(transactionTitle(last.row)):'';
+    status.innerHTML=`<div class="assign-total"><div>未設定 <b class="num">${left}</b> / ${count}件</div><strong class="num">${yen(amount)}</strong>
+      <button type="button" id="revertPick" ${last?'':'disabled'}>↶ 戻す</button></div>
+      <div class="assign-meter"><i style="width:${count?100*(count-left)/count:0}%"></i></div>
+      <div class="assign-feedback">${message||prior||'タップで保存 ・ 共通は自分＋家族'}</div>`;
+    if(assignCategory&&!totals.some(([name])=>name===assignCategory))totals.push([assignCategory,0]);
+    categories.innerHTML='<option value="">全カテゴリ</option>'+totals.map(([name,n])=>`<option value="${esc(name)}" ${name===assignCategory?'selected':''}>${esc(name)} ・ ${yen(n)}</option>`).join('');
+    root.querySelector('.assign-filters summary').textContent=[assignView==='all'?'すべて':'未設定',assignScope?'経常のみ':'全支出',assignCategory||'全カテゴリ',assignOrder==='date'?'日付順':'金額順'].join(' ・ ');
+    batch=visible.slice(0,assignLimit);
+    list.innerHTML=batch.length?batch.map(assignmentRow).join('')+(visible.length>batch.length?'<button class="btn" id="morePicks">さらに表示 ・ 残り'+(visible.length-batch.length)+'件</button>':''):
+      '<p class="assign-empty">'+(!count?'この期間に対象の明細はありません。':assignCategory?'このカテゴリに該当する明細はありません。': '振り分け完了！')+'</p>'+
+      (assignCategory?'<button class="btn" id="showAllPicks">全カテゴリに戻る</button>':'');
+    status.querySelector('#revertPick').onclick=()=>{
+      if(last)paint(applyAssignment(last.row,'',true)?'戻しました ・ '+esc(transactionTitle(last.row)):'取り消せませんでした。同期状態をご確認ください。');
+    };
+  }
+  root.querySelector('#assignMonth').onchange=e=>{assignMonth=e.target.value;assignCategory='';assignLimit=80;paint();};
+  root.querySelector('#assignView').onchange=e=>{assignView=e.target.value;assignCategory='';assignLimit=80;paint();};
+  root.querySelector('#assignOrder').onchange=e=>{assignOrder=e.target.value;assignLimit=80;paint();};
+  root.querySelector('#assignScope').onchange=e=>{assignScope=e.target.value;assignCategory='';assignLimit=80;paint();};
+  categories.onchange=e=>{assignCategory=e.target.value;assignLimit=80;paint();};
+  list.onclick=e=>{
+    const button=e.target.closest('button');
+    if(!button)return;
+    if(button.id==='morePicks'){assignLimit+=80;paint();return;}
+    if(button.id==='showAllPicks'){assignCategory='';assignLimit=80;paint();return;}
+    const card=button.closest('[data-slot]');
+    if(!card)return;
+    const idx=Number(card.dataset.slot),row=batch[idx],who=button.dataset.pick;
+    if(!row||who===spendAudience(row))return;
+    const fromKeys=e.detail===0;
+    if(!applyAssignment(row,who)){paint('保存できませんでした。同期状態をご確認ください。');return;}
+    paint();
+    if(fromKeys)(list.querySelector('[data-slot="'+Math.min(idx,batch.length-1)+'"] [data-pick="'+who+'"]')||status.querySelector('#revertPick')).focus();
+  };
+  paint();
+}
+
 let importPreview = null;
 let importRequest = 0;
 let txFilters = {query:'',category:'',source:''};
@@ -1963,6 +2125,7 @@ function renderTx(){
     '</div></details>'+
     '<div class="tx-summary" aria-live="polite"><strong class="num" id="txResultSummary"></strong><span class="muted" id="txScopeSummary"></span></div>'+spendLegend()+'<div id="txResults"></div>'+
     bulkHtml+'</div>'+
+    '<div data-pane="assign" id="assignPane" class="card assign-card"></div>'+
     '<details data-pane="manual" id="txManualDetails" class="card tx-disclosure tx-manual" '+(txDetailsOpen.manual?'open':'')+'><summary>手動で追加</summary>'+
       '<div class="row"><label>日付<input type="date" id="manDate"></label><label>店名・内容<input type="text" id="manMerchant" placeholder="店名・内容"></label><label>金額（円）<input type="number" id="manAmount" step="1" placeholder="金額"></label><label>誰のため<select id="manWho">'+spendOptions(audiences(),'自動判定')+'</select></label><label>費用の種類<select id="manCost">'+spendOptions(costs(),'自動判定')+'</select></label><button class="btn" id="manAdd" style="min-height:44px;align-self:flex-end">手動追加</button></div>'+
     '<p class="muted mt" id="manualStatus" role="status"></p>'+
