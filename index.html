@@ -52,7 +52,7 @@ header{background:var(--card); border-bottom:1px solid var(--line); padding:13px
 .brand-name{font-size:19px;font-weight:650;letter-spacing:-.04em;white-space:nowrap}
 .brand-name small{font-size:.64em;color:var(--seiiki);font-weight:600;letter-spacing:.035em}
 header .ver{font-size:10px;color:var(--sub);letter-spacing:.025em;white-space:nowrap}
-#themeBtn{margin-left:auto; width:34px; height:34px; padding:0; border:1px solid var(--line); border-radius:50%; background:var(--card); cursor:pointer; font-size:15px; line-height:1; display:flex; align-items:center; justify-content:center; transition:all .15s;}
+#themeBtn{margin-left:0; width:34px; height:34px; padding:0; border:1px solid var(--line); border-radius:50%; background:var(--card); cursor:pointer; font-size:15px; line-height:1; display:flex; align-items:center; justify-content:center; transition:all .15s;}
 #themeBtn{color:var(--sub);}
 #themeBtn:hover{border-color:var(--gold); color:var(--ink);}
 #syncStatus{font-size:11.5px; color:var(--sub);}
@@ -393,13 +393,11 @@ header{padding:calc(7px + env(safe-area-inset-top)) max(12px,calc((100% - 928px)
 #subnav button{min-height:44px;font:500 13px/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;position:relative;isolation:isolate;white-space:nowrap;padding:0;letter-spacing:.01em}
 #subnav button[aria-current]{color:var(--ai);font-weight:600}
 #subnav button[aria-current]::before{content:"";position:absolute;inset:5px 0;z-index:-1;background:var(--ai-bg);border:1px solid color-mix(in srgb,var(--ai) 18%,transparent);border-radius:18px}
-nav button:focus-visible,summary:focus-visible,#syncStatus:focus-visible{outline:2px solid var(--ai);outline-offset:-3px}
-#syncStatus{min-height:44px;cursor:pointer;border:none;background:none;font-family:inherit;color:var(--sub);white-space:nowrap}
+nav button:focus-visible,summary:focus-visible{outline:2px solid var(--ai);outline-offset:-3px}
+#syncStatus{margin-left:auto;color:var(--sub);white-space:nowrap}
 #syncStatus:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;background:currentColor;vertical-align:middle}
 #syncStatus[data-state="同期済み"]{color:var(--ok)}
 #syncStatus[data-state*="確認"],#syncStatus[data-state="同期待ち"]{color:var(--warn)}
-#syncStatus:after{content:"";display:inline-block;width:5px;height:5px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);margin:0 3px 3px 7px}
-#syncStatus[aria-expanded=true]:after{transform:rotate(225deg);margin-bottom:0}
 #syncPanel[hidden],[data-pane][hidden],#tab-settings:not([data-view="device"])>:is(#suite-device-settings,#app-tab-preferences){display:none!important}
 #syncPanel{max-width:928px;margin:10px auto}
 #tab-settings:is([data-view="device"])>#app-tab-preferences{padding:18px!important;border:1px solid var(--line)!important;background:var(--card);border-radius:var(--radius)}
@@ -545,6 +543,58 @@ td.drill:first-child{color:var(--ai)}
   .fx-item summary{font-size:14px;gap:6px}
   .fx-item summary .num{font-size:13px}
 }
+#syncWarning[hidden],main:has(#tab-settings[data-view="sync"]:not(.hidden)) #syncWarning{display:none}
+#txImportDetails input{max-width:100%}
+#subnav[data-tab=settings]{gap:1px;padding-inline:5px}
+@media(max-width:365px){#subnav[data-tab=settings] button{font-size:11px;letter-spacing:0}}
+.score-grid{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.score-grid>*{min-width:0}
+@media(min-width:800px){.score-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+.score-grid h2{margin:0 0 10px;letter-spacing:.015em}
+.score-hero{background:radial-gradient(ellipse at top left,color-mix(in srgb,var(--gold) 14%,transparent),transparent 74%),var(--card);border-color:color-mix(in srgb,var(--gold) 35%,var(--line))}
+.score-overline{font-size:11px;font-weight:650;color:var(--seiiki);letter-spacing:.09em}
+.score-result{display:flex;align-items:center;gap:clamp(12px,4vw,22px);margin:16px 0}
+.score-result h2{font-size:16px;margin:0 0 5px}
+.score-result p,.score-guide p{color:var(--sub)}
+.score-ring{flex:none;position:relative;width:clamp(88px,26vw,120px);aspect-ratio:1;display:grid;place-content:center;text-align:center;line-height:1.15}
+.score-ring svg{position:absolute;inset:0;transform:rotate(-90deg);width:100%;height:100%;fill:none;stroke:var(--line);stroke-width:6}
+.score-ring circle+circle{stroke:var(--gold);stroke-linecap:round}
+.score-ring circle[stroke-dasharray="0 100"]{display:none}
+.score-notes .score-outlier{padding:12px;background:var(--seiiki-bg);border-radius:10px;font-size:12px}
+.score-notes .score-outlier b{display:block;color:var(--seiiki);margin-bottom:4px}
+.score-grid .score-history h2{display:flex;align-items:baseline;justify-content:space-between}
+.score-history h2 small{color:var(--sub);font-weight:500;font-size:11px}
+.score-ring strong{font-size:clamp(27px,8vw,37px);font-weight:550;letter-spacing:-.04em}
+.score-ring small{font-size:11px;color:var(--sub)}
+.score-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;color:var(--sub);font-size:11px;border-top:1px solid var(--line);padding-top:14px}
+.score-stats b{display:block;letter-spacing:-.025em;font-size:clamp(13px,3.65vw,17px);font-weight:600;color:var(--ink)}
+.score-stats div:last-child{text-align:right}
+.score-stats div:nth-child(2){text-align:center}
+.score-caution{font-size:12px;color:var(--sub);margin-top:12px}
+.score-bars{display:flex;gap:3px}
+.score-bars button{flex:1;min-width:0;color:var(--sub);font:inherit;font-size:11px;cursor:pointer;border:0;background:none;padding:6px 0;border-radius:8px}
+.score-bars i{display:flex;align-items:end;height:76px;margin:6px 0;border-bottom:1px solid var(--line);justify-content:center}
+.score-bars b{display:block;background:color-mix(in srgb,var(--sub) 55%,transparent);width:50%;max-width:25px;border-radius:5px 5px 0 0}
+.score-bars button[aria-current]{color:var(--seiiki);background:var(--seiiki-bg);font-weight:600}
+.score-bars button[aria-current] b{background:var(--gold)}
+.score-notes p{margin:10px 0 0}
+.score-notes b{margin-right:10px;color:var(--ai)}
+.score-notes p:first-of-type b{color:var(--ok)}
+.score-notes p:nth-of-type(2) b{color:var(--warn)}
+.score-cols,.score-list summary{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(79px,27%);align-items:center;text-align:right;gap:6px}
+.score-cols{font-size:11px;color:var(--sub);padding-bottom:5px}
+.score-cols span:first-child,.score-list summary span{text-align:left}
+.score-list summary,.score-guide summary{cursor:pointer;min-height:44px;align-content:center}
+.score-list summary::-webkit-details-marker{display:none}
+.score-list summary span:before{content:"›";margin-right:6px;display:inline-block;color:var(--seiiki)}
+.score-list [open] summary span:before{transform:rotate(90deg)}
+.score-list details{border-top:1px solid var(--line)}
+.score-list b{font-weight:550}
+.score-line{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:12px}
+.score-line b{white-space:nowrap}
+.score-guide.card{padding-block:5px}
+.score-guide p{margin:6px 0 14px}
+
 </style>
 </head>
 <body>
@@ -569,11 +619,11 @@ td.drill:first-child{color:var(--ai)}
     </svg>
     <span class="brand-copy">
       <span class="brand-name">Ledgers <small>OS</small></span>
-      <span class="ver">Ver.3.13.2</span>
+      <span class="ver">Ver.3.14.0</span>
     </span>
   </div>
+  <span id="syncStatus" role="status" aria-live="polite"></span>
   <button id="themeBtn" title="テーマ切替" aria-label="テーマ切替"></button>
-  <button type="button" id="syncStatus" aria-expanded="false" aria-controls="syncPanel" title="同期の詳細"></button>
 <button id="settingsBtn" data-tab="settings" title="設定" aria-label="設定" aria-pressed="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </header>
 <nav id="nav" aria-label="メイン">
@@ -586,12 +636,18 @@ td.drill:first-child{color:var(--ai)}
 <nav id="subnav" aria-label="表示の切り替え"></nav>
 <main>
   <p id="appUpdateNotice" role="status" class="muted mb" hidden></p>
-  <aside id="syncPanel" hidden class="data-status" aria-label="データの保存状況">
+  <button id="syncWarning" class="btn warntext mb" hidden type="button">同期状況を確認してください　設定 → Sync ›</button>
+  <section id="tab-dash"></section>
+  <section id="tab-tx" class="hidden"></section>
+  <section id="tab-fixed" class="hidden"></section>
+  <section id="tab-income" class="hidden"></section>
+  <section id="tab-todo" class="hidden"></section>
+  <section id="tab-settings" class="hidden">
+  <aside id="syncPanel" data-pane="sync" hidden class="data-status" aria-label="データの保存状況">
     <div class="data-status-copy">
       <div>データ更新 <time id="dataUpdatedAt">日時の記録なし</time></div>
       <div>最終同期 <time id="cloudSavedAt">確認中</time></div>
     </div>
-    <button class="btn" id="quickCloudSave">今すぐ同期</button>
     <p id="syncNotice" role="status" aria-live="polite"></p>
     <div id="syncConflict" hidden>
       <p id="syncConflictSummary"></p>
@@ -599,15 +655,19 @@ td.drill:first-child{color:var(--ai)}
       <button class="btn danger" id="syncReviewOverwrite">内容を確認して上書き</button>
     </div>
   </aside>
-  <section id="tab-dash"></section>
-  <section id="tab-tx" class="hidden"></section>
-  <section id="tab-fixed" class="hidden"></section>
-  <section id="tab-income" class="hidden"></section>
-  <section id="tab-todo" class="hidden"></section>
-  <section id="tab-settings" class="hidden"></section>
+<details data-pane="import" class="card tx-disclosure" id="txImportDetails" hidden>
+<summary>CSV・Codexから明細を取り込む</summary>
+<p class="muted mb">Amexの明細PDFをLedgersのCodexチャットに添付すると、取り込みとクラウド保存まで進めます。照合済みの商品名も、ここで内容を確認して既存の明細に追加できます。</p>
+<div class="row mb"><input type="file" id="csvFile" accept=".csv,.txt,.json" aria-label="明細ファイルを選択"></div>
+<label for="csvPaste" class="muted">CSV・Codexが用意した明細</label>
+<textarea id="csvPaste" placeholder="例:&#10;2026/06/16,お店,1200&#10;Codexが用意した明細も貼り付けられます。"></textarea>
+<button class="btn primary mt" id="importBtn">内容を確認する</button><p class="muted mt" id="importMsg" role="status" aria-live="polite"></p><div id="importPreview"></div>
+</details>
+  <div id="settingsContent"></div>
+  </section>
 </main>
 <div class="undo-notice" id="recordUndoNotice" hidden><span id="recordUndoMessage" role="status" aria-live="polite"></span><button type="button" class="btn" id="recordUndoButton">元に戻す</button></div>
-<footer>Ledgers OS · Household Finance<span class="app-release">Ver.3.13.2 · アプリ更新 <time datetime="2026-12-29T14:37:34.766Z">2026/12/29 23:37（日本時間）</time></span></footer>
+<footer>Ledgers OS · Household Finance<span class="app-release">Ver.3.14.0 · アプリ更新 <time datetime="2026-12-29T16:12:20.225Z">2026/12/30 01:12（日本時間）</time></span></footer>
 
 <script type="text/plain" id="suite-original-app">
 // 表示設定だけを端末に保存。業務データと同期設定は変更しない。
@@ -730,10 +790,6 @@ function persist(options={}){
   renderDataStatus();
   return true;
 }
-function toggleSyncPanel(open){
-  document.getElementById('syncPanel').hidden=!open;
-  document.getElementById('syncStatus').setAttribute('aria-expanded',String(open));
-}
 function setSync(msg){
   syncStatusEpoch++;
   const compact = /別の内容|競合|上書きを停止|確認が必要/.test(msg) ? '同期を確認'
@@ -746,7 +802,7 @@ function setSync(msg){
   badge.textContent=compact;
   badge.title=msg;
   badge.dataset.state=compact;
-  if(compact.includes('確認') || /失敗|停止|オフライン|再試行/.test(msg)) toggleSyncPanel(true);
+  document.getElementById('syncWarning').hidden=!(compact.includes('確認') || /失敗|停止|オフライン|再試行/.test(msg));
   const note = document.getElementById('syncNotice');
   if(note) note.textContent = msg;
 }
@@ -1221,20 +1277,20 @@ function leisureYearTotal(year){
 
 /* ========== 描画 ========== */
 const views = {
-  dash: {overview:'月次',annual:'年間予算',analysis:'支出分析',advice:'節約'},
-  tx: {list:'明細一覧',assign:'誰のための支出かを選ぶ',manual:'手入力',import:'取り込み',plans:'予定支出'},
+  dash: {overview:'月次',annual:'年間予算',analysis:'支出分析',score:'節約スコア',advice:'節約'},
+  tx: {list:'明細一覧',assign:'誰のための支出かを選ぶ',manual:'手入力',plans:'予定支出'},
   fixed: {list:'一覧',auto:'自動明細',review:'見直し',paused:'停止中',add:'追加'},
   income: {records:'収入の記録',monthly:'月別',yearly:'年別'},
   todo: {pending:'未完了',done:'完了済み'},
-  settings: {budget:'予算',categories:'カテゴリ',sync:'同期',data:'データ',device:'表示・端末'}
+  settings: {budget:'予算',categories:'カテゴリ',import:'取り込み',sync:'同期',data:'データ',device:'表示・端末'}
 };
 const tabLabels={
-  dash:{overview:'Month',annual:'Budget',analysis:'Trends',advice:'Tips'},
-  tx:{list:'History',assign:'振り分け',manual:'Add',import:'Import',plans:'Plans'},
+  dash:{overview:'Month',annual:'Budget',analysis:'Trends',score:'Score',advice:'Tips'},
+  tx:{list:'History',assign:'Assign',manual:'Add',plans:'Plans'},
   fixed:{list:'All',auto:'Auto',review:'Review',paused:'Paused',add:'Add'},
   income:{records:'History',monthly:'Monthly',yearly:'Yearly'},
   todo:{pending:'Open',done:'Done'},
-  settings:{budget:'Budget',categories:'Labels',sync:'Sync',data:'Data',device:'Device'}
+  settings:{budget:'Budget',categories:'Labels',import:'Import',sync:'Sync',data:'Data',device:'Device'}
 };
 // 画面の選択はこのセッション内だけ。クラウドの家計データには含めない。
 const selectedViews = Object.fromEntries(Object.entries(views).map(([tab,items])=>[tab,Object.keys(items)[0]]));
@@ -1280,7 +1336,7 @@ function updateSubnav(tab){
     else button.removeAttribute('aria-current');
   }
 }
-document.getElementById('syncStatus').onclick=()=>toggleSyncPanel(document.getElementById('syncPanel').hidden);
+document.getElementById('syncWarning').onclick=()=>switchTab('settings','sync');
 function switchTab(name,view){
   if(name!=='settings'&&!appTabPrefs.visible().includes(name))name=appTabPrefs.initial();
   if(view && Object.hasOwn(views[name],view))selectedViews[name]=view;
@@ -1490,6 +1546,119 @@ function categoryDetail({cat,month,annual,sort}){
     ${spendLegend()}${rows||'<p class="muted">この期間の明細はありません。</p>'}
   </div>`;
 }
+// 支出対象と費目は別軸。判定結果は都度計算し、保存データには加えない。
+function scoreMonths(cycle){
+  const months=Array.from({length:6},(_,i)=>({
+    key:shiftCycle(cycle,i-5),hasActivity:false,spent:0,pending:0,items:[]
+  }));
+  const lookup=new Map(months.map(m=>[m.key,m]));
+  const flexible=new Set(['買物','買い物','衣類・ファッション','外食','コンビニ','デジタル・アプリ','交際費','リラクゼーション','ジム']);
+  for(const t of state.transactions){
+    const m=lookup.get(cycleOf(t.date));
+    if(!m)continue;
+    const yenNet=expense(t);
+    if(isExcluded(t.category)||spendCost(t)==='fixed')continue;
+    m.hasActivity=true;
+    const who=spendAudience(t);
+    if(who!=='self'&&who!=='unknown')continue;
+    if(!flexible.has(t.category)){
+      if(!t.category||['未分類','その他'].includes(t.category))m.pending+=yenNet;
+      continue;
+    }
+    if(who==='unknown'){m.pending+=yenNet;continue;}
+    m.spent+=yenNet;
+    m.items.push(t);
+  }
+  return months;
+}
+function scoreResult(months,current){
+  const now=months.at(-1),prior=months.slice(-4,-1);
+  const mean=field=>prior.reduce((n,m)=>n+m[field],0)/3;
+  const avg=mean('spent'),open=now.key>=current;
+  const ready=prior.length===3&&prior.every(m=>m.hasActivity)&&avg>0;
+  const wait=open?'締め後に採点':!now.hasActivity?'明細待ち':!ready?'比較データ待ち':!now.spent&&now.pending?'振り分け待ち':'';
+  const points=(base,value)=>value<=base*.8?100:Math.min(99,Math.round(80*base/value));
+  const value=wait?null:points(avg,now.spent);
+  const low=wait?null:points(avg,now.spent+now.pending);
+  const high=wait?null:points(avg+mean('pending'),now.spent);
+  const cats=new Map();
+  for(const m of [...prior,now])for(const t of m.items){
+    if(!cats.has(t.category))cats.set(t.category,{name:t.category,amount:0,past:0,rows:[]});
+    const c=cats.get(t.category);
+    if(m===now){c.amount+=expense(t);c.rows.push(t);}
+    else c.past+=expense(t);
+  }
+  const changes=[...cats.values()].map(c=>({...c,diff:c.amount-Math.round(c.past/3)}))
+    .filter(c=>c.amount||c.past).sort((a,b)=>Math.abs(b.diff)-Math.abs(a.diff));
+  // 最大の1件を外す比較では、基準月にも同じ条件を適用する。
+  const largest=m=>m.items.reduce((best,t)=>!best||expense(t)>expense(best)?t:best,null);
+  const rest=m=>m.spent-(m.items.length?expense(largest(m)):0);
+  const restDiff=rest(now)-Math.round(prior.reduce((n,m)=>n+rest(m),0)/3);
+  return {now,avg,ready,open,wait,value,low,high,changes,pendingMean:mean('pending'),big:largest(now),restDiff};
+}
+function scorePanel(cycle){
+  const months=scoreMonths(cycle);
+  const {now,avg,ready,open,wait,value,low,high,changes,pendingMean,big,restDiff}=scoreResult(months,currentCycle());
+  const diff=now.spent-Math.round(avg);
+  const partial=now.pending+pendingMean>0;
+  const title=wait||(value===100?'目安をクリア':diff<0?'平均より抑えました':diff===0?'平均と同じです':'平均を上回りました');
+  const detail=open?'途中の金額は採点しません。前の月は左の矢印で見られます。':
+    !now.hasActivity?'固定費以外の経常明細が入ると集計します。':
+    !ready?'直前3か月の明細と、比較できる自分用の支出が必要です。':
+    wait?'未設定の明細を確認すると採点できます。':
+    '直前3か月の平均より'+(diff?yen(Math.abs(diff))+(diff<0?'少ない':'多い'):'増減なし');
+  const peak=Math.max(1,...months.map(m=>m.spent));
+  const bars=months.map(m=>{
+    const label=m.hasActivity?yen(m.spent):'明細待ち';
+    const size=Math.round(100*m.spent/peak);
+    return `<button type="button" data-score-month="${m.key}" aria-label="${m.key} ${label}" ${m===now?'aria-current="date"':''}>
+      <span>${m.hasActivity?(m.spent>=10000?(m.spent/10000).toFixed(1)+'万':m.spent.toLocaleString()):'—'}</span>
+      <i><b style="height:${size}%"></b></i>${Number(m.key.slice(5))}月</button>`;
+  }).join('');
+  const plus=changes.find(c=>c.diff>0),minus=changes.find(c=>c.diff<0);
+  const focus=big&&expense(big)>0?`<div class="score-outlier"><b>最大の支出　${yen(expense(big))}</b>${esc(transactionTitle(big))}<br>各月の最大の1件を除くと、今月は3か月平均と比べて${restDiff?signedYen(restDiff):'同額'}です。</div>`:'';
+  const feedback=!wait?`<div class="card score-notes"><h2>今月の振り返り</h2>
+    <p><b class="oktext">抑えた支出</b>${minus?esc(minus.name)+'が平均より'+yen(-minus.diff)+'減りました。':'平均より減ったカテゴリはありません。'}</p>
+    <p><b>増えた支出</b>${plus?esc(plus.name)+'が平均より'+yen(plus.diff)+'増えました。':'平均より増えたカテゴリはありません。'}</p>
+    ${focus}
+    <p><b>次の一歩</b>${plus&&diff>0?esc(plus.name)+'の内訳を開き、来月も続くものと今回限りの支出を分けてみましょう。':'今回のペースを目安に、必要な支出は無理に削らず続けましょう。'}</p>
+    </div>`:'';
+  const list=changes.map(c=>{
+    const delta=ready&&!open&&now.hasActivity?signedYen(c.diff):'—';
+    const lines=c.rows.slice().sort((a,b)=>expense(b)-expense(a)).map(t=>
+      `<div class="score-line"><span>${esc(t.date.slice(5).replace('-','/'))}　${esc(transactionTitle(t))}</span><b>${yen(expense(t))}</b></div>`).join('');
+    return `<details><summary><span>${esc(c.name)}</span><b>${now.hasActivity?yen(c.amount):'—'}</b><b class="${c.diff<0?'oktext':c.diff>0?'warntext':''}">${delta}</b></summary>
+      ${ready?'<p class="muted">直前3か月の平均　'+yen(c.past/3)+'</p>':''}
+      ${lines||'<p class="muted">対象の明細なし</p>'}</details>`;
+  }).join('');
+  return `<div class="score-grid"><div>
+    <div class="card score-hero">
+      <div class="score-overline">PERSONAL　/　節約スコア${partial&&!wait?'　·　参考値':''}</div>
+      <div class="score-result">
+        <div class="score-ring"><svg aria-hidden="true" viewBox="0 0 110 110"><circle cx="55" cy="55" r="48"/><circle cx="55" cy="55" r="48" pathLength="100" stroke-dasharray="${value||0} 100"/></svg>
+        <strong>${value??'—'}</strong><small>/ 100</small></div>
+        <div><h2>${title}</h2><p>${detail}</p></div>
+      </div>
+      <div class="score-stats"><div>自分用の対象額<b>${now.hasActivity?yen(now.spent):'—'}</b></div><div>3か月平均<b>${ready?yen(avg):'—'}</b></div><div>100点の目安<b>${ready?yen(Math.floor(avg*.8)):'—'}</b></div></div>
+      ${partial?'<p class="score-caution">判定保留分　今月 '+yen(now.pending)+' ／ 過去平均 '+yen(pendingMean)+'。'+(low!==high?'振り分け次第で '+low+'〜'+high+' 点です。':'採点額から除いています。')+'</p>':''}
+    </div>
+    <div class="card score-history"><h2>自分用の対象額 <small>直近6か月</small></h2><div class="score-bars">${bars}</div></div>
+    </div><div>
+    ${feedback}
+    ${list?'<div class="card score-list"><h2>カテゴリ別の内訳</h2><div class="score-cols"><span>タップで明細</span><span>対象額</span><span>平均との差</span></div>'+list+'</div>':''}
+    <details class="card score-guide"><summary>採点のしくみ</summary>
+      <p>自分用の経常支出のうち、買物・衣類・外食・コンビニ・デジタル・アプリ・交際費・リラクゼーション・ジムが対象です。固定費、聖域、経常除外、医療費、相手用、共通は含みません。返金・回収後の実質額を使います。</p>
+      <p>直前3か月の月平均と同額なら80点。平均の8割以下なら100点です。80 × 平均額 ÷ 今月の額を四捨五入し、上限は100点です。目安額は予算設定に影響しません。</p>
+      <p>該当カテゴリの対象者が未設定の明細と、自分用・未設定の未分類やその他は保留。下限は今月だけ、上限は過去だけの保留分を全額対象にした場合です。登録済みの明細だけで比較するため、未取込の月や大きな単発購入がある月はご注意ください。</p>
+    </details></div></div>`;
+}
+function bindScorePanel(el){
+  el.querySelectorAll('[data-score-month]').forEach(button=>button.onclick=()=>{
+    dashCycle=button.dataset.scoreMonth;dashDetail=null;trendYear=null;renderDash();window.scrollTo(0,0);
+  });
+}
+
+
 function renderDash(keepMatrixPosition=false){
   const el = document.getElementById('tab-dash');
   const matrixLeft=keepMatrixPosition ? el.querySelector('.matrix-scroll')?.scrollLeft : undefined;
@@ -1679,7 +1848,7 @@ function renderDash(keepMatrixPosition=false){
   }).join('');
 
   el.innerHTML = `
-  <div data-pane="overview annual analysis" class="card dash-period">
+  <div data-pane="overview annual analysis score" class="card dash-period">
     <div class="dash-month-nav" aria-label="表示する月">
       <button class="btn" id="dashPrev" aria-label="前の月を表示"></button>
       <div class="dash-month-title"><strong class="num">${monthLabel(cyc)}</strong>${isCurrent?' <span class="pill ai">今月</span>':''}${cyc>currentCycle()?' <span class="pill seiiki">未来の月</span>':''}</div>
@@ -1724,6 +1893,7 @@ function renderDash(keepMatrixPosition=false){
   </div>
   ${todoCard}
   </div>
+  <div data-pane="score">${selectedViews.dash==='score'?scorePanel(cyc):''}</div>
   <div data-pane="advice" id="savingsAdviceHome"></div>
   <div data-pane="annual">
     <div class="annual-pair">
@@ -1785,6 +1955,7 @@ function renderDash(keepMatrixPosition=false){
   ${detailCard}
   `;
   showPanels("dash");
+  bindScorePanel(el);
   el.querySelectorAll('.spend-bars button').forEach(btn=>btn.onclick=()=>{
     if(cyc===btn.dataset.month)return;
     dashCycle=btn.dataset.month; dashDetail=null; trendYear=null; renderDash();
@@ -1989,8 +2160,8 @@ let importPreview = null;
 let importRequest = 0;
 let txFilters = {query:'',category:'',source:''};
 let txFormDraft = {};
-let txDetailsOpen = {import:false,plans:false,manual:false};
-let txPreviewObserver = null;
+let txDetailsOpen = {plans:false,manual:false};
+
 function logSearchKey(value){ return String(value||'').normalize('NFKC').toLowerCase(); }
 function logSource(transaction){ return transaction.src==='manual'?'manual':transaction.src==='recurring'?'recurring':'csv'; }
 function logRecordValues(values){
@@ -2140,15 +2311,24 @@ function renderTxResults(){
     };
   });
 }
+function bindImportPanel(el){
+  el.querySelector('#importBtn').onclick=()=>{ el.open=true; importCsvText(el.querySelector('#csvPaste').value); };
+  el.querySelector('#csvFile').onchange=e=>{
+    const f=e.target.files[0]; if(!f) return;
+    const reader=new FileReader();
+    reader.onload=ev=>{ el.querySelector('#csvPaste').value=ev.target.result; el.open=true; importCsvText(ev.target.result); };
+    reader.onerror=()=>{ el.querySelector('#importMsg').textContent='ファイルを読み込めませんでした。もう一度選択してください。'; };
+    reader.readAsText(f);
+  };
+  new MutationObserver(()=>{if(el.querySelector('#importPreview').childElementCount)el.open=true;}).observe(el.querySelector('#importPreview'),{childList:true});
+}
 function renderTx(){
   const el=document.getElementById('tab-tx');
-  const draftIds=['csvPaste','manDate','manMerchant','manAmount','manWho','manCost','plDate','plText','plAmount','plCat'];
+  const draftIds=['manDate','manMerchant','manAmount','manWho','manCost','plDate','plText','plAmount','plCat'];
   draftIds.forEach(id=>{ const input=el.querySelector('#'+id); if(input) txFormDraft[id]=input.value; });
-  for(const [name,id] of [['import','txImportDetails'],['plans','txPlansDetails'],['manual','txManualDetails']]){
+  for(const [name,id] of [['plans','txPlansDetails'],['manual','txManualDetails']]){
     const details=el.querySelector('#'+id); if(details) txDetailsOpen[name]=details.open;
   }
-  const importMessage=el.querySelector('#importMsg')?.textContent||'';
-  if(txPreviewObserver) txPreviewObserver.disconnect();
   const cycles=[...new Set(state.transactions.map(t=>cycleOf(t.date)))].sort().reverse();
   if(!txMonth) txMonth=cycles[0]||currentCycle();
   if(txMonth!=='*' && !cycles.includes(txMonth)) cycles.push(txMonth);
@@ -2187,14 +2367,6 @@ function renderTx(){
       '<div class="row"><label>日付<input type="date" id="manDate"></label><label>店名・内容<input type="text" id="manMerchant" placeholder="店名・内容"></label><label>金額（円）<input type="number" id="manAmount" step="1" placeholder="金額"></label><label>誰のため<select id="manWho">'+spendOptions(audiences(),'自動判定')+'</select></label><label>費用の種類<select id="manCost">'+spendOptions(costs(),'自動判定')+'</select></label><button class="btn" id="manAdd" style="min-height:44px;align-self:flex-end">手動追加</button></div>'+
     '<p class="muted mt" id="manualStatus" role="status"></p>'+
   '</details>'+
-  '<details data-pane="import" class="card tx-disclosure" id="txImportDetails" '+(txDetailsOpen.import||importPreview?'open':'')+'>'+
-    '<summary>CSV・Codexから明細を取り込む</summary>'+
-    '<p class="muted mb">Amexの明細PDFをLedgersのCodexチャットに添付すると、取り込みとクラウド保存まで進めます。照合済みの商品名も、ここで内容を確認して既存の明細に追加できます。</p>'+
-    '<div class="row mb"><input type="file" id="csvFile" accept=".csv,.txt,.json" aria-label="明細ファイルを選択"></div>'+
-    '<label for="csvPaste" class="muted">CSV・Codexが用意した明細</label>'+
-    '<textarea id="csvPaste" placeholder="例:&#10;2026/06/16,お店,1200&#10;Codexが用意した明細も貼り付けられます。"></textarea>'+
-    '<button class="btn primary mt" id="importBtn">内容を確認する</button><p class="muted mt" id="importMsg" role="status" aria-live="polite"></p><div id="importPreview"></div>'+
-  '</details>'+
   '<details data-pane="plans" class="card tx-disclosure" id="txPlansDetails" '+(txDetailsOpen.plans?'open':'')+'>'+
     '<summary>予定支出'+(planCount?'（'+planCount+'件）':'')+'</summary>'+
     '<p class="muted mb">これからの支出を登録すると、Homeの「実質残り」に反映されます。</p>'+
@@ -2202,7 +2374,7 @@ function renderTx(){
     (planCount?'<div style="overflow-x:auto"><table><thead><tr><th>予定日</th><th>内容</th><th class="r">金額（概算）</th><th>カテゴリ</th><th></th></tr></thead><tbody>'+planRows+'</tbody></table></div><p class="muted mt">実際の支出を取り込んだら、対応する予定を削除してください。予定日を過ぎたものには「要確認」が付きます。</p>':'<p class="muted">予定はありません。飲み会や旅行など、決まっている支出を登録できます。</p>')+
   '</details>';
   draftIds.forEach(id=>{ const input=el.querySelector('#'+id); if(input && Object.hasOwn(txFormDraft,id)) input.value=txFormDraft[id]; });
-  el.querySelector('#importMsg').textContent=importMessage;
+
   el.querySelector('#txMonthSel').onchange=e=>{ txMonth=e.target.value; renderTx(); };
   el.querySelector('#txSearch').oninput=e=>{ txFilters.query=e.target.value; renderTxResults(); };
   el.querySelector('#txCategoryFilter').onchange=e=>{ txFilters.category=e.target.value; renderTxResults(); };
@@ -2211,17 +2383,6 @@ function renderTx(){
   }
   el.querySelector('#clearFilters').onclick=()=>{txFilters={query:'',category:'',source:''};renderTx();};
   el.querySelector('#txSourceFilter').onchange=e=>{ txFilters.source=e.target.value; renderTxResults(); };
-  el.querySelector('#importBtn').onclick=()=>{ el.querySelector('#txImportDetails').open=true; importCsvText(el.querySelector('#csvPaste').value); };
-  el.querySelector('#csvFile').onchange=e=>{
-    const f=e.target.files[0]; if(!f) return;
-    const reader=new FileReader();
-    reader.onload=ev=>{ el.querySelector('#csvPaste').value=ev.target.result; txFormDraft.csvPaste=ev.target.result; el.querySelector('#txImportDetails').open=true; importCsvText(ev.target.result); };
-    reader.onerror=()=>{ el.querySelector('#importMsg').textContent='ファイルを読み込めませんでした。もう一度選択してください。'; };
-    reader.readAsText(f);
-  };
-  const previewHost=el.querySelector('#importPreview');
-  txPreviewObserver=new MutationObserver(()=>{ if(previewHost.childElementCount){ el.querySelector('#txImportDetails').open=true; txDetailsOpen.import=true; } });
-  txPreviewObserver.observe(previewHost,{childList:true});
   el.querySelector('#manAdd').onclick=()=>{
     let values;
     try{ values=logRecordValues({date:el.querySelector('#manDate').value,merchant:el.querySelector('#manMerchant').value,amount:el.querySelector('#manAmount').value}); }catch(error){ alert(error.message); return; }
@@ -2605,6 +2766,7 @@ function confirmImportPreview(){
     if(additions.length) txMonth=cycleOf(additions[additions.length-1].date);
   }
   importPreview=null; ++importRequest;
+  document.getElementById('csvPaste').value='';
   renderTx();
   document.getElementById('importMsg').textContent=additions.length
     ? `${additions.length}件・${yen(additions.reduce((sum,r)=>sum+r.amount,0))}を追加しました。未選択・取込済み ${fresh.length-additions.length}件、支払・返金等 ${ignored}件、入力エラー ${errors}件は追加していません。`
@@ -3039,7 +3201,7 @@ function renderTodo(){
 
 /* ---------- 設定 ---------- */
 function renderSettings(){
-  const el = document.getElementById('tab-settings');
+  const el = document.getElementById('settingsContent');
   const s = state.settings;
   el.innerHTML = `
   <div class="card" data-pane="budget">
@@ -3292,6 +3454,7 @@ function renderSettings(){
       persist(); renderSettings();
     };
   });
+  el.querySelector('#gasSave').disabled=el.querySelector('#gasLoad').disabled=syncBusy;
   el.querySelector('#gasSave').onclick = gasSave;
   el.querySelector('#gasLoad').onclick = gasLoad;
   el.querySelector('#syncRecoveryLocal').onclick = ()=>downloadSyncRecovery('local');
@@ -3432,7 +3595,7 @@ function buildReport(range){
 /* ---------- GAS同期 ---------- */
 function setSyncBusy(value){
   syncBusy=value;
-  for(const id of ['quickCloudSave','gasSave','gasLoad','syncReviewLoad','syncReviewOverwrite']){
+  for(const id of ['gasSave','gasLoad','syncReviewLoad','syncReviewOverwrite']){
     const button=document.getElementById(id);if(button)button.disabled=value;
   }
 }
@@ -3690,11 +3853,13 @@ if(window.matchMedia){
   }, {passive:false});
 })();
 
+bindImportPanel(document.getElementById('txImportDetails'));
+
 /* ---------- 起動 ---------- */
 applyTheme();
 if(!state.settings.gasUrl||(typeof navigator!=='undefined'&&navigator.onLine===false))ensureRecurringTransactions();
 render();
-document.getElementById('quickCloudSave').onclick = ()=>gasSave();
+
 document.getElementById('syncReviewLoad').onclick = ()=>gasLoad();
 document.getElementById('syncReviewOverwrite').onclick = ()=>gasSave({force:true});
 void refreshSyncStatus();
