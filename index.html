@@ -10,10 +10,10 @@
 </style>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>LEDGER — Household Finance</title>
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=20261126-dark">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=20261126-dark">
-<meta name="apple-mobile-web-app-title" content="LEDGER">
+<title>Ledgers OS — 家計管理</title>
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=20261229-ledgers">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=20261229-ledgers">
+<meta name="apple-mobile-web-app-title" content="Ledgers OS">
 <meta name="theme-color" content="#2d5aa0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -46,12 +46,12 @@ body{font-family:'Zen Kaku Gothic New',sans-serif; background:var(--bg); color:v
 .num{font-family:'IBM Plex Mono',monospace; font-feature-settings:'tnum'; letter-spacing:0;}
 
 header{background:var(--card); border-bottom:1px solid var(--line); padding:13px 20px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
-.brand{display:flex; align-items:center; gap:10px; min-width:0;}
-.brand-mark{width:30px; height:30px; border:1px solid color-mix(in srgb, var(--gold) 60%, var(--line)); border-radius:9px; display:grid; place-items:center; color:var(--gold); font-family:'IBM Plex Mono',monospace; font-size:15px; font-weight:500; line-height:1; background:color-mix(in srgb, var(--gold) 7%, var(--card));}
-.brand-copy{display:flex; flex-direction:column; justify-content:center; line-height:1;}
-.brand-name{font-family:'IBM Plex Mono',monospace; font-size:16px; font-weight:500; letter-spacing:.16em;}
-.brand-sub{margin-top:5px; font-size:8px; font-weight:500; color:var(--faint); letter-spacing:.19em; text-transform:uppercase; white-space:nowrap;}
-header .ver{font-size:11px;color:var(--sub);letter-spacing:.02em;white-space:nowrap;padding:3px 6px;border:1px solid var(--line);border-radius:6px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:9px;flex:none}
+.brand-mark{display:block;width:36px;height:36px;border-radius:27%;box-shadow:0 0 0 1px #839ce22b}
+.brand-copy{display:flex;flex-direction:column;justify-content:center;line-height:1.12;gap:3px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.brand-name{font-size:19px;font-weight:650;letter-spacing:-.04em;white-space:nowrap}
+.brand-name small{font-size:.64em;color:var(--ai);font-weight:600;letter-spacing:.035em}
+header .ver{font-size:10px;color:var(--sub);letter-spacing:.025em;white-space:nowrap}
 #themeBtn{margin-left:auto; width:34px; height:34px; padding:0; border:1px solid var(--line); border-radius:50%; background:var(--card); cursor:pointer; font-size:15px; line-height:1; display:flex; align-items:center; justify-content:center; transition:all .15s;}
 #themeBtn{color:var(--sub);}
 #themeBtn:hover{border-color:var(--gold); color:var(--ink);}
@@ -102,7 +102,6 @@ header .ver{font-size:11px;color:var(--sub);letter-spacing:.02em;white-space:now
   #tab-dash .card{padding:16px 14px}
   #tab-dash .dash-period{padding:12px}
   #tab-dash .dash-month-title{font-size:16px}
-  #tab-dash .dash-summary-grid .bignum small{display:block}
 
   #tab-dash .dash-todo-list li{flex-wrap:wrap;gap:4px 10px}
 }
@@ -134,14 +133,8 @@ main{max-width:960px; margin:0 auto; padding:22px 16px 80px;}
 @media(max-width:700px){.grid2{grid-template-columns:1fr;}}
 @media(max-width:480px){
   header{padding:12px 14px; gap:9px;}
-  .brand-mark{width:28px; height:28px; border-radius:8px;}
-  .brand-name{font-size:15px;}
-  .brand-sub{font-size:7px; letter-spacing:.14em;}
-  header .ver{display:inline-block;font-size:10px;padding:3px 4px;}
 }
 
-.bignum{font-size:29px; font-weight:500; letter-spacing:-.01em;}
-.bignum small{font-size:13px; color:var(--sub); font-weight:400;}
 .label{font-size:11.5px; color:var(--sub); margin-bottom:2px; letter-spacing:.05em;}
 
 .bar{height:8px; background:color-mix(in srgb, var(--ink) 7%, transparent); border-radius:4px; overflow:hidden; margin:10px 0 6px;}
@@ -225,7 +218,8 @@ footer{text-align:center; font-size:10.5px; color:var(--faint); padding:24px; le
 .review-grid>*{padding:5px 0;min-width:0}
 .review-grid .num{text-align:right}
 .review-grid .muted{font-size:12px}
-.review-grid .drill{overflow:hidden;text-overflow:ellipsis;text-align:left;cursor:pointer;color:var(--ai);background:none;border:none;font:inherit}
+.review-grid .drill:not(.num){overflow:hidden;text-overflow:ellipsis;text-align:left;cursor:pointer;color:var(--ai);background:none;border:none;font:inherit}
+.review-grid button.num{padding:0;min-height:44px;border:0;background:none;color:inherit;font-size:inherit;cursor:pointer}
 .review-grid .drill small{display:block;overflow:hidden;text-overflow:ellipsis;color:var(--sub)}
 .review-text{border-top:1px solid var(--line);padding-top:3px}
 @media(max-width:360px){.review-grid{column-gap:6px;font-size:12px}}
@@ -317,7 +311,7 @@ nav button:focus-visible,summary:focus-visible,#syncStatus:focus-visible{outline
 #tab-settings:is([data-view="device"])>#app-tab-preferences{padding:18px!important;border:1px solid var(--line)!important;background:var(--card);border-radius:var(--radius)}
 main{padding:16px max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))}
 .undo-notice{bottom:calc(var(--dock) + 10px)}
-.card h2 .hint,th,.brand-sub{color:var(--sub)}
+.card h2 .hint,th{color:var(--sub)}
 .card h2 .hint{line-height:1.6}
 .card,.grid2>*{min-width:0}
 #tab-dash .dash-period{padding:0 4px 3px;border:0;background:none;box-shadow:none;margin-bottom:4px}
@@ -342,14 +336,21 @@ main{padding:16px max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-
 .usage-ring strong{font-size:16px;font-weight:550}
 .usage-ring small{font-size:10px;color:var(--sub);margin-top:2px}
 .annual-pair{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:14px}
-#tab-dash .annual-pair .card{margin:0;--accent:var(--ai);background:linear-gradient(115deg,var(--card) 42%,color-mix(in srgb,var(--accent) 7%,var(--card)));border-radius:18px}
+#tab-dash .annual-pair .card{margin:0}
+#tab-dash .annual-pair .card,.card.fx-summary{--accent:var(--ai);background:linear-gradient(115deg,var(--card) 42%,color-mix(in srgb,var(--accent) 7%,var(--card)));border-radius:18px}
 #tab-dash .annual-pair .sacred{--accent:var(--seiiki)}
-#tab-dash .annual-pair h2{font-size:13px;color:var(--ink);letter-spacing:.02em;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.annual-pair .spent-amount{font-size:clamp(19px,5.2vw,22px);font-weight:500;margin:4px 0}
+#tab-dash .annual-pair h2,.card.fx-summary h2{margin:0;font-size:13px;color:var(--ink);letter-spacing:.02em;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.annual-pair .spent-amount,.fx-summary .spent-amount{font-size:clamp(19px,5.2vw,22px);font-weight:500;margin:4px 0}
 .annual-pair .budget-context{gap:1px 12px}
 .annual-pair .budget-context strong{white-space:nowrap}
 .annual-foot{border-top:1px solid var(--line);padding-top:9px;margin-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 8px;color:var(--sub);font-size:11.5px}
 @media(max-width:700px){.annual-pair{grid-template-columns:minmax(0,1fr)}}
+.fx-breakdown{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:5px 14px;border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:13px}
+.fx-breakdown .num{text-align:right}
+.fx-breakdown small,.fx-summary .fx-future{font-size:11.5px;color:var(--sub)}
+.fx-breakdown .method{display:flex;align-items:center;gap:7px;min-width:0}
+.fx-breakdown .method::before{content:"";width:8px;height:8px;flex:none;background:var(--method);border-radius:50%}
+.fx-summary .spent-amount small{white-space:nowrap}
 .spend-trend{margin:15px 0 0}
 .trend-key{display:flex;gap:8px;justify-content:space-between;align-items:baseline;color:var(--sub);font-size:11.5px}
 .trend-key strong{font-weight:500;color:var(--ink)}
@@ -381,9 +382,23 @@ main{padding:16px max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-
 #tab-dash .dash-period details[open]{flex:1 1 100%}
 .num{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0}
 
-#detailCard td.r,.barnote span.num{white-space:nowrap}
-#detailCard td:nth-child(2){overflow-wrap:anywhere}
-#detailCard td{padding-inline:4px}
+.barnote span.num{white-space:nowrap}
+td.drill{cursor:pointer}
+td.drill:first-child{color:var(--ai)}
+#detailCard{border-color:var(--ai);scroll-margin-top:8px}
+.detail-title,.detail-month,.detail-total{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+#detailCard h2{margin:0;overflow-wrap:anywhere}
+#detailClose{min-height:44px}
+.detail-switch{display:flex;background:var(--bg);border-radius:12px;padding:3px;gap:4px;margin:8px 0 12px}
+.detail-switch button{flex:1;min-height:44px;border:0;border-radius:9px;font:inherit;font-size:13px;color:var(--sub);background:none;cursor:pointer}
+.detail-switch button[aria-pressed=true]{background:var(--ai-bg);color:var(--ai);font-weight:600}
+.detail-total{font-size:13px}
+.detail-total strong{font-weight:550;font-size:18px}
+.detail-period{color:var(--sub);font-size:11.5px;margin:2px 0 10px}
+.detail-month{color:var(--sub);font-size:12px;padding:8px 0;border-block:1px solid var(--line);margin-top:12px}
+#detailCard .ledger-line{border-bottom:1px solid var(--line);font-size:13px}
+#detailCard .ledger-line:last-child{border-bottom:none}
+@media(max-width:360px){#detailCard .ledger-line{font-size:12px}}
 
 .legend{flex-wrap:wrap;gap:9px}
 #tab-tx .tx-manual{padding-top:16px;margin-top:0;border-top:1px solid var(--line)}
@@ -411,10 +426,9 @@ main{padding:16px max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-
   .card{padding:16px 14px;margin-bottom:12px}
   .card h2 .hint{display:block;margin:4px 0 0}
   header{gap:5px;padding-inline:9px}
-  .brand{gap:6px}
-  .brand-name{font-size:14px}
-  .brand-sub{display:none}
-  .brand-mark{width:25px;height:25px}
+  .brand{gap:8px}
+  .brand-name{font-size:17px}
+  .brand-mark{width:33px;height:33px}
   #themeBtn{width:38px;height:42px;border:0}
   #settingsBtn{width:38px}
   main{padding:12px max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
@@ -428,7 +442,8 @@ main{padding:16px max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-
   #tab-dash .dash-balance td{padding-inline:3px}
 }
 @media(max-width:370px){
-  .brand-mark{display:none}
+  .brand-mark{width:30px;height:30px}
+  .brand-name{font-size:16px}
   #subnav button{font-size:12px}
   .fx-item summary{font-size:14px;gap:6px}
   .fx-item summary .num{font-size:13px}
@@ -437,14 +452,29 @@ main{padding:16px max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-
 </head>
 <body>
 <header>
-  <div class="brand" aria-label="LEDGER Household Finance">
-    <span class="brand-mark" aria-hidden="true">L</span>
+  <div class="brand">
+    <svg class="brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+      <defs>
+        <linearGradient id="ledger-bg" x2="1" y2="1">
+          <stop stop-color="#243b63"/><stop offset="1" stop-color="#0c1224"/>
+        </linearGradient>
+        <linearGradient id="ledger-spine" x2="0" y2="1">
+          <stop stop-color="#dbebff"/><stop offset=".62" stop-color="#91baff"/><stop offset="1" stop-color="#4675e0"/>
+        </linearGradient>
+        <linearGradient id="ledger-leaf" x2="1" y2=".4">
+          <stop stop-color="#6297ff"/><stop offset="1" stop-color="#6be7d6"/>
+        </linearGradient>
+      </defs>
+      <rect width="100" height="100" fill="url(#ledger-bg)"/>
+      <path d="M22 71V32Q22 28 26 26L40 19Q43 17.5 43 21V67L32 79Q22 79 22 71Z" fill="url(#ledger-spine)"/>
+      <path d="M22 68Q23 73 30 70L76 49Q79 47.5 79 51V65Q79 68 76 69L46 83Q42 85 38 83L27 78Q22 76 22 68Z" fill="url(#ledger-leaf)"/>
+      <path d="M50 39Q50 36 53 34.5L69 27Q72 25.5 72 29V40Q72 42 69 43.5L50 52Z" fill="#a6f2df"/>
+    </svg>
     <span class="brand-copy">
-      <span class="brand-name">LEDGER</span>
-      <span class="brand-sub">Household Finance</span>
+      <span class="brand-name">Ledgers <small>OS</small></span>
+      <span class="ver">Ver.3.12.2</span>
     </span>
   </div>
-  <span class="ver">Ver.3.12.1</span>
   <button id="themeBtn" title="テーマ切替" aria-label="テーマ切替"></button>
   <button type="button" id="syncStatus" aria-expanded="false" aria-controls="syncPanel" title="同期の詳細"></button>
 <button id="settingsBtn" data-tab="settings" title="設定" aria-label="設定" aria-pressed="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -480,7 +510,7 @@ main{padding:16px max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-
   <section id="tab-settings" class="hidden"></section>
 </main>
 <div class="undo-notice" id="recordUndoNotice" hidden><span id="recordUndoMessage" role="status" aria-live="polite"></span><button type="button" class="btn" id="recordUndoButton">元に戻す</button></div>
-<footer>LEDGER · PRIVATE HOUSEHOLD FINANCE<span class="app-release">Ver.3.12.1 · アプリ更新 <time datetime="2026-12-29T09:11:55.794Z">2026/12/29 18:11（日本時間）</time></span></footer>
+<footer>Ledgers OS · Household Finance<span class="app-release">Ver.3.12.2 · アプリ更新 <time datetime="2026-12-29T09:22:05.875Z">2026/12/29 18:22（日本時間）</time></span></footer>
 
 <script type="text/plain" id="suite-original-app">
 // 表示設定だけを端末に保存。業務データと同期設定は変更しない。
@@ -1019,8 +1049,8 @@ function render(tab){
 }
 
 let dashCycle = null;
-let dashDetail = null;
-let trendYear = null; // 月次推移で表示する年 // {cat, cycle} カテゴリ明細のドリルダウン表示
+let dashDetail = null; // 選択したカテゴリと月、年間表示の有無
+let trendYear = null;
 
 function defaultDashCycle(){
   // 請求サイクルが締まる(21日)までは、直近の締め済み月をデフォルト表示にする
@@ -1094,9 +1124,9 @@ function monthlyReview(cyc,previousLabel,comparison,st,budget){
     budget>0&&st.base<=budget?'経常支出は予算内で、'+yen(budget-st.base)+'残りました。':'登録明細からは継続的な削減を判断できません。';
   const concern=(budget>0&&st.base>budget?'経常支出が予算を'+yen(st.base-budget)+'超えました。':'')+
     (increase?'見直し候補は'+esc(increase.name)+'（'+signedYen(increase.diff)+'）。最大の明細は'+esc(increase.top.merchant)+'の'+yen(increase.top.amount)+'です。':'');
-  const line=r=>`<button class="drill" data-cat="${esc(r.name)}" data-cyc="${r.top?cyc:shiftCycle(cyc,-1)}">${esc(r.name)}
+  const line=r=>`<button class="drill" data-cat="${esc(r.name)}" data-cyc="${r.top?cyc:shiftCycle(cyc,-1)}" ${r.top?'data-annual':''}>${esc(r.name)}
       <small>${r.top?esc(r.top.merchant):'前月のみ'}</small></button>
-    <span class="num">${r.top?yen(r.now):'—'}</span>
+    ${r.top?`<button class="num drill" data-cat="${esc(r.name)}" data-cyc="${cyc}">${yen(r.now)}</button>`:'<span class="num">—</span>'}
     <span class="num ${!comparable||!r.diff||partial||!eligible(r)||!r.top?'muted':r.diff>0?'warntext':'oktext'}">${comparable?signedYen(r.diff):'—'}</span>`;
   const grid=items=>'<div class="review-grid">'+items.map(line).join('')+'</div>';
   return `<div class="card review-card">
@@ -1142,6 +1172,46 @@ function annualCard(label,spent,limit,footnote,sacred=false,planned=0){
     </div>
     ${planned>0?`<div class="barnote"><span>予定支出（未確定） ${yen(planned)}</span><span class="num ${left<planned?'warntext':''}">予定込みで${left<planned?'超過':'残り'} ${yen(Math.abs(left-planned))}</span></div>`:''}
     <div class="annual-foot">${footnote}</div>
+  </div>`;
+}
+// 年間は選択月までの累計とは別に、選択年の全12か月を同じ請求月ルールで集計する。
+function categoryDetail({cat,month,annual}){
+  const year=month.slice(0,4),billing=state.settings.cycleMode;
+  const start=dashPeriodRange(annual?year+'-01':month,billing).start;
+  const end=dashPeriodRange(annual?year+'-12':month,billing).end;
+  const groups=new Map();
+  let count=0,total=0;
+  for(const t of state.transactions){
+    if(t.category!==cat)continue;
+    const key=cycleOf(t.date);
+    if(annual?key.slice(0,4)!==year:key!==month)continue;
+    if(!groups.has(key))groups.set(key,{rows:[],sum:0});
+    const group=groups.get(key),net=expense(t);
+    group.rows.push(t);group.sum+=net;
+    count++;total+=net;
+  }
+  const line=t=>`<details class="ledger-line">
+    <summary><time class="num" datetime="${esc(t.date)}">${esc(t.date.slice(5).replace('-','/'))}</time>
+      <span class="line-label" title="${esc(t.merchant)}">${esc(t.merchant)}</span>
+      <strong class="num">${yen(expense(t))}</strong></summary>
+    <div class="line-controls">${esc(t.date)} ・ ${esc(t.merchant)}
+      ${recovered(t)?`<small class="return-note">支払額 ${yen(t.amount)} ・ 回収 ${yen(recovered(t))}</small>`:''}
+    </div></details>`;
+  const rows=[...groups.keys()].sort().reverse().map(key=>{
+    const {rows,sum}=groups.get(key);
+    rows.sort((a,b)=>b.date.localeCompare(a.date));
+    const heading=annual?`<h3 class="detail-month"><span>${Number(key.slice(5))}月${billing?'請求':''}</span><span class="num">${rows.length}件 ・ ${yen(sum)}</span></h3>`:'';
+    return heading+rows.map(line).join('');
+  }).join('');
+  return `<div class="card" id="detailCard">
+    <div class="detail-title"><h2>${esc(cat)}の明細</h2><button class="btn small" id="detailClose">閉じる</button></div>
+    <div class="detail-switch" role="group" aria-label="明細の集計期間">
+      <button type="button" data-scope="year" aria-pressed="${annual}">${year}年 ・ 年間</button>
+      <button type="button" data-scope="month" aria-pressed="${!annual}">${Number(month.slice(5))}月${billing?'請求':''}</button>
+    </div>
+    <div class="detail-total"><span>${count}件 ・ 実質合計</span><strong class="num">${yen(total)}</strong></div>
+    <p class="detail-period">${start.replaceAll('-','/')} 〜 ${end.replaceAll('-','/')} ・ ${billing?'請求月':'暦月'}ベース</p>
+    ${rows||'<p class="muted">この期間の明細はありません。</p>'}
   </div>`;
 }
 function renderDash(keepMatrixPosition=false){
@@ -1221,10 +1291,10 @@ function renderDash(keepMatrixPosition=false){
   const hasPrev=comparison.comparable;
   const catRows=catEntries.map(({name,now:v,diff})=>{
     const diffHtml = hasPrev ? `<span class="num ${diff>0?'warntext':(diff<0?'oktext':'')}" style="font-size:12px">${diff>0?'+':''}${diff===0?'±0':diff.toLocaleString()}</span>` : '';
-    return `<tr class="drill" data-cat="${esc(name)}" data-cyc="${cyc}" style="cursor:pointer" title="タップで明細を表示">
-      <td style="width:32%">${esc(name)}${isSacred(name)?' <span class="pill seiiki">聖域</span>':''}</td>
+    return `<tr>
+      <td style="width:32%" class="drill" data-cat="${esc(name)}" data-cyc="${cyc}" data-annual>${esc(name)}${isSacred(name)?' <span class="pill seiiki">聖域</span>':''}</td>
       <td><div class="bar" style="margin:0"><div style="width:${Math.round(v/catMax*100)}%; background:${isSacred(name)?'var(--seiiki)':'var(--ai)'}"></div></div></td>
-      <td class="r num" style="white-space:nowrap">${yen(v)}</td>
+      <td class="r num drill" data-cat="${esc(name)}" data-cyc="${cyc}" style="white-space:nowrap">${yen(v)}</td>
       <td class="r" style="white-space:nowrap">${diffHtml}</td>
     </tr>`;
   }).join('');
@@ -1247,7 +1317,7 @@ function renderDash(keepMatrixPosition=false){
   const matRows = matCats.map(cat=>{
     const rowTotal = matSum(cat);
     return `<tr>
-      <td>${esc(cat)}${isSacred(cat)?' <span class="pill seiiki">聖</span>':''}</td>
+      <td class="drill" data-cat="${esc(cat)}" data-cyc="${cyc}" data-annual>${esc(cat)}${isSacred(cat)?' <span class="pill seiiki">聖</span>':''}</td>
       ${matCycles.map(c=>{ const v=matData[cat][c]||0; return `<td class="r num ${v?'drill':''}" ${v?`data-cat="${esc(cat)}" data-cyc="${c}"`:''} style="${c===cyc?'background:var(--ai-bg);':''}${v?'cursor:pointer;':''}">${fmtCell(v)}</td>`; }).join('')}
       <td class="r num" style="border-left:2px solid var(--line); font-weight:700">${fmtCell(rowTotal)}</td>
     </tr>`;
@@ -1255,22 +1325,7 @@ function renderDash(keepMatrixPosition=false){
   const matGrandTotal = matColTotals.reduce((s,v)=>s+v,0);
   const matTotalRow = `<tr style="border-top:2px solid var(--line)"><td><strong>合計</strong></td>${matCycles.map((c,i)=>`<td class="r num" style="${c===cyc?'background:var(--ai-bg);':''}"><strong>${fmtCell(matColTotals[i])}</strong></td>`).join('')}<td class="r num" style="border-left:2px solid var(--line)"><strong>${fmtCell(matGrandTotal)}</strong></td></tr>`;
 
-  let detailCard = '';
-  if(dashDetail){
-    const isYearDetail = dashDetail.cycle.length === 4;
-    const dtx = state.transactions
-      .filter(t=>t.category===dashDetail.cat && (isYearDetail ? cycleOf(t.date).startsWith(dashDetail.cycle) : cycleOf(t.date)===dashDetail.cycle))
-      .sort((a,b)=>a.date<b.date?-1:1);
-    const dsum = dtx.reduce((s,t)=>s+expense(t),0);
-    detailCard = `<div class="card" id="detailCard" style="border-color:var(--ai)">
-      <h2>${esc(dashDetail.cat)} の明細 <span class="hint">${isYearDetail ? dashDetail.cycle+'年(年間)' : monthLabel(dashDetail.cycle)}・${dtx.length}件・合計 ${yen(dsum)}</span>
-        <button class="btn small" id="detailClose" style="float:right">閉じる</button></h2>
-      ${dtx.length?`<table>
-        <tr><th>日付</th><th>店名</th><th class="r">金額</th></tr>
-        ${dtx.map(t=>`<tr><td class="num" style="white-space:nowrap">${t.date.slice(5).replace('-','/')}</td><td>${esc(t.merchant)}</td><td class="r num">${yen(expense(t))}${recovered(t)?`<small class="return-note">回収 ${yen(recovered(t))}</small>`:''}</td></tr>`).join('')}
-      </table>`:'<p class="muted">この月の明細はありません。</p>'}
-    </div>`;
-  }
+  const detailCard=dashDetail?categoryDetail(dashDetail):'';
 
   // 月次推移：表示年の1月から横スワイプで確認
   const nowYear = Number(currentCycle().slice(0,4));
@@ -1402,7 +1457,7 @@ function renderDash(keepMatrixPosition=false){
     <h2>経常除外カテゴリ(年間実績) <span class="hint">${year}年・経常にも聖域にも入らない独立の財布。タップで明細</span></h2>
     <div style="overflow-x:auto"><table>
       <tr><th>カテゴリ</th><th class="r">件数</th><th class="r">年間実績</th></tr>
-      ${exclCatList.map(c=>`<tr class="drill" data-cat="${esc(c.name)}" data-cyc="${year}" style="cursor:pointer">
+      ${exclCatList.map(c=>`<tr class="drill" data-cat="${esc(c.name)}" data-cyc="${cyc}" data-annual style="cursor:pointer">
         <td>${esc(c.name)}</td>
         <td class="r num muted">${c.count}件</td>
         <td class="r num">${yen(c.total)}</td>
@@ -1429,14 +1484,14 @@ function renderDash(keepMatrixPosition=false){
     <p class="muted mt" style="font-size:11.5px">●=明細から集計、無印=初期データ。前年・翌年ボタンで年をまたいで確認できます。</p>
   </div>
   ${catEntries.length?`<div class="card">
-    <h2>カテゴリ別内訳 <span class="hint">${monthLabel(cyc)}・前月比は${hasPrev?monthLabel(prevCyc)+'との差':'前月データなし'}</span></h2>
+    <h2>カテゴリ別内訳 <span class="hint">${monthLabel(cyc)}・前月比は${hasPrev?monthLabel(prevCyc)+'との差':'前月データなし'}。カテゴリ名で年間、金額で月別の明細を表示。</span></h2>
     <div style="overflow-x:auto"><table>
       <tr><th>カテゴリ</th><th></th><th class="r">金額</th><th class="r">前月比</th></tr>
       ${catRows}
     </table></div>
   </div>`:''}
   ${matCats.length?`<div class="card">
-    <h2>カテゴリ推移 <span class="pill ai">${monthLabel(cyc)}</span><span class="hint">青い列が選択月です。右端に年初からの合計を表示します。</span></h2>
+    <h2>カテゴリ推移 <span class="pill ai">${monthLabel(cyc)}</span><span class="hint">青い列が選択月です。カテゴリ名で年間、金額で月別の明細を表示。右端は年初からの合計です。</span></h2>
     <div class="row mb" style="justify-content:flex-end">
       <button class="btn small" id="matPrevYear">◀ ${Number(year)-1}年</button>
       ${Number(year)<nowYear?`<button class="btn small" id="matNextYear">${Number(year)+1}年 ▶</button>`:''}
@@ -1465,13 +1520,24 @@ function renderDash(keepMatrixPosition=false){
   el.querySelectorAll('.drill').forEach(d=>{
     d.tabIndex=0;
     d.setAttribute('role','button');
-    d.setAttribute('aria-label',d.dataset.cat+'・'+d.dataset.cyc+'の明細を表示');
+    const annual=d.hasAttribute('data-annual');
+    d.setAttribute('aria-label',d.dataset.cat+'・'+(annual?d.dataset.cyc.slice(0,4)+'年の年間':d.dataset.cyc+'の')+'明細を表示');
     d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();d.click();}};
-    d.onclick = ()=>{
-      dashDetail = { cat: d.dataset.cat, cycle: d.dataset.cyc };
+    d.onclick=()=>{
+      dashDetail={cat:d.dataset.cat,month:d.dataset.cyc,annual,returnY:window.scrollY};
       renderDash(true);
-      const card = document.getElementById('detailCard');
-      if(card) card.scrollIntoView({behavior:'smooth', block:'start'});
+      document.getElementById('detailCard')?.scrollIntoView({behavior:'smooth',block:'start'});
+    };
+  });
+  el.querySelectorAll('#detailCard [data-scope]').forEach(button=>{
+    button.onclick=()=>{
+      const annual=button.dataset.scope==='year';
+      if(annual===dashDetail.annual)return;
+      dashDetail.annual=annual;
+      renderDash(true);
+      const detail=document.getElementById('detailCard');
+      detail.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      detail.scrollIntoView({block:'start'});
     };
   });
   const tpy = el.querySelector('#trendPrevYear');
@@ -1509,7 +1575,12 @@ function renderDash(keepMatrixPosition=false){
     dashDetail = null; renderDash();
   };
   const dc = el.querySelector('#detailClose');
-  if(dc) dc.onclick = ()=>{ dashDetail = null; renderDash(true); };
+  if(dc) dc.onclick=()=>{
+    const top=dashDetail.returnY;
+    dashDetail=null;
+    renderDash(true);
+    window.scrollTo(0,top);
+  };
   if(typeof renderSavingsAdvice==='function') renderSavingsAdvice(el.querySelector('#savingsAdviceHome'));
 }
 
@@ -2103,6 +2174,43 @@ function fixedChanges(active,months){
     return a.amount===b.amount?[]:[{label:active[i].label,amount:a.amount,prior:b.amount,diff:a.amount-b.amount}];
   });
 }
+function fixedSummary(count,hasFuture,amex,other,partner){
+  const total=amex+other+partner;
+  const parts=[
+    {label:'AMEX',amount:amex,color:'var(--ai)'},
+    {label:'その他',amount:other,color:'var(--seiiki)'},
+    {label:'パートナー',amount:partner,color:'var(--ok)'}
+  ].filter((p,i)=>i<2||p.amount>0);
+  const segments=parts.filter(p=>p.amount>0);
+  let offset=0;
+  const arcs=segments.map(p=>{
+    const share=100*p.amount/total;
+    const gap=segments.length===1?0:Math.min(1.2,share/4);
+    const arc=`<circle cx="42" cy="42" r="36" pathLength="100" stroke="${p.color}" stroke-dasharray="${share-gap} 100" stroke-dashoffset="${-offset}"/>`;
+    offset+=share;
+    return arc;
+  }).join('');
+  return `<div data-pane="list" class="card fx-summary">
+    <div class="budget-top">
+      <div>
+        <h2>固定費合計</h2>
+        <div class="spent-amount num">${total.toLocaleString()}<small>円 / 月</small></div>
+        ${hasFuture?'<p class="fx-future">開始予定分を含む</p>':''}
+      </div>
+      <div class="usage-ring num">
+        <svg viewBox="0 0 84 84" aria-hidden="true" fill="none" stroke-width="6">
+          <circle cx="42" cy="42" r="36" stroke="var(--line)"/>${arcs}
+        </svg>
+        <strong>${count}件</strong><small>登録中</small>
+      </div>
+    </div>
+    <div class="fx-breakdown">${parts.map(p=>`
+      <span class="method" style="--method:${p.color}">${p.label}</span>
+      <small class="num">${total?(100*p.amount/total).toFixed(1)+'%':'—'}</small>
+      <span class="num">${yen(p.amount)}</span>`).join('')}
+    </div>
+  </div>`;
+}
 function renderFixed(){
   const el = document.getElementById('tab-fixed');
   const act = state.fixed.filter(f=>f.active);
@@ -2170,13 +2278,7 @@ function renderFixed(){
   const rows=list.filter(f=>f.method!=='chisa').map(rowHtml).join('');
   const partnerRows=list.filter(f=>f.method==='chisa').map(rowHtml).join('');
   el.innerHTML = `
-  <div data-pane="list" class="card">
-    <h2>登録中の固定費 <span class="pill ai">${act.length}件</span>${act.some(f=>f.autoPost&&f.autoStart>monthKey())?'<span class="hint">開始予定分を含む</span>':''}</h2>
-    <div class="bignum num">${yen(totAmex+totOther+totChisa)}<small> /月</small></div>
-    <div class="barnote"><span>AMEX</span><span class="num">${yen(totAmex)}</span></div>
-    <div class="barnote"><span>その他</span><span class="num">${yen(totOther)}</span></div>
-    ${totChisa?`<div class="barnote"><span>パートナー</span><span class="num">${yen(totChisa)}</span></div>`:''}
-  </div>
+  ${fixedSummary(act.length,act.some(f=>f.autoPost&&f.autoStart>monthKey()),totAmex,totOther,totChisa)}
   <div data-pane="review" class="card review-card">
     <h2>支払額の増減 <span class="hint">${cycle} と ${prior} の比較${cycle>=currentCycle()?'（集計途中）':''}</span></h2>
     ${changes.length?`<p class="num">比較できた増減の合計　${signedYen(changes.reduce((sum,r)=>sum+r.diff,0))}</p>`:''}
@@ -2769,7 +2871,7 @@ function buildReport(range){
   const cycles = reportCycles(range || 'all');
   const period = cycles.length ? cycles[0] + '請求 〜 ' + cycles[cycles.length-1] + '請求' : 'データなし';
   const L = [];
-  L.push('# LEDGER 家計レポート(' + today + '生成)');
+  L.push('# Ledgers OS 家計レポート(' + today + '生成)');
   L.push('');
   L.push('**対象期間: ' + period + '(各サイクル=前月22日〜当月21日の利用分)**');
   L.push('');
