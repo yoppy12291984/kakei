@@ -11,8 +11,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Ledgers OS — 家計管理</title>
-<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=20261229-ledgers">
-<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=20261229-ledgers">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=20261229-champagne">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=20261229-champagne">
 <meta name="apple-mobile-web-app-title" content="Ledgers OS">
 <meta name="theme-color" content="#2d5aa0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,10 +47,10 @@ body{font-family:'Zen Kaku Gothic New',sans-serif; background:var(--bg); color:v
 
 header{background:var(--card); border-bottom:1px solid var(--line); padding:13px 20px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
 .brand{display:flex;align-items:center;gap:9px;flex:none}
-.brand-mark{display:block;width:36px;height:36px;border-radius:27%;box-shadow:0 0 0 1px #839ce22b}
+.brand-mark{display:block;width:36px;height:36px;border-radius:27%;box-shadow:0 0 0 1px #cfad7252}
 .brand-copy{display:flex;flex-direction:column;justify-content:center;line-height:1.12;gap:3px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 .brand-name{font-size:19px;font-weight:650;letter-spacing:-.04em;white-space:nowrap}
-.brand-name small{font-size:.64em;color:var(--ai);font-weight:600;letter-spacing:.035em}
+.brand-name small{font-size:.64em;color:var(--seiiki);font-weight:600;letter-spacing:.035em}
 header .ver{font-size:10px;color:var(--sub);letter-spacing:.025em;white-space:nowrap}
 #themeBtn{margin-left:auto; width:34px; height:34px; padding:0; border:1px solid var(--line); border-radius:50%; background:var(--card); cursor:pointer; font-size:15px; line-height:1; display:flex; align-items:center; justify-content:center; transition:all .15s;}
 #themeBtn{color:var(--sub);}
@@ -395,7 +395,10 @@ td.drill:first-child{color:var(--ai)}
 .detail-total{font-size:13px}
 .detail-total strong{font-weight:550;font-size:18px}
 .detail-period{color:var(--sub);font-size:11.5px;margin:2px 0 10px}
-.detail-month{color:var(--sub);font-size:12px;padding:8px 0;border-block:1px solid var(--line);margin-top:12px}
+.detail-sort{display:flex;align-items:center;justify-content:flex-end;gap:4px;border-bottom:1px solid var(--line)}
+.detail-sort button{font:inherit;font-size:13px;min-height:44px;padding:0 9px;cursor:pointer;background:none;border:0;border-bottom:2px solid transparent;color:var(--sub)}
+.detail-sort button[aria-pressed=true]{color:var(--ai);border-color:currentColor;font-weight:600}
+.detail-month{color:var(--sub);font-size:12px;padding:8px 0;border-bottom:1px solid var(--line);margin-top:4px}
 #detailCard .ledger-line{border-bottom:1px solid var(--line);font-size:13px}
 #detailCard .ledger-line:last-child{border-bottom:none}
 @media(max-width:360px){#detailCard .ledger-line{font-size:12px}}
@@ -456,23 +459,23 @@ td.drill:first-child{color:var(--ai)}
     <svg class="brand-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
       <defs>
         <linearGradient id="ledger-bg" x2="1" y2="1">
-          <stop stop-color="#243b63"/><stop offset="1" stop-color="#0c1224"/>
+          <stop stop-color="#40362c"/><stop offset="1" stop-color="#171411"/>
         </linearGradient>
         <linearGradient id="ledger-spine" x2="0" y2="1">
-          <stop stop-color="#dbebff"/><stop offset=".62" stop-color="#91baff"/><stop offset="1" stop-color="#4675e0"/>
+          <stop stop-color="#fff7e3"/><stop offset=".62" stop-color="#f6cf8c"/><stop offset="1" stop-color="#b17737"/>
         </linearGradient>
         <linearGradient id="ledger-leaf" x2="1" y2=".4">
-          <stop stop-color="#6297ff"/><stop offset="1" stop-color="#6be7d6"/>
+          <stop stop-color="#d49b51"/><stop offset="1" stop-color="#fff1ce"/>
         </linearGradient>
       </defs>
       <rect width="100" height="100" fill="url(#ledger-bg)"/>
       <path d="M22 71V32Q22 28 26 26L40 19Q43 17.5 43 21V67L32 79Q22 79 22 71Z" fill="url(#ledger-spine)"/>
       <path d="M22 68Q23 73 30 70L76 49Q79 47.5 79 51V65Q79 68 76 69L46 83Q42 85 38 83L27 78Q22 76 22 68Z" fill="url(#ledger-leaf)"/>
-      <path d="M50 39Q50 36 53 34.5L69 27Q72 25.5 72 29V40Q72 42 69 43.5L50 52Z" fill="#a6f2df"/>
+      <path d="M50 39Q50 36 53 34.5L69 27Q72 25.5 72 29V40Q72 42 69 43.5L50 52Z" fill="#f9dfac"/>
     </svg>
     <span class="brand-copy">
       <span class="brand-name">Ledgers <small>OS</small></span>
-      <span class="ver">Ver.3.12.2</span>
+      <span class="ver">Ver.3.12.3</span>
     </span>
   </div>
   <button id="themeBtn" title="テーマ切替" aria-label="テーマ切替"></button>
@@ -510,7 +513,7 @@ td.drill:first-child{color:var(--ai)}
   <section id="tab-settings" class="hidden"></section>
 </main>
 <div class="undo-notice" id="recordUndoNotice" hidden><span id="recordUndoMessage" role="status" aria-live="polite"></span><button type="button" class="btn" id="recordUndoButton">元に戻す</button></div>
-<footer>Ledgers OS · Household Finance<span class="app-release">Ver.3.12.2 · アプリ更新 <time datetime="2026-12-29T09:22:05.875Z">2026/12/29 18:22（日本時間）</time></span></footer>
+<footer>Ledgers OS · Household Finance<span class="app-release">Ver.3.12.3 · アプリ更新 <time datetime="2026-12-29T09:29:42.991Z">2026/12/29 18:29（日本時間）</time></span></footer>
 
 <script type="text/plain" id="suite-original-app">
 // 表示設定だけを端末に保存。業務データと同期設定は変更しない。
@@ -1175,7 +1178,7 @@ function annualCard(label,spent,limit,footnote,sacred=false,planned=0){
   </div>`;
 }
 // 年間は選択月までの累計とは別に、選択年の全12か月を同じ請求月ルールで集計する。
-function categoryDetail({cat,month,annual}){
+function categoryDetail({cat,month,annual,sort}){
   const year=month.slice(0,4),billing=state.settings.cycleMode;
   const start=dashPeriodRange(annual?year+'-01':month,billing).start;
   const end=dashPeriodRange(annual?year+'-12':month,billing).end;
@@ -1197,9 +1200,13 @@ function categoryDetail({cat,month,annual}){
     <div class="line-controls">${esc(t.date)} ・ ${esc(t.merchant)}
       ${recovered(t)?`<small class="return-note">支払額 ${yen(t.amount)} ・ 回収 ${yen(recovered(t))}</small>`:''}
     </div></details>`;
-  const rows=[...groups.keys()].sort().reverse().map(key=>{
+  const byAmount=annual&&sort==='amount';
+  const newest=(a,b)=>b.date.localeCompare(a.date);
+  const rows=byAmount?[...groups.values()].flatMap(group=>group.rows)
+    .sort((a,b)=>expense(b)-expense(a)||newest(a,b)).map(line).join(''):
+    [...groups.keys()].sort().reverse().map(key=>{
     const {rows,sum}=groups.get(key);
-    rows.sort((a,b)=>b.date.localeCompare(a.date));
+    rows.sort(newest);
     const heading=annual?`<h3 class="detail-month"><span>${Number(key.slice(5))}月${billing?'請求':''}</span><span class="num">${rows.length}件 ・ ${yen(sum)}</span></h3>`:'';
     return heading+rows.map(line).join('');
   }).join('');
@@ -1211,6 +1218,10 @@ function categoryDetail({cat,month,annual}){
     </div>
     <div class="detail-total"><span>${count}件 ・ 実質合計</span><strong class="num">${yen(total)}</strong></div>
     <p class="detail-period">${start.replaceAll('-','/')} 〜 ${end.replaceAll('-','/')} ・ ${billing?'請求月':'暦月'}ベース</p>
+    ${annual&&count>1?`<div class="detail-sort" role="group" aria-label="年間明細の並び順">
+      <button type="button" data-sort="date" aria-pressed="${!byAmount}">日付順</button>
+      <button type="button" data-sort="amount" aria-pressed="${byAmount}">金額が高い順</button>
+    </div>`:''}
     ${rows||'<p class="muted">この期間の明細はありません。</p>'}
   </div>`;
 }
@@ -1529,14 +1540,15 @@ function renderDash(keepMatrixPosition=false){
       document.getElementById('detailCard')?.scrollIntoView({behavior:'smooth',block:'start'});
     };
   });
-  el.querySelectorAll('#detailCard [data-scope]').forEach(button=>{
+  el.querySelectorAll('#detailCard [data-scope], #detailCard [data-sort]').forEach(button=>{
     button.onclick=()=>{
-      const annual=button.dataset.scope==='year';
-      if(annual===dashDetail.annual)return;
-      dashDetail.annual=annual;
+      if(button.getAttribute('aria-pressed')==='true')return;
+      const sorting=button.hasAttribute('data-sort');
+      if(sorting)dashDetail.sort=button.dataset.sort;
+      else dashDetail.annual=button.dataset.scope==='year';
       renderDash(true);
       const detail=document.getElementById('detailCard');
-      detail.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      detail.querySelector((sorting?'[data-sort]':'[data-scope]')+'[aria-pressed=true]').focus({preventScroll:true});
       detail.scrollIntoView({block:'start'});
     };
   });
