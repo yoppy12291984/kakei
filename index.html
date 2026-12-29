@@ -438,7 +438,7 @@ main{padding:16px max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-
       <span class="brand-sub">Household Finance</span>
     </span>
   </div>
-  <span class="ver">Ver.3.11.0</span>
+  <span class="ver">Ver.3.11.1</span>
   <button id="themeBtn" title="テーマ切替" aria-label="テーマ切替"></button>
   <button type="button" id="syncStatus" aria-expanded="false" aria-controls="syncPanel" title="同期の詳細"></button>
 <button id="settingsBtn" data-tab="settings" title="設定" aria-label="設定" aria-pressed="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -452,6 +452,7 @@ main{padding:16px max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-
 </nav>
 <nav id="subnav" aria-label="表示の切り替え"></nav>
 <main>
+  <p id="appUpdateNotice" role="status" class="muted mb" hidden></p>
   <aside id="syncPanel" hidden class="data-status" aria-label="データの保存状況">
     <div class="data-status-copy">
       <div>データ更新 <time id="dataUpdatedAt">日時の記録なし</time></div>
@@ -473,7 +474,7 @@ main{padding:16px max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-
   <section id="tab-settings" class="hidden"></section>
 </main>
 <div class="undo-notice" id="recordUndoNotice" hidden><span id="recordUndoMessage" role="status" aria-live="polite"></span><button type="button" class="btn" id="recordUndoButton">元に戻す</button></div>
-<footer>LEDGER · PRIVATE HOUSEHOLD FINANCE<span class="app-release">Ver.3.11.0 · アプリ更新 <time datetime="2026-12-29T07:13:18.286Z">2026/12/29 16:13（日本時間）</time></span></footer>
+<footer>LEDGER · PRIVATE HOUSEHOLD FINANCE<span class="app-release">Ver.3.11.1 · アプリ更新 <time datetime="2026-12-29T08:10:53.398Z">2026/12/29 17:10（日本時間）</time></span></footer>
 
 <script type="text/plain" id="suite-original-app">
 // 表示設定だけを端末に保存。業務データと同期設定は変更しない。
@@ -2686,6 +2687,8 @@ function showSyncConflict(cloud){
   document.getElementById('syncConflict').hidden=false;
   setSync('クラウドに別の内容があります。同期を止めているため、確認が必要です。');
 }
+// 追加欄はタブ移動で入力内容を復元するため、復元直後の値でなく空欄を基準にする。
+const emptyDraftFields=new Set(['csvPaste','manMerchant','manAmount','plText','plAmount','fxLabel','fxAmount']);
 function hasSyncDraft(){
   if(typeof importPreview!=='undefined'&&importPreview)return true;
   const active=document.activeElement;
@@ -2694,7 +2697,7 @@ function hasSyncDraft(){
   for(const [field,original] of syncDraftFields){
     if(field.isConnected===false){syncDraftFields.delete(field);continue;}
     const value=field.type==='checkbox'||field.type==='radio'?field.checked:field.value;
-    if(value!==original)return true;
+    if(value!==(emptyDraftFields.has(field.id)?'':original))return true;
   }
   return false;
 }
@@ -2910,6 +2913,93 @@ document.getElementById('syncReviewOverwrite').onclick = ()=>gasSave({force:true
 void refreshSyncStatus();
 startAutoSync();
 appTabPrefs.boot();
+startAppUpdates();
+
+/* ---------- アプリの自動更新 ---------- */
+// 公開時は版番号と footer の更新日時を進める。配信の遅い拠点から旧版が返っても戻さない。
+function newerAppRelease(html, currentVersion, currentTime){
+  const match=html.match(/<span class="app-release">Ver\.(\d+\.\d+\.\d+) · アプリ更新 <time datetime="(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z)">/);
+  if(!match || !html.includes('id="suite-original-app"') || !html.trimEnd().endsWith('</html>'))return null;
+  const time=Date.parse(match[2]);
+  if(!(time>Date.parse(currentTime)))return null;
+  const version=match[1].split('.').map(Number), current=currentVersion.split('.').map(Number);
+  for(let i=0;i<3;i++){
+    if(version[i]<current[i])return null;
+    if(version[i]>current[i])break;
+  }
+  return {version:match[1],key:match[1]+'-'+time};
+}
+function appUpdateBlocked(){
+  if(document.documentElement.classList.contains('suite-locked') || document.querySelector('#suite-device-settings[open]'))return true;
+  if(localReadFailed||localSaveFailed||localTabConflict||syncBusy||autoSyncBlocked||autoSyncDeferred||autoSyncRerun)return true;
+  if(localStorage.getItem('kakeiOS')!==localObservedRaw)return true;
+  if(state.settings.gasUrl){
+    const meta=readSyncMeta();
+    if(meta.syncPending || meta.inFlightFingerprint || autoSyncTimer!==null)return true;
+  }
+  if(recordUndo || hasSyncDraft())return true;
+  // タブの再描画時に復元された下書きは、入力イベントの記録が元の要素に残る。
+  for(const id of emptyDraftFields)if(document.getElementById(id)?.value)return true;
+  return false;
+}
+function startAppUpdates(){
+  const address=new URL(location.href);
+  if(address.origin!=='https://yoppy12291984.github.io'||!/^\/kakei\/(?:index\.html)?$/.test(address.pathname))return;
+  const version=document.querySelector('header .ver').textContent.replace('Ver.','');
+  const released=document.querySelector('footer .app-release time').dateTime;
+  const notice=document.getElementById('appUpdateNotice');
+  let busy=false,leaving=false,pending=null,timer=null,lastAction=0;
+  function pause(){
+    clearTimeout(timer);
+    timer=null;
+  }
+  function apply(){
+    pause();
+    if(!pending || busy || leaving || document.hidden || navigator.onLine===false)return;
+    let blocked=true;
+    try{blocked=appUpdateBlocked();}catch(_){/* 端末の保存状態が不明なら移動しない */ }
+    if(blocked || Date.now()-lastAction<2500){
+      notice.textContent='新版 '+pending.version+' があります。入力や同期が終わると自動で更新します。';
+      notice.hidden=false;
+      timer=setTimeout(apply,1500);
+      return;
+    }
+    if(Date.now()-pending.checked>60000){void check();return;}
+    // 同一アプリのURLだけを使い、端末登録・家計データ・履歴を維持する。
+    const next=new URL(location.href);
+    next.searchParams.set('v',pending.key);
+    leaving=true;
+    location.replace(next.href);
+  }
+  async function check(){
+    if(busy || leaving || document.hidden || navigator.onLine===false)return;
+    pause();
+    busy=true;
+    pending=null;
+    notice.hidden=true;
+    const abort=new AbortController();
+    const timeout=setTimeout(()=>abort.abort(),10000);
+    try{
+      const probe=new URL(address.pathname,address.origin);
+      probe.searchParams.set('ledgers_check',String(Date.now()));
+      const response=await fetch(probe.href,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:abort.signal});
+      if(!response.ok || !/^text\/html\b/i.test(response.headers.get('content-type')||''))return;
+      const release=newerAppRelease(await response.text(),version,released);
+      // 更新後も古いHTMLを返すキャッシュがあっても、同じ版へ遷移し続けない。
+      if(!release || address.searchParams.get('v')===release.key)return;
+      pending={...release,checked:Date.now()};
+    }catch(_){
+      // 更新確認ができなくても家計簿は利用できる。次の復帰・再接続時に再確認。
+      return;
+    }finally{clearTimeout(timeout);busy=false;}
+    apply();
+  }
+  for(const type of ['pointerdown','keydown','input'])document.addEventListener(type,()=>{lastAction=Date.now();},true);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();else void check();});
+  window.addEventListener('pageshow',event=>{if(event.persisted){leaving=false;void check();}});
+  window.addEventListener('online',check);
+  void check();
+}
 </script>
 <script>window.SuiteDeviceConfig={app:"kakei",name:"Ledgers OS",settingsTarget:"#tab-settings",url:"https://script.google.com/macros/s/AKfycbwTcUYjxaPWYabs6rBR4tBZvr09aImo0xGst7nTptujEUA6JgxAfjtWZfpTomA2KAS3/exec",readUrl(){return (JSON.parse(localStorage.getItem("kakeiOS")||'{}').settings?.gasUrl);},ensureUrl(url){const s=JSON.parse(localStorage.getItem("kakeiOS")||'{}');s.settings=s.settings||{};if(!s.settings.gasUrl)s.settings.gasUrl=url;localStorage.setItem("kakeiOS",JSON.stringify(s));}};
 /* ---------- 端末資格の保持 ---------- */
