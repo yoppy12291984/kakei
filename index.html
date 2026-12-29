@@ -284,6 +284,8 @@ footer{text-align:center; font-size:10.5px; color:var(--faint); padding:24px; le
 .assign-top,.assign-total,.assign-meta,.assign-entry summary{display:flex;align-items:center;gap:8px}
 .assign-top,.assign-entry summary{justify-content:space-between}
 .assign-top h2{margin:0;font-size:16px}
+.assign-top small{display:block;font-size:11px;font-weight:400;margin-top:3px}
+.assign-filters .assign-note{margin:8px 0;line-height:1.65}
 .assign-card select,.assign-card button{font:inherit;min-width:0;min-height:44px;cursor:pointer;color:inherit}
 .assign-card select{max-width:100%;font-size:13px;padding:5px 8px;background:var(--card)}
 .assign-status{position:sticky;top:calc(51px + env(safe-area-inset-top,0px));z-index:5;background:var(--card);padding:3px 0}
@@ -567,7 +569,7 @@ td.drill:first-child{color:var(--ai)}
     </svg>
     <span class="brand-copy">
       <span class="brand-name">Ledgers <small>OS</small></span>
-      <span class="ver">Ver.3.13.1</span>
+      <span class="ver">Ver.3.13.2</span>
     </span>
   </div>
   <button id="themeBtn" title="テーマ切替" aria-label="テーマ切替"></button>
@@ -605,7 +607,7 @@ td.drill:first-child{color:var(--ai)}
   <section id="tab-settings" class="hidden"></section>
 </main>
 <div class="undo-notice" id="recordUndoNotice" hidden><span id="recordUndoMessage" role="status" aria-live="polite"></span><button type="button" class="btn" id="recordUndoButton">元に戻す</button></div>
-<footer>Ledgers OS · Household Finance<span class="app-release">Ver.3.13.1 · アプリ更新 <time datetime="2026-12-29T14:20:59.396Z">2026/12/29 23:20（日本時間）</time></span></footer>
+<footer>Ledgers OS · Household Finance<span class="app-release">Ver.3.13.2 · アプリ更新 <time datetime="2026-12-29T14:37:34.766Z">2026/12/29 23:37（日本時間）</time></span></footer>
 
 <script type="text/plain" id="suite-original-app">
 // 表示設定だけを端末に保存。業務データと同期設定は変更しない。
@@ -826,7 +828,11 @@ function recovered(t){
 function expense(t){return t.amount-recovered(t);}
 function transactionTitle(t){ return t.itemLabel ? t.itemLabel+' ｜ '+t.merchant : t.merchant; }
 // 実質額を二つの独立した軸で集計。推定は保存せず、指定した値だけを同期する。
-function audiences(){return {self:'自分',family:'家族',shared:'共通',unknown:'未設定'};}
+// 旧「家族」の保存値 family はそのまま使い、過去の個別指定とカテゴリ既定値を引き継ぐ。
+function audiences(){return {self:'自分用',family:'相手用',shared:'共通',unknown:'未設定'};}
+function audienceGuide(){
+  return '自分用は自分だけ、相手用は自分以外の人のための支出です。自分と相手の両方、または家族全員のためなら「共通」を選びます。';
+}
 function costs(){return {fixed:'固定費',other:'それ以外'};}
 function spendOptions(labels,first,value){
   return '<option value="">'+first+'</option>'+Object.entries(labels).map(([v,label])=>
@@ -839,12 +845,61 @@ function setSpendTags(target,values){
     else delete target[key];
   }
 }
+// 学習元は利用者が個別に指定した明細だけ。カード名義と実店舗名を保つ。
+function audienceMatchKey(t){
+  const clean=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+  const shop=clean(t.merchant).replace(/\(\d+件目\)$/,''),item=clean(t.itemLabel),cat=clean(t.category);
+  if(t.recurringFixedId)return JSON.stringify(['fixed',t.recurringFixedId,cat,item]);
+  if(!shop)return '';
+  if(item)return JSON.stringify(['item',shop,cat,item]);
+  // 多品種を扱う店舗の店名や決済代行の表記だけで商品を同一視しない。
+  if(/買物|買い物|衣類|ファッション|ショッピング/.test(cat)||
+     /amazon|アマゾン|楽天市場|マーケットプレイス/.test(shop)||
+     /^(クイックペイプラス|quicpay|paypay|paypal|決済代行)(【.*】)?$/.test(shop))return '';
+  const amount=/itunes|apple\.com|googleplay|デジタル・アプリ/.test(shop+cat)?t.amount:null;
+  return JSON.stringify(['shop',shop,cat,amount]);
+}
+let audienceCache=null;
+function previousAudience(t){
+  const rows=state.transactions;
+  if(!rows?.length||!t.date||t.audience)return '';
+  const key=audienceMatchKey(t);
+  if(!key)return '';
+  const generation=typeof stateGeneration==='number'?stateGeneration:null;
+  if(generation===null||audienceCache?.rows!==rows||audienceCache.generation!==generation){
+    const byKey=new Map();
+    for(const row of rows){
+      if(!row.date||!Object.hasOwn(audiences(),row.audience))continue;
+      const k=audienceMatchKey(row);
+      if(!k)continue;
+      if(!byKey.has(k))byKey.set(k,[]);
+      byKey.get(k).push(row);
+    }
+    audienceCache={rows,generation,byKey};
+  }
+  let date='',value='';
+  for(const past of audienceCache.byKey.get(key)||[]){
+    // 同日の別の買い物と、後日の指定を過去へ反映することは避ける。
+    if(past.date>=t.date||past.date<date)continue;
+    if(past.date>date){date=past.date;value=past.audience;}
+    else if(value!==past.audience)value='unknown';
+  }
+  return value;
+}
 function spendAudience(t){
   const cat=t.category, shop=String(t.merchant||'').normalize('NFKC');
   const pref=(state.categories||[]).find(c=>c.name===cat)?.audience;
-  for(const v of [t.audience,pref])if(Object.hasOwn(audiences(),v))return v;
+  if(Object.hasOwn(audiences(),t.audience))return t.audience;
+  const learned=previousAudience(t);
+  if(learned)return learned;
+  const detail=(shop+' '+(t.itemLabel||'')).normalize('NFKC').replace(/\s+/g,'');
+  if(/プレゼント|贈り物|誕生日祝い/.test(cat)||/プレゼント|贈り物|誕生日祝い|買ってあげた/.test(detail))return 'family';
+  if(/^(学費|教育費|塾代|授業料)$/.test(cat)||/塾代|塾費|学習塾|進学塾|学費|授業料|学納金|学校納付金|受講料|学園.*コース|公文(?:式|教室)|クモンシキキョウシツ/.test(detail))return 'shared';
+  if(/子供服|子ども服|こども服|キッズ服|ベビー服|(?:娘|息子|子ども|子供|妻|夫)(?:用の?|の|に)(?:洋服|服|衣類|靴)/.test(detail)||
+    (/衣類|ファッション/.test(cat)&&/(娘|息子|子ども|子供|妻|夫)(用|向け|の服|に買)/.test(detail)))return 'family';
+  if(Object.hasOwn(audiences(),pref))return pref;
   if(/^(住居|家賃|光熱費|水道光熱費|食費・日用品|食費|日用品|家族レジャー)$/.test(cat))return 'shared';
-  if(/^(家族プレゼント|子ども|子供|育児|教育費?|学費|習い事)$/.test(cat)||/塾代|学習塾|公文教室|クモンシキキョウシツ|キッザニア|アカチャンホンポ/.test(shop))return 'family';
+  if(/^(子ども|子供|育児|習い事)$/.test(cat)||/キッザニア|アカチャンホンポ/.test(shop))return 'family';
   if(/^(ジム|投資情報)$/.test(cat)&&!shop.includes('【家族】'))return 'self';
   return 'unknown';
 }
@@ -887,7 +942,7 @@ function spendMark(t){
   return '<span class="spend-mark '+cost+'" title="'+label+'" aria-label="'+label+'">'+(who==='unknown'?'—':audiences()[who])+'</span>';
 }
 function spendInfo(t){
-  return '<div class="spend-info">'+audiences()[spendAudience(t)]+(t.audience?'':'（自動）')+' ・ '+costs()[spendCost(t)]+(t.costType?'':'（自動）')+'</div>';
+  return '<div class="spend-info">'+audiences()[spendAudience(t)]+(t.audience?'':previousAudience(t)?'（前回の指定）':'（自動）')+' ・ '+costs()[spendCost(t)]+(t.costType?'':'（自動）')+'</div>';
 }
 function spendLegend(){
   return '<div class="spend-legend"><span class="spend-mark fixed">固定費</span><span class="spend-mark other">それ以外</span><span>— 未設定</span></div>';
@@ -917,8 +972,8 @@ function spendPanel(rows){
     Object.entries(audiences()).map(([key,label])=>row(key,label,groups[key])).join('')+
     '<div class="spend-total">'+row('','合計',sum)+'</div>'+
     (groups.unknown.count&&appTabPrefs.visible().includes('tx')?'<button class="assign-jump" type="button">未設定の'+groups.unknown.count+'件を振り分ける ›</button>':'')+
-    '<details class="spend-help"><summary>共通は自分＋家族 ・ 集計のしくみ</summary>'+
-    '回収後の実質額です。全支出には聖域・経常除外も含みます。家賃・光熱費・家計の食費と日用品は共通、子ども関連は家族、本人のジム・投資情報は自分と推定します。'+
+    '<details class="spend-help"><summary>振り分けの目安と集計のしくみ</summary>'+audienceGuide()+'<br>'+
+    '回収後の実質額です。全支出には聖域・経常除外も含みます。家賃・光熱費・家計の食費や日用品、塾代・学費は共通です。プレゼントや子どもに買った服は相手用、本人のジム・投資情報は自分用と推定します。'+
     '固定費は自動計上、登録名との照合、会費や保険などから推定します。判別できない支払いは「それ以外」に含めます。Fixedの登録月額は加算しません。'+
     '行をタップすると明細を確認できます。変更はLogの「編集」、カテゴリごとの指定は設定から行えます。</details>';
 }
@@ -1863,7 +1918,7 @@ function assignmentRow(t,i){
     <details><summary><span class="assign-name">${title}</span><strong class="num">${yen(expense(t))}</strong></summary>
       <div class="assign-note">${esc(t.date)} ・ ${title}${recovered(t)?' ・ 支払 '+yen(t.amount)+' − 回収 '+yen(recovered(t)):''}</div>
     </details>
-    <div class="assign-meta"><span class="num">${date}</span><span>${esc(t.category||'未分類')}</span><span class="spend-mark ${cost}">${costs()[cost]}</span>${recovered(t)?'<span>回収後</span>':''}</div>
+    <div class="assign-meta"><span class="num">${date}</span><span>${esc(t.category||'未分類')}</span><span class="spend-mark ${cost}">${costs()[cost]}</span>${recovered(t)?'<span>回収後</span>':''}${previousAudience(t)?'<span>前回の指定</span>':''}</div>
     <div class="assign-picks" role="group" aria-label="${date} ${title} ${yen(expense(t))} は誰のため？">${options}</div>
   </article>`;
 }
@@ -1872,7 +1927,7 @@ function renderAssignments(root){
   const periods=[...new Set(state.transactions.map(t=>cycleOf(t.date)))];
   if(assignMonth!=='*'&&!periods.includes(assignMonth))periods.push(assignMonth);
   const options=periods.sort().reverse().map(m=>`<option value="${esc(m)}" ${m===assignMonth?'selected':''}>${esc(m)}${state.settings.cycleMode?'請求':''}</option>`).join('');
-  root.innerHTML=`<div class="assign-top"><h2>振り分け</h2>
+  root.innerHTML=`<div class="assign-top"><h2>振り分け <small class="muted">タップで保存</small></h2>
     <select aria-label="振り分けの期間" id="assignMonth"><option value="*">全期間</option>${options}</select></div>
     <div class="assign-status" aria-live="polite"></div>
     <details class="assign-filters"><summary></summary><div class="assign-tools">
@@ -1881,6 +1936,8 @@ function renderAssignments(root){
       <select aria-label="並び順" id="assignOrder"><option value="amount">金額順</option><option value="date" ${assignOrder==='date'?'selected':''}>日付順</option></select>
     </div>
     <select id="assignCategory" aria-label="振り分けのカテゴリ"></select>
+    <p class="assign-note">${audienceGuide()} 塾代や学費は共通、贈り物や子どもに買った服は相手用です。</p>
+      <p class="assign-note">次回から同じ商品やサービスには前回の指定を使います。買物や衣類は店名だけでは判定しません。「すべて」で選び直せます。</p>
     </details>
     <div class="assign-list"></div>`;
   const list=root.querySelector('.assign-list'),status=root.querySelector('.assign-status'),categories=root.querySelector('#assignCategory');
@@ -1890,11 +1947,11 @@ function renderAssignments(root){
     const {visible,left,amount,count,totals}=result;
     const prev=latestAssignment();
     const last=prev&&(assignMonth==='*'||cycleOf(prev.row.date)===assignMonth)&&(!assignScope||!isExcluded(prev.row.category))?prev:null;
-    const prior=last?audiences()[last.after]+' に保存 ・ '+esc(transactionTitle(last.row)):'';
+    const prior=last?audiences()[last.after]+'に保存 ・ '+esc(transactionTitle(last.row)):'';
     status.innerHTML=`<div class="assign-total"><div>未設定 <b class="num">${left}</b> / ${count}件</div><strong class="num">${yen(amount)}</strong>
       <button type="button" id="revertPick" ${last?'':'disabled'}>↶ 戻す</button></div>
       <div class="assign-meter"><i style="width:${count?100*(count-left)/count:0}%"></i></div>
-      <div class="assign-feedback">${message||prior||'タップで保存 ・ 共通は自分＋家族'}</div>`;
+      <div class="assign-feedback">${message||prior||'相手用は自分以外 ・ 共通は自分も含む'}</div>`;
     if(assignCategory&&!totals.some(([name])=>name===assignCategory))totals.push([assignCategory,0]);
     categories.innerHTML='<option value="">全カテゴリ</option>'+totals.map(([name,n])=>`<option value="${esc(name)}" ${name===assignCategory?'selected':''}>${esc(name)} ・ ${yen(n)}</option>`).join('');
     root.querySelector('.assign-filters summary').textContent=[assignView==='all'?'すべて':'未設定',assignScope?'経常のみ':'全支出',assignCategory||'全カテゴリ',assignOrder==='date'?'日付順':'金額順'].join(' ・ ');
@@ -3055,7 +3112,7 @@ function renderSettings(){
   </div>
   <div class="card" data-pane="categories">
     <details class="audience-defaults"><summary>誰のための支出かをカテゴリ別に設定</summary>
-      <p>共通は自分と家族のための支出です。過去の明細にも適用し、明細での指定を優先します。</p>
+      <p>${audienceGuide()}<br>過去の明細にも適用します。明細での指定、前回の指定、学費や贈り物などの判定が優先されます。</p>
       ${state.categories.map((c,i)=>`<label>${esc(c.name)}<select data-assign-who="${i}">${spendOptions(audiences(),'自動判定',c.audience)}</select></label>`).join('')}
     </details>
     <h2>カテゴリ管理 <span class="hint">「聖域」にチェックしたカテゴリは年間枠にカウントされ、経常支出から除外されます</span></h2>
