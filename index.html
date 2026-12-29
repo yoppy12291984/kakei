@@ -475,7 +475,7 @@ td.drill:first-child{color:var(--ai)}
     </svg>
     <span class="brand-copy">
       <span class="brand-name">Ledgers <small>OS</small></span>
-      <span class="ver">Ver.3.12.3</span>
+      <span class="ver">Ver.3.12.4</span>
     </span>
   </div>
   <button id="themeBtn" title="テーマ切替" aria-label="テーマ切替"></button>
@@ -513,7 +513,7 @@ td.drill:first-child{color:var(--ai)}
   <section id="tab-settings" class="hidden"></section>
 </main>
 <div class="undo-notice" id="recordUndoNotice" hidden><span id="recordUndoMessage" role="status" aria-live="polite"></span><button type="button" class="btn" id="recordUndoButton">元に戻す</button></div>
-<footer>Ledgers OS · Household Finance<span class="app-release">Ver.3.12.3 · アプリ更新 <time datetime="2026-12-29T09:29:42.991Z">2026/12/29 18:29（日本時間）</time></span></footer>
+<footer>Ledgers OS · Household Finance<span class="app-release">Ver.3.12.4 · アプリ更新 <time datetime="2026-12-29T11:57:31.832Z">2026/12/29 20:57（日本時間）</time></span></footer>
 
 <script type="text/plain" id="suite-original-app">
 // 表示設定だけを端末に保存。業務データと同期設定は変更しない。
@@ -732,6 +732,7 @@ function recovered(t){
   return Number.isSafeInteger(value)&&value<=t.amount?value:0;
 }
 function expense(t){return t.amount-recovered(t);}
+function transactionTitle(t){ return t.itemLabel ? t.itemLabel+' ｜ '+t.merchant : t.merchant; }
 function currentCycle(){
   const now = new Date();
   const iso = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
@@ -1102,7 +1103,7 @@ function compareMonths(cyc,previous){
     const net=expense(t);
     if(index===0){
       row.now+=net;
-      if(!row.top||row.top.amount<net)row.top={merchant:t.merchant,amount:net};
+      if(!row.top||row.top.amount<net)row.top={merchant:transactionTitle(t),amount:net};
     }else row.prior+=net;
   }
   const rows=[...categories.values()].map(r=>({...r,diff:r.now-r.prior})).sort((a,b)=>b.now-a.now);
@@ -1195,9 +1196,9 @@ function categoryDetail({cat,month,annual,sort}){
   }
   const line=t=>`<details class="ledger-line">
     <summary><time class="num" datetime="${esc(t.date)}">${esc(t.date.slice(5).replace('-','/'))}</time>
-      <span class="line-label" title="${esc(t.merchant)}">${esc(t.merchant)}</span>
+      <span class="line-label" title="${esc(transactionTitle(t))}">${esc(transactionTitle(t))}</span>
       <strong class="num">${yen(expense(t))}</strong></summary>
-    <div class="line-controls">${esc(t.date)} ・ ${esc(t.merchant)}
+    <div class="line-controls">${esc(t.date)} ・ ${esc(transactionTitle(t))}
       ${recovered(t)?`<small class="return-note">支払額 ${yen(t.amount)} ・ 回収 ${yen(recovered(t))}</small>`:''}
     </div></details>`;
   const byAmount=annual&&sort==='amount';
@@ -1614,7 +1615,7 @@ function logRecordValues(values){
 function getLogView(transactions, month, filters){
   const scoped=transactions.filter(t=>month==='*' || cycleOf(t.date)===month);
   const query=logSearchKey(filters.query).trim();
-  const rows=scoped.filter(t=>(!query || logSearchKey(t.merchant).includes(query))
+  const rows=scoped.filter(t=>(!query || logSearchKey(transactionTitle(t)).includes(query))
     && (!filters.category || t.category===filters.category)
     && (!filters.source || logSource(t)===filters.source))
     .sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
@@ -1668,7 +1669,7 @@ function renderTxRow(t){
   const sourceLabel=source==='manual'?'手動':source==='recurring'?'自動':'取込';
   const categories=catNamesSel();
   if(t.category && !categories.includes(t.category)) categories.push(t.category);
-  const merchant=esc(t.merchant);
+  const merchant=esc(transactionTitle(t));
   const date=txMonth==='*'?t.date:t.date.slice(5);
   return `<tr data-id="${esc(t.id)}"><td><details class="ledger-line">
     <summary><time class="num tx-date" datetime="${esc(t.date)}">${esc(date.replaceAll('-','/'))}</time>
@@ -1721,6 +1722,7 @@ function renderTxResults(){
       openRecordEditor({title:'明細を編集',fields:[
         {name:'date',label:'日付',type:'date',value:t.date,required:true},
         {name:'merchant',label:'店名・内容',type:'text',value:t.merchant,required:true},
+        {name:'itemLabel',label:'商品名（任意）',type:'text',value:t.itemLabel||''},
         {name:'amount',label:'金額（円）',type:'number',value:t.amount,required:true,step:1},
         {name:'category',label:'カテゴリ',type:'select',value:t.category,options:categories.map(value=>({value,label:value})),required:true}
       ],onSave:values=>{
@@ -1728,7 +1730,12 @@ function renderTxResults(){
         const current=state.transactions.find(x=>x.id===t.id);
         if(!current){ alert('この明細は削除されています。'); return false; }
         if(recovered(current)&&amount<recovered(current))throw Error('先に回収額を支払額以下に変更してください。');
-        if(!commitLogMutation(()=>Object.assign(current,{date,merchant,amount,category:values.category}))) return false;
+        const label=(values.itemLabel||'').trim();
+        if(label.length>300)throw Error('商品名は300文字以内で入力してください。');
+        if(!commitLogMutation(()=>{
+          Object.assign(current,{date,merchant,amount,category:values.category});
+          if(label)current.itemLabel=label;else delete current.itemLabel;
+        }))return false;
         if(txMonth!=='*') txMonth=cycleOf(date);
         renderTx(); return true;
       }});
@@ -1781,7 +1788,7 @@ function renderTx(){
   '</details>'+
   '<details data-pane="import" class="card tx-disclosure" id="txImportDetails" '+(txDetailsOpen.import||importPreview?'open':'')+'>'+
     '<summary>CSV・Codexから明細を取り込む</summary>'+
-    '<p class="muted mb">Amexの明細PDFをLedgersのCodexチャットに添付すると、取り込みとクラウド保存まで進めます。CSVやCodexが用意した明細は、ここで内容を確認してから追加できます。</p>'+
+    '<p class="muted mb">Amexの明細PDFをLedgersのCodexチャットに添付すると、取り込みとクラウド保存まで進めます。照合済みの商品名も、ここで内容を確認して既存の明細に追加できます。</p>'+
     '<div class="row mb"><input type="file" id="csvFile" accept=".csv,.txt,.json" aria-label="明細ファイルを選択"></div>'+
     '<label for="csvPaste" class="muted">CSV・Codexが用意した明細</label>'+
     '<textarea id="csvPaste" placeholder="例:&#10;2026/06/16,お店,1200&#10;Codexが用意した明細も貼り付けられます。"></textarea>'+
@@ -1967,6 +1974,7 @@ async function parseImportText(text){
   if(/^[\[{]/.test(source)){
     let data;
     try{ data = JSON.parse(source); }catch(e){ throw Error('JSONを読み取れません。Codexに明細データの作り直しを依頼してください。'); }
+    if(data?.format==='ledgers-items-v1')return {kind:'items',items:data.transactions};
     if(data && !Array.isArray(data) && data.format==='ledgers-analysis-v1') return parseAnalysisPacket(data);
     if(!data || Array.isArray(data) || data.format!=='ledgers-import-v1') throw Error('Codex用データの形式はledgers-import-v1またはledgers-analysis-v1です。');
     if(typeof data.sourceDigest!=='string' || !/^[a-f0-9]{64}$/.test(data.sourceDigest)) throw Error('PDFの照合情報（SHA-256）が正しくありません。');
@@ -2040,6 +2048,54 @@ function classifyImportRows(parsed, transactions){
     return {...row,index,status};
   });
 }
+// 商品名は照合・再取込に使う原本の店名から分離する。
+function planItems(items){
+  if(!Array.isArray(items)||!items.length||items.length>10000)throw Error('商品明細は1〜10,000件で指定してください。');
+  const seen=new Set(),byId=new Map();
+  for(const t of state.transactions)byId.set(t.id,byId.has(t.id)?null:t);
+  const cats=catNames();
+  return items.map((r,i)=>{
+    const t=byId.get(r?.id);
+    if(!t||typeof r.id!=='string'||!r.id||seen.has(r.id)||t.date!==r.date||
+      t.merchant!==r.merchant||t.amount!==r.amount||!Number.isSafeInteger(r.amount)||r.amount<=0||
+      typeof r.itemLabel!=='string'||!r.itemLabel.trim()||r.itemLabel.length>300||/[\x00-\x1f]/.test(r.itemLabel))
+      throw Error((i+1)+'行目の照合に失敗しました。明細は変更していません。');
+    seen.add(r.id);
+    const label=r.itemLabel.trim(), category=r.category??r.oldCategory;
+    const done=t.itemLabel===label&&t.category===category;
+    if(!done&&(t.itemLabel||t.category!==r.oldCategory||
+      (category!==t.category&&(!['未分類','買物'].includes(t.category)||!cats.includes(category)))))
+      throw Error((i+1)+'行目の商品名または分類を再確認してください。変更はありません。');
+    return {t,label,category,done};
+  });
+}
+function renderItems(host,parsed,rows){
+  const pending=rows.filter(r=>!r.done);
+  host.innerHTML='<p>商品名を補足 '+pending.length+'件 ・ 分類変更 '+pending.filter(r=>r.category!==r.t.category).length+
+    '件 ・ 反映済み '+(rows.length-pending.length)+'件</p><p class="muted">明細の追加、金額・店名の変更はありません。</p>'+
+    '<div style="max-height:45vh;overflow:auto;overflow-wrap:anywhere">'+pending.map(({t,label,category})=>
+      '<p><strong>'+esc(label)+'</strong><br>'+esc(t.date)+' ・ '+yen(t.amount)+' ・ '+esc(t.merchant)+
+      '<br>'+esc(t.category)+(category===t.category?'':' → '+esc(category))+'</p>').join('')+'</div>'+
+    '<button class="btn primary" id="importConfirm" '+(pending.length?'':'disabled')+'>商品名を反映する</button> <button class="btn" id="importCancel">閉じる</button>';
+  const msg=document.getElementById('importMsg');
+  document.getElementById('importCancel').onclick=()=>{
+    ++importRequest; importPreview=null; renderImportPreview(); msg.textContent='明細は変更していません。';
+  };
+  document.getElementById('importConfirm').onclick=()=>{
+    if(importPreview?.parsed!==parsed||!pending.length)return;
+    try{
+      const fresh=planItems(parsed.items);
+      if(fresh.some((r,i)=>r.done!==rows[i].done))throw Error('明細が更新されました。再度確認してください。');
+      if(!commitLogMutation(()=>{for(const r of fresh)if(!r.done){
+        r.t.itemLabel=r.label;r.t.category=r.category;
+      }}))throw Error('端末に保存できませんでした。');
+      importPreview=null; ++importRequest;
+      document.getElementById('csvPaste').value='';
+      renderTx();
+      document.getElementById('importMsg').textContent=pending.length+'件に商品名を反映しました。明細の追加はありません。';
+    }catch(e){msg.textContent=e.message;}
+  };
+}
 async function importCsvText(text){
   const request=++importRequest;
   importPreview=null; renderImportPreview();
@@ -2047,6 +2103,11 @@ async function importCsvText(text){
   try{
     const parsed=await parseImportText(text);
     if(request!==importRequest) return;
+    if(parsed.kind==='items'){
+      importPreview={parsed,rows:planItems(parsed.items)};
+      document.getElementById('importMsg').textContent='既存の明細と商品名を確認してください。';
+      renderImportPreview();return;
+    }
     const rows=classifyImportRows(parsed,state.transactions);
     importPreview={parsed,rows,selected:new Set(parsed.fatal||parsed.analysisOnly?[]:rows.filter(r=>r.status==='new').map(r=>r.index))};
     document.getElementById('importMsg').textContent=parsed.fatal?'入力内容にエラーがあります。修正するまで取り込めません。':parsed.analysisOnly?'まだ保存していません。既存の明細を確認し、統合アドバイスだけを保存します。':'まだ保存していません。追加する明細を確認してください。';
@@ -2057,6 +2118,7 @@ function renderImportPreview(){
   const host=document.getElementById('importPreview'); if(!host) return;
   if(!importPreview){ host.innerHTML=''; return; }
   const {parsed,rows,selected}=importPreview;
+  if(parsed.kind==='items')return renderItems(host,parsed,rows);
   const imported=rows.filter(r=>r.status==='imported').length;
   const overlaps=rows.filter(r=>r.status==='overlap').length;
   const changed=rows.filter(r=>r.status==='changed').length;
