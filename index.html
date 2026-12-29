@@ -202,6 +202,58 @@ footer{text-align:center; font-size:10.5px; color:var(--faint); padding:24px; le
 .ledger-line time{font-size:12px;color:var(--sub)}
 .ledger-line strong{font-weight:500}
 .ledger-line .line-label{overflow:hidden;text-overflow:ellipsis}
+:root{--fixed-cost:#08746b;--other-cost:#975118}
+[data-theme="dark"]{--fixed-cost:#72d3bf;--other-cost:#edb77f}
+.spend-mark.fixed,#spendPanel .fixed{color:var(--fixed-cost)}
+.spend-mark.other,#spendPanel .other{color:var(--other-cost)}
+.spend-mark{white-space:nowrap;font-size:12px}
+.spend-mark:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:2px;margin-right:5px;vertical-align:1px}
+.spend-mark.other:before{border-radius:50%}
+.spend-info,.spend-legend{color:var(--sub);font-size:12px;margin:6px 0}
+.spend-legend{display:flex;gap:14px;align-items:center}
+.ledger-line>summary.spend-line{grid-template-columns:auto auto minmax(0,1fr) auto 9px;gap:6px}
+.spend-line .spend-mark{font-size:11px;min-width:31px;text-align:left}
+.spend-line .spend-mark:before{margin-right:3px}
+.spend-line .line-label{min-width:0}
+.spend-line .spend-mark{margin-right:2px}
+.spend-line .tx-amount small{font-size:0}.spend-line .tx-amount small:before{content:'済 ';font-size:10px}
+.spend-track{display:flex;overflow:hidden;border-radius:6px;background:var(--line);height:6px}
+.spend-track i:first-child{background:var(--fixed-cost)}
+.spend-track i:last-child{background:var(--other-cost)}
+.spend-link,.spend-head button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;min-height:44px;padding:0;border-radius:6px}
+.spend-link:disabled{opacity:1;cursor:default}
+.spend-link:enabled:hover,.spend-link:enabled:active{background:var(--ai-bg)}
+.cost-overview{margin-top:15px}
+.cost-overview>div,.spend-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.cost-overview b{font-size:14px;font-weight:500;margin-left:6px}
+.budget-card .cost-overview+.spend-trend{margin-top:3px}
+.spend-head h2{margin:0;font-size:14px}
+.spend-head div{display:flex;gap:2px;font-size:12px;color:var(--sub)}
+.spend-head button{padding:0 8px;position:relative}
+.spend-head [aria-pressed=true]{color:var(--ai);font-weight:600}
+.spend-head [aria-pressed=true]:after{content:"";position:absolute;inset:6px 0;background:currentColor;opacity:.11;border-radius:18px}
+.spend-cols,#spendPanel .spend-link{display:grid;width:100%;grid-template-columns:44px 1.1fr 1fr 1fr;align-items:center;text-align:right;column-gap:4px;white-space:nowrap}
+.spend-cols{font-size:11px;color:var(--sub);margin:10px 0 3px}
+.spend-cols>:first-child,#spendPanel button>:first-child{text-align:left}
+#spendPanel .spend-link{font-size:13px;padding:8px 0;row-gap:5px}
+#spendPanel .spend-track{height:3px;grid-column:1/-1;background:transparent}
+.spend-total{border-top:1px solid var(--line);font-weight:600}
+.spend-total .spend-track{display:none}
+.spend-help,.audience-defaults{font-size:12px;color:var(--sub);line-height:1.8}
+.spend-help summary,.audience-defaults summary{min-height:44px;align-content:center;cursor:pointer}
+.audience-defaults label{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);min-height:48px;color:var(--ink)}
+.audience-defaults select{min-height:44px}
+.tx-tools .btn{align-self:end;min-height:44px}
+@media(max-width:400px){
+  .cost-overview b{font-size:12px;margin-left:4px}
+  .spend-mark{font-size:11px}
+  #spendPanel .spend-link{font-size:clamp(11px,3.18vw,12px);column-gap:2px}
+  .spend-cols{font-size:10px;column-gap:2px}
+  .ledger-line>summary.spend-line{gap:4px}
+  .spend-line .tx-date,.spend-line .tx-amount{font-size:11.5px}
+}
+@media(max-width:350px){.spend-head button{padding:0 5px}.spend-head h2{font-size:13px}.cost-overview .spend-mark{font-size:10.5px}}
+
 .line-controls{padding:10px;background:var(--bg);border-radius:9px;margin-bottom:8px;overflow-wrap:anywhere}
 .line-controls .row{gap:6px;margin-top:8px}
 .line-controls button,.line-controls select{min-height:44px;max-width:100%}
@@ -475,7 +527,7 @@ td.drill:first-child{color:var(--ai)}
     </svg>
     <span class="brand-copy">
       <span class="brand-name">Ledgers <small>OS</small></span>
-      <span class="ver">Ver.3.12.4</span>
+      <span class="ver">Ver.3.13.0</span>
     </span>
   </div>
   <button id="themeBtn" title="テーマ切替" aria-label="テーマ切替"></button>
@@ -513,7 +565,7 @@ td.drill:first-child{color:var(--ai)}
   <section id="tab-settings" class="hidden"></section>
 </main>
 <div class="undo-notice" id="recordUndoNotice" hidden><span id="recordUndoMessage" role="status" aria-live="polite"></span><button type="button" class="btn" id="recordUndoButton">元に戻す</button></div>
-<footer>Ledgers OS · Household Finance<span class="app-release">Ver.3.12.4 · アプリ更新 <time datetime="2026-12-29T11:57:31.832Z">2026/12/29 20:57（日本時間）</time></span></footer>
+<footer>Ledgers OS · Household Finance<span class="app-release">Ver.3.13.0 · アプリ更新 <time datetime="2026-12-29T13:49:57.482Z">2026/12/29 22:49（日本時間）</time></span></footer>
 
 <script type="text/plain" id="suite-original-app">
 // 表示設定だけを端末に保存。業務データと同期設定は変更しない。
@@ -733,6 +785,117 @@ function recovered(t){
 }
 function expense(t){return t.amount-recovered(t);}
 function transactionTitle(t){ return t.itemLabel ? t.itemLabel+' ｜ '+t.merchant : t.merchant; }
+// 実質額を二つの独立した軸で集計。推定は保存せず、指定した値だけを同期する。
+function audiences(){return {self:'自分',family:'家族',shared:'共通',unknown:'未設定'};}
+function costs(){return {fixed:'固定費',other:'それ以外'};}
+function spendOptions(labels,first,value){
+  return '<option value="">'+first+'</option>'+Object.entries(labels).map(([v,label])=>
+    '<option value="'+v+'"'+(v===value?' selected':'')+'>'+label+'</option>').join('');
+}
+function setSpendTags(target,values){
+  for(const [key,choices] of [['audience',audiences()],['costType',costs()]]){
+    if(!Object.hasOwn(values,key))continue;
+    if(Object.hasOwn(choices,values[key]))target[key]=values[key];
+    else delete target[key];
+  }
+}
+function spendAudience(t){
+  const cat=t.category, shop=String(t.merchant||'').normalize('NFKC');
+  const pref=(state.categories||[]).find(c=>c.name===cat)?.audience;
+  for(const v of [t.audience,pref])if(Object.hasOwn(audiences(),v))return v;
+  if(/^(住居|家賃|光熱費|水道光熱費|食費・日用品|食費|日用品|家族レジャー)$/.test(cat))return 'shared';
+  if(/^(家族プレゼント|子ども|子供|育児|教育費?|学費|習い事)$/.test(cat)||/塾代|学習塾|公文教室|クモンシキキョウシツ|キッザニア|アカチャンホンポ/.test(shop))return 'family';
+  if(/^(ジム|投資情報)$/.test(cat)&&!shop.includes('【家族】'))return 'self';
+  return 'unknown';
+}
+function spendKey(s){return String(s||'').normalize('NFKC').toLowerCase().replace(/\s/g,'').replace(/【(本人|家族)】$/,'');}
+function spendCost(t){
+  if(Object.hasOwn(costs(),t.costType))return t.costType;
+  if(t.src==='recurring'||t.recurringFixedId)return 'fixed';
+  const m=spendKey(t.merchant), item=spendKey(t.itemLabel);
+  // 総合ストアの通常購入・単品の電子書籍は、請求元や旧カテゴリだけで定額扱いしない。
+  if(/amazon|アマゾン|itunesstore|apple\.com\/bill/.test(m)){
+    return /プライム会費|prime会費|kindleunlimited|audible会費/.test(m)||
+      /^(primevideo広告フリー|fodプレミアム|kindleunlimited|amazonprime|amazonmusicunlimited|icloud\+?|applecare\+?|applemusic)(?:$|[（(])/.test(item)?'fixed':'other';
+  }
+  if((state.fixed||[]).some(f=>{
+    const key=spendKey(f.label);
+    return key&&(key===m||(f.method==='amex'&&key.length>=4&&m.includes(key)));
+  }))return 'fixed';
+  if(/^(保険|サブスク|定期購読)$/.test(t.category)||
+     /^(家賃|住宅ローン)|年会費|月会費|会費(?:\(|$)|月謝|塾代|クモンシキキョウシツ|公文教室|保険料|chocozap|chatgptplus|claudesub/.test(m)||
+     (t.category==='通信'&&/通信料|利用料|基本料|月額/.test(m))||
+     (t.category==='投資情報'&&/premium|定期購読|メルマガ/.test(m)))return 'fixed';
+  return 'other';
+}
+function spendSplit(rows,baseOnly){
+  const make=()=>({fixed:0,other:0,total:0,count:0});
+  const groups=Object.fromEntries(Object.keys(audiences()).map(key=>[key,make()]));
+  const sum=make();
+  for(const t of rows){
+    if(baseOnly&&isExcluded(t.category))continue;
+    const cost=spendCost(t),net=expense(t);
+    for(const bucket of [sum,groups[spendAudience(t)]]){
+      bucket[cost]+=net;bucket.total+=net;bucket.count++;
+    }
+  }
+  return {groups,sum};
+}
+function spendMark(t){
+  const who=spendAudience(t),cost=spendCost(t);
+  const label=audiences()[who]+' ・ '+costs()[cost];
+  return '<span class="spend-mark '+cost+'" title="'+label+'" aria-label="'+label+'">'+(who==='unknown'?'—':audiences()[who])+'</span>';
+}
+function spendInfo(t){
+  return '<div class="spend-info">'+audiences()[spendAudience(t)]+(t.audience?'':'（自動）')+' ・ '+costs()[spendCost(t)]+(t.costType?'':'（自動）')+'</div>';
+}
+function spendLegend(){
+  return '<div class="spend-legend"><span class="spend-mark fixed">固定費</span><span class="spend-mark other">それ以外</span><span>— 未設定</span></div>';
+}
+function spendBar(row,scale){
+  const width=v=>scale>0&&row.fixed>=0&&row.other>=0?Math.min(100,100*v/scale):0;
+  return '<span class="spend-track" aria-hidden="true"><i style="width:'+width(row.fixed)+'%"></i><i style="width:'+width(row.other)+'%"></i></span>';
+}
+function spendLink(label,body,audience,cost,scope,count){
+  const attrs=' aria-label="'+label+'の明細" data-who="'+audience+'" data-cost="'+cost+'" data-base="'+scope+'"';
+  return '<button type="button" class="spend-link"'+attrs+(!count||!appTabPrefs.visible().includes('tx')?' disabled':'')+'>'+body+'</button>';
+}
+function costOverview(sum){
+  return '<div class="cost-overview">'+spendBar(sum,sum.total)+'<div>'+Object.entries(costs()).map(([key,label])=>
+    spendLink('経常支出の'+label,'<span class="spend-mark '+key+'">'+label+'</span><b class="num">'+yen(sum[key])+'</b>','',key,'base',sum.count)).join('')+'</div></div>';
+}
+let spendScope='';
+function spendPanel(rows){
+  const {groups,sum}=spendSplit(rows,spendScope==='base');
+  const scale=Math.max(...Object.values(groups).map(r=>r.total));
+  const row=(key,label,r)=>spendLink(label,'<span>'+label+'</span><span class="num">'+yen(r.total)+'</span>'+
+    '<span class="num fixed">'+yen(r.fixed)+'</span><span class="num other">'+yen(r.other)+'</span>'+spendBar(r,scale),
+    key,'',spendScope,r.count);
+  return '<div class="spend-head"><h2>誰のための支出？</h2><div>'+
+    [['','全支出'],['base','経常のみ']].map(([v,l])=>'<button type="button" data-spend-scope="'+v+'" aria-pressed="'+(spendScope===v)+'">'+l+'</button>').join('')+'</div></div>'+
+    '<div class="spend-cols"><span>対象</span><span>合計</span><span class="spend-mark fixed">固定費</span><span class="spend-mark other">それ以外</span></div>'+
+    Object.entries(audiences()).map(([key,label])=>row(key,label,groups[key])).join('')+
+    '<div class="spend-total">'+row('','合計',sum)+'</div>'+
+    '<details class="spend-help"><summary>共通は自分＋家族 ・ 集計のしくみ</summary>'+
+    '回収後の実質額です。全支出には聖域・経常除外も含みます。家賃・光熱費・家計の食費と日用品は共通、子ども関連は家族、本人のジム・投資情報は自分と推定します。'+
+    '固定費は自動計上、登録名との照合、会費や保険などから推定します。判別できない支払いは「それ以外」に含めます。Fixedの登録月額は加算しません。'+
+    '行をタップすると明細を確認できます。変更はLogの「編集」、カテゴリごとの指定は設定から行えます。</details>';
+}
+function mountSpendPanel(el,cycle,rows){
+  const pane=el.querySelector('#spendPanel');
+  const paint=()=>{
+    pane.innerHTML=spendPanel(rows);
+    pane.querySelectorAll('[data-spend-scope]').forEach(b=>b.onclick=()=>{
+      spendScope=b.dataset.spendScope;paint();pane.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+    });
+    el.querySelectorAll('.spend-link').forEach(b=>b.onclick=()=>{
+      txMonth=cycle;
+      txFilters={query:'',category:'',source:'',audience:b.dataset.who,costType:b.dataset.cost,scope:b.dataset.base};
+      switchTab('tx','list');
+    });
+  };
+  paint();
+}
 function currentCycle(){
   const now = new Date();
   const iso = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
@@ -1195,10 +1358,10 @@ function categoryDetail({cat,month,annual,sort}){
     count++;total+=net;
   }
   const line=t=>`<details class="ledger-line">
-    <summary><time class="num" datetime="${esc(t.date)}">${esc(t.date.slice(5).replace('-','/'))}</time>
-      <span class="line-label" title="${esc(transactionTitle(t))}">${esc(transactionTitle(t))}</span>
+    <summary class="spend-line"><time class="num" datetime="${esc(t.date)}">${esc(t.date.slice(5).replace('-','/'))}</time>
+      ${spendMark(t)}<span class="line-label" title="${esc(transactionTitle(t))}">${esc(transactionTitle(t))}</span>
       <strong class="num">${yen(expense(t))}</strong></summary>
-    <div class="line-controls">${esc(t.date)} ・ ${esc(transactionTitle(t))}
+    <div class="line-controls">${spendInfo(t)}${esc(t.date)} ・ ${esc(transactionTitle(t))}
       ${recovered(t)?`<small class="return-note">支払額 ${yen(t.amount)} ・ 回収 ${yen(recovered(t))}</small>`:''}
     </div></details>`;
   const byAmount=annual&&sort==='amount';
@@ -1223,7 +1386,7 @@ function categoryDetail({cat,month,annual,sort}){
       <button type="button" data-sort="date" aria-pressed="${!byAmount}">日付順</button>
       <button type="button" data-sort="amount" aria-pressed="${byAmount}">金額が高い順</button>
     </div>`:''}
-    ${rows||'<p class="muted">この期間の明細はありません。</p>'}
+    ${spendLegend()}${rows||'<p class="muted">この期間の明細はありません。</p>'}
   </div>`;
 }
 function renderDash(keepMatrixPosition=false){
@@ -1231,6 +1394,7 @@ function renderDash(keepMatrixPosition=false){
   const matrixLeft=keepMatrixPosition ? el.querySelector('.matrix-scroll')?.scrollLeft : undefined;
 
   const cyc = dashCycle || defaultDashCycle();
+  const spendRows=state.transactions.filter(t=>cycleOf(t.date)===cyc);
   const isCurrent = cyc === currentCycle();
   const dlCycle = state.settings.cycleMode ? daysLeftInCycle(cyc) : null;
   if(!state.plans) state.plans = [];
@@ -1439,6 +1603,7 @@ function renderDash(keepMatrixPosition=false){
         </div>
         ${budgetRing(st.base,budget)}
       </div>
+      ${costOverview(spendSplit(spendRows,true).sum)}
       <div class="spend-trend">
         <div class="trend-key"><span>経常支出の推移</span><strong class="num">${previous.count&&st.count?(cyc>=currentCycle()?'途中経過 ・ ':'')+'前月比 '+signedYen(st.base-previous.base):'直近6か月'}</strong></div>
         <div class="spend-bars">${bars}</div>
@@ -1452,6 +1617,7 @@ function renderDash(keepMatrixPosition=false){
       ${st.returned?`<div class="barnote"><span>明細合計 ${yen(st.total+st.returned)}</span><span class="oktext">回収 −${yen(st.returned)}</span></div>`:''}
       ${st.count===0?'<p class="muted mt">「Log」タブで明細を登録できます。</p>':''}
     </div>
+    <div id="spendPanel" class="card"></div>
     ${monthlyReview(cyc,monthLabel(prevCyc),comparison,st,budget)}
     ${monthlyBalanceCard}
   </div>
@@ -1522,6 +1688,7 @@ function renderDash(keepMatrixPosition=false){
     if(cyc===btn.dataset.month)return;
     dashCycle=btn.dataset.month; dashDetail=null; trendYear=null; renderDash();
   });
+  mountSpendPanel(el,cyc,spendRows);
   el.querySelector('#dashPrev').onclick = ()=>{ dashCycle = shiftCycle(cyc, -1); dashDetail = null; trendYear = null; renderDash(); };
   const nx = el.querySelector('#dashNext');
   if(nx) nx.onclick = ()=>{ dashCycle = shiftCycle(cyc, 1); dashDetail = null; trendYear = null; renderDash(); };
@@ -1617,7 +1784,10 @@ function getLogView(transactions, month, filters){
   const query=logSearchKey(filters.query).trim();
   const rows=scoped.filter(t=>(!query || logSearchKey(transactionTitle(t)).includes(query))
     && (!filters.category || t.category===filters.category)
-    && (!filters.source || logSource(t)===filters.source))
+    && (!filters.source || logSource(t)===filters.source)
+    && (!filters.audience || spendAudience(t)===filters.audience)
+    && (!filters.costType || spendCost(t)===filters.costType)
+    && (!filters.scope || !isExcluded(t.category)))
     .sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0);
   return {rows,totalCount:scoped.length,totalAmount:scoped.reduce((sum,t)=>sum+expense(t),0),filteredAmount:rows.reduce((sum,t)=>sum+expense(t),0)};
 }
@@ -1672,11 +1842,11 @@ function renderTxRow(t){
   const merchant=esc(transactionTitle(t));
   const date=txMonth==='*'?t.date:t.date.slice(5);
   return `<tr data-id="${esc(t.id)}"><td><details class="ledger-line">
-    <summary><time class="num tx-date" datetime="${esc(t.date)}">${esc(date.replaceAll('-','/'))}</time>
-      <span class="line-label tx-merchant" title="${merchant}">${merchant}</span>
-      <strong class="num tx-amount">${recovered(t)?'<small class="oktext">精算済 </small>':''}${yen(expense(t))}</strong></summary>
+    <summary class="spend-line"><time class="num tx-date" datetime="${esc(t.date)}">${esc(date.replaceAll('-','/'))}</time>
+      ${spendMark(t)}<span class="line-label tx-merchant" title="${merchant}">${merchant}</span>
+      <strong class="num tx-amount">${recovered(t)?'<small class="oktext" aria-label="精算済">精算済 </small>':''}${yen(expense(t))}</strong></summary>
     <div class="line-controls">
-      <span class="pill tx-source ${source==='csv'?'ai':'ok'}">${sourceLabel}</span>${esc(t.date)} ・ ${merchant}
+      ${spendInfo(t)}<span class="pill tx-source ${source==='csv'?'ai':'ok'}">${sourceLabel}</span>${esc(t.date)} ・ ${merchant}
       ${isSacred(t.category)?'<span class="pill seiiki">聖域</span>':expense(t)>=20000?'<span class="pill warn">特別</span>':''}
       ${recovered(t)?`<div class="return-note">支払額 ${yen(t.amount)} ・ 回収 ${yen(t.reimbursement.unit)} × ${t.reimbursement.people}人<br>自己負担 ${yen(expense(t))}</div>`:''}
       <div class="tx-category"><select class="txcat" aria-label="${merchant}のカテゴリ">${categories.map(c=>'<option value="'+esc(c)+'" '+(c===t.category?'selected':'')+'>'+esc(c)+'</option>').join('')}</select></div>
@@ -1724,7 +1894,10 @@ function renderTxResults(){
         {name:'merchant',label:'店名・内容',type:'text',value:t.merchant,required:true},
         {name:'itemLabel',label:'商品名（任意）',type:'text',value:t.itemLabel||''},
         {name:'amount',label:'金額（円）',type:'number',value:t.amount,required:true,step:1},
-        {name:'category',label:'カテゴリ',type:'select',value:t.category,options:categories.map(value=>({value,label:value})),required:true}
+        {name:'category',label:'カテゴリ',type:'select',value:t.category,options:categories.map(value=>({value,label:value})),required:true},
+        ...[['audience','誰のため',audiences()],['costType','費用の種類',costs()]].map(([name,label,choices])=>({
+          name,label,type:'select',value:t[name]||'',options:[{value:'',label:'自動判定'},...Object.entries(choices).map(([value,label])=>({value,label}))]
+        }))
       ],onSave:values=>{
         const {date,merchant,amount}=logRecordValues(values);
         const current=state.transactions.find(x=>x.id===t.id);
@@ -1734,6 +1907,7 @@ function renderTxResults(){
         if(label.length>300)throw Error('商品名は300文字以内で入力してください。');
         if(!commitLogMutation(()=>{
           Object.assign(current,{date,merchant,amount,category:values.category});
+          setSpendTags(current,values);
           if(label)current.itemLabel=label;else delete current.itemLabel;
         }))return false;
         if(txMonth!=='*') txMonth=cycleOf(date);
@@ -1749,7 +1923,7 @@ function renderTxResults(){
 }
 function renderTx(){
   const el=document.getElementById('tab-tx');
-  const draftIds=['csvPaste','manDate','manMerchant','manAmount','plDate','plText','plAmount','plCat'];
+  const draftIds=['csvPaste','manDate','manMerchant','manAmount','manWho','manCost','plDate','plText','plAmount','plCat'];
   draftIds.forEach(id=>{ const input=el.querySelector('#'+id); if(input) txFormDraft[id]=input.value; });
   for(const [name,id] of [['import','txImportDetails'],['plans','txPlansDetails'],['manual','txManualDetails']]){
     const details=el.querySelector('#'+id); if(details) txDetailsOpen[name]=details.open;
@@ -1765,6 +1939,9 @@ function renderTx(){
   const planCount=(state.plans||[]).length;
   const monthOptions='<option value="*" '+(txMonth==='*'?'selected':'')+'>全期間</option>'+cycles.map(c=>'<option value="'+c+'" '+(c===txMonth?'selected':'')+'>'+c+(state.settings.cycleMode?'請求':'')+'</option>').join('');
   const categoryOptions='<option value="">すべてのカテゴリ</option>'+categories.map(c=>'<option value="'+esc(c)+'" '+(c===txFilters.category?'selected':'')+'>'+esc(c)+'</option>').join('');
+  const whoOptions=spendOptions(audiences(),'すべて',txFilters.audience);
+  const costOptions=spendOptions(costs(),'すべて',txFilters.costType);
+  const baseOptions=spendOptions({base:'経常のみ'},'全支出',txFilters.scope);
   const sourceOptions='<option value="">すべて</option>'+[['csv','CSV・PDF取込'],['manual','手動'],['recurring','固定費から自動']].map(([value,label])=>'<option value="'+value+'" '+(value===txFilters.source?'selected':'')+'>'+label+'</option>').join('');
   const planOptions=catNamesSel().map(c=>'<option '+(c==='未分類'?'selected':'')+'>'+esc(c)+'</option>').join('');
   const planRows=[...(state.plans||[])].sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0).map(p=>{
@@ -1779,11 +1956,15 @@ function renderTx(){
       '<label class="tx-search-label" for="txSearch">店名・内容を検索<input type="search" id="txSearch" value="'+esc(txFilters.query)+'" placeholder="店名・内容" autocomplete="off"></label>'+
       '<label for="txCategoryFilter">カテゴリ<select id="txCategoryFilter">'+categoryOptions+'</select></label>'+
       '<label for="txSourceFilter">登録方法<select id="txSourceFilter">'+sourceOptions+'</select></label>'+
+      '<label>誰のため<select id="whoFilter">'+whoOptions+'</select></label>'+
+      '<label>費用の種類<select id="costFilter">'+costOptions+'</select></label>'+
+      '<label>集計対象<select id="scopeFilter">'+baseOptions+'</select></label>'+
+      '<button class="btn small" id="clearFilters">条件をクリア</button>'+
     '</div></details>'+
-    '<div class="tx-summary" aria-live="polite"><strong class="num" id="txResultSummary"></strong><span class="muted" id="txScopeSummary"></span></div><div id="txResults"></div>'+
+    '<div class="tx-summary" aria-live="polite"><strong class="num" id="txResultSummary"></strong><span class="muted" id="txScopeSummary"></span></div>'+spendLegend()+'<div id="txResults"></div>'+
     bulkHtml+'</div>'+
     '<details data-pane="manual" id="txManualDetails" class="card tx-disclosure tx-manual" '+(txDetailsOpen.manual?'open':'')+'><summary>手動で追加</summary>'+
-      '<div class="row"><label>日付<input type="date" id="manDate"></label><label>店名・内容<input type="text" id="manMerchant" placeholder="店名・内容"></label><label>金額（円）<input type="number" id="manAmount" step="1" placeholder="金額"></label><button class="btn" id="manAdd" style="min-height:44px;align-self:flex-end">手動追加</button></div>'+
+      '<div class="row"><label>日付<input type="date" id="manDate"></label><label>店名・内容<input type="text" id="manMerchant" placeholder="店名・内容"></label><label>金額（円）<input type="number" id="manAmount" step="1" placeholder="金額"></label><label>誰のため<select id="manWho">'+spendOptions(audiences(),'自動判定')+'</select></label><label>費用の種類<select id="manCost">'+spendOptions(costs(),'自動判定')+'</select></label><button class="btn" id="manAdd" style="min-height:44px;align-self:flex-end">手動追加</button></div>'+
     '<p class="muted mt" id="manualStatus" role="status"></p>'+
   '</details>'+
   '<details data-pane="import" class="card tx-disclosure" id="txImportDetails" '+(txDetailsOpen.import||importPreview?'open':'')+'>'+
@@ -1805,6 +1986,10 @@ function renderTx(){
   el.querySelector('#txMonthSel').onchange=e=>{ txMonth=e.target.value; renderTx(); };
   el.querySelector('#txSearch').oninput=e=>{ txFilters.query=e.target.value; renderTxResults(); };
   el.querySelector('#txCategoryFilter').onchange=e=>{ txFilters.category=e.target.value; renderTxResults(); };
+  for(const [id,key] of [['whoFilter','audience'],['costFilter','costType'],['scopeFilter','scope']]){
+    el.querySelector('#'+id).onchange=e=>{txFilters[key]=e.target.value;renderTxResults();};
+  }
+  el.querySelector('#clearFilters').onclick=()=>{txFilters={query:'',category:'',source:''};renderTx();};
   el.querySelector('#txSourceFilter').onchange=e=>{ txFilters.source=e.target.value; renderTxResults(); };
   el.querySelector('#importBtn').onclick=()=>{ el.querySelector('#txImportDetails').open=true; importCsvText(el.querySelector('#csvPaste').value); };
   el.querySelector('#csvFile').onchange=e=>{
@@ -1821,7 +2006,10 @@ function renderTx(){
     let values;
     try{ values=logRecordValues({date:el.querySelector('#manDate').value,merchant:el.querySelector('#manMerchant').value,amount:el.querySelector('#manAmount').value}); }catch(error){ alert(error.message); return; }
     const {date,merchant,amount}=values;
-    if(!commitLogMutation(()=>state.transactions.push({id:uid(),date,merchant,amount,category:categorize(merchant),src:'manual'}))) return;
+    const entry={id:uid(),date,merchant,amount,category:categorize(merchant),src:'manual'};
+    setSpendTags(entry,{audience:el.querySelector('#manWho').value,costType:el.querySelector('#manCost').value});
+    if(!commitLogMutation(()=>state.transactions.push(entry))) return;
+    el.querySelector('#manWho').value='';el.querySelector('#manCost').value='';
     txMonth=cycleOf(date); el.querySelector('#manMerchant').value=''; el.querySelector('#manAmount').value=''; renderTx();
     el.querySelector('#manualStatus').textContent=merchant+' ・ '+yen(amount)+' を追加しました。';
   };
@@ -2703,6 +2891,10 @@ function renderSettings(){
     <details class="mt"><summary class="muted">入れ替え前に退避したデータ</summary><p class="muted mt">直前の読み込み・上書きで退避した内容を、バックアップとして書き出せます。この端末にだけ保存されています。</p><div class="row mt"><button class="btn" id="syncRecoveryLocal">退避した端末データを出力</button><button class="btn" id="syncRecoveryCloud">退避したクラウドデータを出力</button></div></details>
   </div>
   <div class="card" data-pane="categories">
+    <details class="audience-defaults"><summary>誰のための支出かをカテゴリ別に設定</summary>
+      <p>共通は自分と家族のための支出です。過去の明細にも適用し、明細での指定を優先します。</p>
+      ${state.categories.map((c,i)=>`<label>${esc(c.name)}<select data-assign-who="${i}">${spendOptions(audiences(),'自動判定',c.audience)}</select></label>`).join('')}
+    </details>
     <h2>カテゴリ管理 <span class="hint">「聖域」にチェックしたカテゴリは年間枠にカウントされ、経常支出から除外されます</span></h2>
     <div style="overflow-x:auto"><table>
       <tr><th>カテゴリ名</th><th style="text-align:center">聖域</th><th style="text-align:center">経常除外</th><th>枠(予算)</th><th></th></tr>
@@ -2820,6 +3012,12 @@ function renderSettings(){
     state.categories.push({name, sacred: el.querySelector('#catNewSacred').checked});
     persist(); renderSettings();
   };
+  el.querySelectorAll('[data-assign-who]').forEach(input=>{
+    input.onchange=()=>{
+      const c=state.categories[Number(input.dataset.assignWho)];
+      if(!commitLogMutation(()=>setSpendTags(c,{audience:input.value})))input.value=c.audience||'';
+    };
+  });
   el.querySelectorAll('tr[data-ci]').forEach(tr=>{
     const idx = parseInt(tr.dataset.ci);
     const c = state.categories[idx];
@@ -3059,7 +3257,7 @@ function showSyncConflict(cloud){
   setSync('クラウドに別の内容があります。同期を止めているため、確認が必要です。');
 }
 // 追加欄はタブ移動で入力内容を復元するため、復元直後の値でなく空欄を基準にする。
-const emptyDraftFields=new Set(['csvPaste','manMerchant','manAmount','plText','plAmount','fxLabel','fxAmount']);
+const emptyDraftFields=new Set(['csvPaste','manMerchant','manAmount','manWho','manCost','plText','plAmount','fxLabel','fxAmount']);
 function hasSyncDraft(){
   if(typeof importPreview!=='undefined'&&importPreview)return true;
   const active=document.activeElement;
